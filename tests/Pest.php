@@ -53,7 +53,7 @@ function registry(string $name): Registry
  *
  * @return list<LintViolation>
  */
-function lintSource(string $source): array
+function lintSource(string $source, string $path = 'source.tsx'): array
 {
     $scope = new LintScope(
         app(RegistryRepository::class)->visibleTokens(registry('base')),
@@ -61,7 +61,7 @@ function lintSource(string $source): array
         ['base'],
     );
 
-    return app(SourceLinter::class)->lint(new SourceFile(base_path('source.tsx'), $source), $scope);
+    return app(SourceLinter::class)->lint(new SourceFile(base_path($path), $source), $scope);
 }
 
 /**

@@ -17,7 +17,7 @@
         },
         "progress-radius": {
             "type": "radius",
-            "value": "var(--radius-4xl)",
+            "value": "var(--radius-pill)",
             "description": "Corners of the bar."
         }
     },

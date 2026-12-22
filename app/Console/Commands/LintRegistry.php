@@ -59,8 +59,14 @@ final class LintRegistry extends Command
         $summary = $report->report;
         $status = $summary->passed() ? '<fg=green>PASS</>' : '<fg=red>FAIL</>';
 
+        $ignored = $summary->ignored === [] ? '' : ', '.count($summary->ignored).' ignored';
+
         $this->newLine();
-        $this->line("  {$status} <options=bold>{$report->registry}</>: {$summary->errorCount} errors, {$summary->warningCount} warnings");
+        $this->line("  {$status} <options=bold>{$report->registry}</>: {$summary->errorCount} errors, {$summary->warningCount} warnings{$ignored}");
+
+        foreach ($summary->ignored as $violation) {
+            $this->line('    <fg=gray>ignored '.OutputFormatter::escape("{$violation->file}:{$violation->line} {$violation->rule}: {$violation->snippet}").'</>');
+        }
     }
 
     private function renderViolation(LintViolation $violation): void

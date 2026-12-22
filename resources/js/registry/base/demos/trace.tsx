@@ -119,7 +119,7 @@ export const examples: DemoExample[] = [
                 <Step
                     icon={<CheckIcon />}
                     title="Installed dependencies"
-                    description="8 sec"
+                    description="8.1s"
                 />
                 <Step
                     icon={<TriangleAlertIcon />}
@@ -177,7 +177,7 @@ export const examples: DemoExample[] = [
                 <Step
                     icon={<BrainIcon />}
                     title="Planned the change"
-                    description="4 sec"
+                    description="4.2s"
                 >
                     The badge needs a success variant. The semantic layer
                     already has a success pair, so two component tokens are
@@ -240,7 +240,7 @@ export const examples: DemoExample[] = [
                         <Step
                             icon={<CheckIcon />}
                             title="Wrote the overview"
-                            description="31 sec"
+                            description="31s"
                         />
                         <Step
                             icon={<Spinner />}

@@ -167,6 +167,7 @@ test('promoting', function () {
 
     $this->get(route('items.show', ['glass', 'glass-stat']))->assertOk();
     $this->get('/r/glass/glass-stat.json')->assertOk();
+    $this->get(route('studio.show', $draft->id))->assertRedirect(route('items.show', ['glass', 'glass-stat']));
 });
 
 test('promoting is refused', function (string $class, bool $exists, string $message) {

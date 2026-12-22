@@ -262,6 +262,19 @@
             "dark": "color-mix(in oklab, var(--input) 50%, transparent)",
             "description": "Fill of form controls on hover."
         },
+        "control-inset": {
+            "type": "color",
+            "group": "control",
+            "value": "color-mix(in oklab, var(--input) 30%, transparent)",
+            "description": "Fill and border of a search field sunk into a popup."
+        },
+        "control-track": {
+            "type": "color",
+            "group": "control",
+            "light": "var(--input)",
+            "dark": "color-mix(in oklab, var(--input) 80%, transparent)",
+            "description": "Track of a control that is off. Must stand out from both the page and primary."
+        },
         "control-thumb": {
             "type": "color",
             "group": "control",
@@ -316,6 +329,95 @@
             "group": "chart",
             "light": "var(--neutral-800)",
             "dark": "var(--neutral-800)"
+        },
+        "syntax-background": {
+            "type": "color",
+            "group": "syntax",
+            "value": "var(--control)",
+            "description": "Fill of code panels."
+        },
+        "syntax-foreground": {
+            "type": "color",
+            "group": "syntax",
+            "value": "var(--foreground)",
+            "description": "Code without a more specific role."
+        },
+        "syntax-token-comment": {
+            "type": "color",
+            "group": "syntax",
+            "value": "var(--muted-foreground)",
+            "description": "Comments and docstrings."
+        },
+        "syntax-token-keyword": {
+            "type": "color",
+            "group": "syntax",
+            "light": "var(--rose-700)",
+            "dark": "var(--rose-400)",
+            "description": "Keywords, operators and JSON keys."
+        },
+        "syntax-token-string": {
+            "type": "color",
+            "group": "syntax",
+            "light": "var(--green-700)",
+            "dark": "var(--green-300)",
+            "description": "Bare strings and inline code in Markdown."
+        },
+        "syntax-token-string-expression": {
+            "type": "color",
+            "group": "syntax",
+            "value": "var(--syntax-token-string)",
+            "description": "Quoted strings, templates and markup tags."
+        },
+        "syntax-token-constant": {
+            "type": "color",
+            "group": "syntax",
+            "light": "var(--blue-700)",
+            "dark": "var(--blue-300)",
+            "description": "Numbers, language constants and built-in objects."
+        },
+        "syntax-token-function": {
+            "type": "color",
+            "group": "syntax",
+            "light": "var(--violet-700)",
+            "dark": "var(--violet-300)",
+            "description": "Functions, types and attribute names."
+        },
+        "syntax-token-parameter": {
+            "type": "color",
+            "group": "syntax",
+            "light": "var(--amber-700)",
+            "dark": "var(--amber-300)",
+            "description": "Function parameters."
+        },
+        "syntax-token-punctuation": {
+            "type": "color",
+            "group": "syntax",
+            "value": "color-mix(in oklab, var(--syntax-foreground) 75%, transparent)",
+            "description": "Separators and argument lists."
+        },
+        "syntax-token-link": {
+            "type": "color",
+            "group": "syntax",
+            "value": "var(--info)",
+            "description": "Links in Markdown."
+        },
+        "syntax-token-inserted": {
+            "type": "color",
+            "group": "syntax",
+            "value": "var(--success)",
+            "description": "Added lines of a diff."
+        },
+        "syntax-token-deleted": {
+            "type": "color",
+            "group": "syntax",
+            "value": "var(--destructive)",
+            "description": "Removed lines of a diff."
+        },
+        "syntax-token-changed": {
+            "type": "color",
+            "group": "syntax",
+            "value": "var(--warning)",
+            "description": "Changed lines of a diff."
         },
         "sidebar": {
             "type": "color",
@@ -422,8 +524,20 @@
             "type": "radius",
             "group": "radius",
             "value": "calc(var(--radius) * 2.6)",
-            "description": "Pills such as badges.",
+            "description": "Large corners that still follow the master radius: badges.",
             "theme": "--radius-4xl"
+        },
+        "radius-full": {
+            "type": "radius",
+            "group": "radius",
+            "value": "var(--radius-infinite)",
+            "description": "Circle by definition: avatars, dots. Presets never override it, unlike radius-pill."
+        },
+        "radius-pill": {
+            "type": "radius",
+            "group": "radius",
+            "value": "var(--radius-full)",
+            "description": "Rounded ends as a style: tracks, thumbs, handles, floating buttons. A square preset overrides it."
         },
         "radius-control-sm": {
             "type": "radius",

@@ -12,12 +12,12 @@
         },
         "command-input-background": {
             "type": "color",
-            "value": "color-mix(in oklab, var(--input) 30%, transparent)",
+            "value": "var(--control-inset)",
             "description": "Fill of the search field."
         },
         "command-input-border": {
             "type": "color",
-            "value": "color-mix(in oklab, var(--input) 30%, transparent)",
+            "value": "var(--control-inset)",
             "description": "Border of the search field at rest."
         },
         "command-input-radius": {

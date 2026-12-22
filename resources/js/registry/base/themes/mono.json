@@ -3,16 +3,34 @@
     "title": "Mono",
     "description": "Maximum contrast black and white: square corners, monospace type, no shadows, no blur.",
     "tokens": {
-        "foreground": { "light": "var(--black)", "dark": "var(--white)" },
-        "background": { "light": "var(--white)", "dark": "var(--black)" },
-        "card": { "light": "var(--white)", "dark": "var(--black)" },
-        "card-foreground": { "light": "var(--black)", "dark": "var(--white)" },
-        "popover": { "light": "var(--white)", "dark": "var(--black)" },
+        "foreground": {
+            "light": "var(--black)",
+            "dark": "var(--white)"
+        },
+        "background": {
+            "light": "var(--white)",
+            "dark": "var(--black)"
+        },
+        "card": {
+            "light": "var(--white)",
+            "dark": "var(--black)"
+        },
+        "card-foreground": {
+            "light": "var(--black)",
+            "dark": "var(--white)"
+        },
+        "popover": {
+            "light": "var(--white)",
+            "dark": "var(--black)"
+        },
         "popover-foreground": {
             "light": "var(--black)",
             "dark": "var(--white)"
         },
-        "primary": { "light": "var(--black)", "dark": "var(--white)" },
+        "primary": {
+            "light": "var(--black)",
+            "dark": "var(--white)"
+        },
         "primary-foreground": {
             "light": "var(--white)",
             "dark": "var(--black)"
@@ -21,12 +39,18 @@
             "light": "var(--neutral-600)",
             "dark": "var(--neutral-300)"
         },
-        "destructive": { "light": "var(--red-700)", "dark": "var(--red-400)" },
+        "destructive": {
+            "light": "var(--red-700)",
+            "dark": "var(--red-400)"
+        },
         "secondary-foreground": {
             "light": "var(--black)",
             "dark": "var(--white)"
         },
-        "accent": { "light": "var(--black)", "dark": "var(--white)" },
+        "accent": {
+            "light": "var(--black)",
+            "dark": "var(--white)"
+        },
         "accent-foreground": {
             "light": "var(--white)",
             "dark": "var(--black)"
@@ -39,19 +63,34 @@
             "light": "var(--neutral-950)",
             "dark": "var(--neutral-300)"
         },
-        "control": { "light": "transparent", "dark": "transparent" },
-        "control-hover": { "light": "var(--muted)", "dark": "var(--muted)" },
+        "control": {
+            "light": "transparent",
+            "dark": "transparent"
+        },
+        "control-hover": {
+            "light": "var(--muted)",
+            "dark": "var(--muted)"
+        },
         "surface-border": {
             "light": "var(--foreground)",
             "dark": "var(--foreground)"
         },
-        "ring": { "light": "var(--black)", "dark": "var(--white)" },
-        "sidebar": { "light": "var(--white)", "dark": "var(--black)" },
+        "ring": {
+            "light": "var(--black)",
+            "dark": "var(--white)"
+        },
+        "sidebar": {
+            "light": "var(--white)",
+            "dark": "var(--black)"
+        },
         "sidebar-foreground": {
             "light": "var(--black)",
             "dark": "var(--white)"
         },
-        "sidebar-primary": { "light": "var(--black)", "dark": "var(--white)" },
+        "sidebar-primary": {
+            "light": "var(--black)",
+            "dark": "var(--white)"
+        },
         "sidebar-primary-foreground": {
             "light": "var(--white)",
             "dark": "var(--black)"
@@ -60,7 +99,10 @@
             "light": "var(--neutral-950)",
             "dark": "var(--neutral-300)"
         },
-        "sidebar-ring": { "light": "var(--black)", "dark": "var(--white)" },
+        "sidebar-ring": {
+            "light": "var(--black)",
+            "dark": "var(--white)"
+        },
         "overlay": {
             "light": "var(--black-alpha-60)",
             "dark": "var(--black-alpha-80)"
@@ -85,10 +127,51 @@
             "light": "var(--neutral-300)",
             "dark": "var(--neutral-600)"
         },
-        "radius": { "value": "0rem" },
-        "font-sans": { "value": "var(--font-family-jetbrains-mono)" },
-        "shadow-strength": { "value": "0" },
-        "focus-ring-width": { "value": "var(--stroke-2)" },
-        "overlay-blur": { "value": "var(--blur-size-none)" }
+        "radius": {
+            "value": "0rem"
+        },
+        "font-sans": {
+            "value": "var(--font-family-jetbrains-mono)"
+        },
+        "shadow-strength": {
+            "value": "0"
+        },
+        "focus-ring-width": {
+            "value": "var(--stroke-2)"
+        },
+        "overlay-blur": {
+            "value": "var(--blur-size-none)"
+        },
+        "control-track": {
+            "light": "var(--neutral-500)",
+            "dark": "var(--neutral-500)"
+        },
+        "radius-pill": {
+            "value": "0rem"
+        },
+        "syntax-token-keyword": {
+            "light": "var(--black)",
+            "dark": "var(--white)"
+        },
+        "syntax-token-function": {
+            "light": "var(--black)",
+            "dark": "var(--white)"
+        },
+        "syntax-token-string": {
+            "light": "var(--neutral-600)",
+            "dark": "var(--neutral-300)"
+        },
+        "syntax-token-constant": {
+            "light": "var(--neutral-600)",
+            "dark": "var(--neutral-300)"
+        },
+        "syntax-token-parameter": {
+            "light": "var(--neutral-700)",
+            "dark": "var(--neutral-200)"
+        },
+        "syntax-token-comment": {
+            "light": "var(--neutral-500)",
+            "dark": "var(--neutral-400)"
+        }
     }
 }

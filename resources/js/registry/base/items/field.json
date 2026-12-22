@@ -23,8 +23,8 @@
         },
         "field-card-border-checked": {
             "type": "color",
-            "light": "color-mix(in oklab, var(--primary) 30%, transparent)",
-            "dark": "color-mix(in oklab, var(--primary) 20%, transparent)",
+            "light": "color-mix(in oklab, var(--primary) 30%, var(--border))",
+            "dark": "color-mix(in oklab, var(--primary) 20%, var(--border))",
             "description": "Border of the selected choice card."
         },
         "field-separator-background": {

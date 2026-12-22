@@ -12,7 +12,7 @@
         },
         "code-block-background": {
             "type": "color",
-            "value": "var(--control)",
+            "value": "var(--syntax-background)",
             "description": "Fill of the default variant."
         },
         "code-block-border": {

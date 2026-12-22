@@ -15,6 +15,7 @@ final readonly class VariableReference
     ) {}
 
     /**
+     * In arbitrary values `_` is a space, so `transform_var(--x)` holds a reference.
      * Names completed by an interpolation (`var(--color-${key})`) are unknowable and skipped.
      *
      * @return list<self> offsets are relative to the text
@@ -22,7 +23,7 @@ final readonly class VariableReference
     public static function allIn(string $text): array
     {
         preg_match_all(
-            '/(?:\bvar\(\s*|(?<=[-\/])[\[(](?:[a-z-]+:)?)--([\w-]+)(?![\w\x01-])(?!\()/',
+            '/(?:(?<![A-Za-z0-9])var\(\s*|(?<=[-\/])[\[(](?:[a-z-]+:)?)--([\w-]+)(?![\w\x01-])(?!\()/',
             $text,
             $matches,
             PREG_OFFSET_CAPTURE,

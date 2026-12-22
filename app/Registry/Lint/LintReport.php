@@ -16,7 +16,10 @@ final readonly class LintReport
 
     public int $warningCount;
 
-    /** @var list<LintViolation> sorted by file and position */
+    /** @var list<LintViolation> waived by an annotation */
+    public array $ignored;
+
+    /** @var list<LintViolation> errors and warnings, sorted by file and position */
     public array $violations;
 
     /**
@@ -25,6 +28,10 @@ final readonly class LintReport
     public function __construct(array $violations = [])
     {
         usort($violations, static fn (LintViolation $a, LintViolation $b): int => [$a->file, $a->line, $a->column, $a->rule] <=> [$b->file, $b->line, $b->column, $b->rule]);
+
+        $isIgnored = static fn (LintViolation $violation): bool => $violation->severity === LintViolation::IGNORED;
+        $this->ignored = array_values(array_filter($violations, $isIgnored));
+        $violations = array_values(array_filter($violations, static fn (LintViolation $violation): bool => ! $isIgnored($violation)));
 
         $this->violations = $violations;
         $this->errorCount = count(array_filter($violations, static fn (LintViolation $violation): bool => $violation->severity === LintViolation::ERROR));

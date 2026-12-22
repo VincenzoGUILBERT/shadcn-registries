@@ -1,5 +1,7 @@
 <?php
 
+use App\Registry\Lint\LintReport;
+
 dataset('allowed classes', [
     'p-4 gap-2 text-sm rounded-md shadow-sm opacity-50',
     'bg-primary/80 text-primary hover:bg-background',
@@ -108,6 +110,8 @@ test('sources without hard-coded values are accepted', function (string $source)
     'chart colour' => ['const config = { desktop: { label: "Desktop" } }; <Bar fill="var(--color-desktop)" />'],
     'token styles' => ['<i style={{ color: "var(--primary)", width: `${width}px`, top: 0, opacity: 0.5, width: "50%" }} />'],
     'percentage size' => ['<Panel defaultSize="25%" />'],
+    'text props' => ['<Step description="8.1s" title="12px" label={wide ? "3rem" : "2rem"} />'],
+    'text constant' => ['const elapsed = "8.1s"; const steps = [{ label: "2.4s" }]; <p>{elapsed}</p>'],
     'current colour' => ['<path fill="currentColor" stroke="none" />'],
 ]);
 
@@ -131,11 +135,80 @@ test('hard-coded values outside classes are rejected', function (string $source,
     'import from a registry that is not extended' => ['import { a } from "@/registry/glass/ui/a"', 'invalid-import'],
 ]);
 
-test('a dimension kept in a constant is a warning', function () {
-    $violations = lintSource('const SIDEBAR_WIDTH = "16rem"');
+test('a dimension that reaches a style is a warning', function (string $source) {
+    $violations = lintSource($source);
 
     expect($violations)->toHaveCount(1)
+        ->and($violations[0]->rule)->toBe('no-inline-style-literal')
         ->and($violations[0]->severity)->toBe('warning');
+})->with([
+    'custom property' => ['const WIDTH = "16rem"; <i style={{ "--size": WIDTH }} className="w-(--size)" />'],
+    'cast custom property' => ['const WIDTH = "16rem"; <i style={{ ["--size" as string]: WIDTH }} className="w-(--size)" />'],
+    'typed constant' => ['const WIDTH: string = "16rem"; <i style={{ width: WIDTH }} />'],
+    'conditional constant' => ['const size = open ? "16rem" : side; <i style={{ width: size }} />'],
+    'default prop' => ['function A({ size = "16rem" }) { return <i style={{ maxWidth: size }} /> }'],
+    'set imperatively' => ['const DELAY = "150ms"; node.style.setProperty("--delay", DELAY)'],
+    'set directly' => ['node.style.setProperty("--delay", "150ms")'],
+    'style object' => ['const style = { width: "16rem" }'],
+    'length attribute' => ['<Image width="16rem" />'],
+]);
+
+test('references glued to an underscore are read', function () {
+    expect(lintSource('cn("[transition:transform_var(--duration-fast)_ease-out,opacity_var(--duration-fast)]")'))->toBe([])
+        ->and(rules(lintSource('cn("[transition:transform_var(--typo-fast)_ease-out]")')))->toBe(['unknown-token'])
+        ->and(rules(lintSource('cn("[transition:transform_var(--duration-10)_ease-out]")')))->toBe(['unknown-token'])
+        ->and(rules(lintSource('cn("h-[calc(100%-var(--typo-gap))]")')))->toBe(['unknown-token']);
+});
+
+/**
+ * @return array{list<string>, int} broken rules and number of ignored violations
+ */
+function lintDemo(string $source, string $directory = 'demos'): array
+{
+    $report = new LintReport(lintSource($source, "{$directory}/source.tsx"));
+
+    return [rules($report->violations), count($report->ignored)];
+}
+
+test('a demo may display a raw value when it says why', function () {
+    $note = "// token-lint-ignore no-raw-color -- Code sample.\n";
+
+    expect(lintDemo('const sample = "color: #ccc"'))->toBe([['no-raw-color'], 0])
+        ->and(lintDemo("{$note}const sample = \"color: #ccc\""))->toBe([[], 1])
+        ->and(lintDemo("{$note}const sample = `a {\n  color: #ccc;\n}`"))->toBe([[], 1])
+        ->and(lintDemo("<p>\n{/* token-lint-ignore no-raw-color -- Linter output. */}\n{'#ccc is a raw colour'}</p>"))->toBe([[], 1]);
+});
+
+test('an annotation covers one rule and one line', function () {
+    $note = "// token-lint-ignore no-raw-color -- Code sample.\n";
+
+    expect(lintDemo("{$note}const a = \"#ccc\"\nconst b = \"#ddd\""))->toBe([['no-raw-color'], 1])
+        ->and(lintDemo("{$note}const a = \"#ccc p-[3px]\""))->toBe([['no-arbitrary-literal'], 1]);
+});
+
+test('an annotation cannot hide a painted value', function (string $code) {
+    expect(lintDemo("// token-lint-ignore no-raw-color -- Because.\n{$code}"))->toBe([['invalid-ignore', 'no-raw-color'], 0]);
+})->with([
+    '<i className="bg-[#ccc]" />',
+    '<i className={"bg-white"} />',
+    'cn("bg-white")',
+    '<path fill="#ccc" />',
+]);
+
+test('void annotations are errors and hide nothing', function (string $annotation, string $directory = 'demos') {
+    expect(lintDemo("// {$annotation}\nconst a = \"#ccc\"", $directory))->toBe([['invalid-ignore', 'no-raw-color'], 0]);
+})->with([
+    'no reason' => ['token-lint-ignore no-raw-color'],
+    'empty reason' => ['token-lint-ignore no-raw-color -- '],
+    'no rule' => ['token-lint-ignore -- Code sample.'],
+    'rule that cannot be ignored' => ['token-lint-ignore unknown-token -- Code sample.'],
+    'component' => ['token-lint-ignore no-raw-color -- Code sample.', 'ui'],
+    'helper' => ['token-lint-ignore no-raw-color -- Code sample.', 'lib'],
+]);
+
+test('an annotation that hides nothing is an error', function () {
+    expect(lintDemo("// token-lint-ignore no-raw-color -- Code sample.\nconst a = \"plain\""))->toBe([['invalid-ignore'], 0])
+        ->and(lintDemo('const a = "// token-lint-ignore no-raw-color"'))->toBe([[], 0]);
 });
 
 test('violations point to the offending class', function () {

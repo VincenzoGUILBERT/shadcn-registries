@@ -81,8 +81,6 @@ return [
             'drawer-height', 'drawer-frontmost-height',
             // Base UI toast
             'toast-swipe-*', 'toast-offset-y', 'toast-index', 'toast-height', 'toast-frontmost-height',
-            // Shiki dual themes
-            'shiki-light', 'shiki-light-*', 'shiki-dark', 'shiki-dark-*',
         ],
 
         /* Variables of the default Tailwind scale, always available. */

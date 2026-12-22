@@ -12,7 +12,7 @@
         },
         "slider-track-radius": {
             "type": "radius",
-            "value": "var(--radius-4xl)",
+            "value": "var(--radius-pill)",
             "description": "Corners of the track."
         },
         "slider-range-background": {
@@ -32,7 +32,7 @@
         },
         "slider-thumb-radius": {
             "type": "radius",
-            "value": "var(--radius-4xl)",
+            "value": "var(--radius-pill)",
             "description": "Corners of the thumb."
         },
         "slider-thumb-shadow": {

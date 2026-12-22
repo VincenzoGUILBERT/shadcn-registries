@@ -22,6 +22,9 @@ final readonly class SourceLinter
     /** React turns bare numbers into pixels for these style properties. */
     private const string LENGTH_PROPERTY = '(?:(?:min|max)?(?:[Ww]idth|[Hh]eight)|top|right|bottom|left|inset\w*|margin\w*|padding\w*|(?:row|column)?[Gg]ap|fontSize|letterSpacing|flexBasis|border\w*(?:Width|Radius)|outline(?:Width|Offset)|translate|zIndex)';
 
+    /** Style properties holding a length, a duration or an angle. */
+    private const string STYLE_PROPERTY = '(?:'.self::LENGTH_PROPERTY.'|(?:transition|animation)(?:Duration|Delay)?|transform|rotate|lineHeight|boxShadow|textShadow|filter|backdropFilter|perspective)';
+
     /**
      * @param  list<string>  $palette
      */
@@ -38,6 +41,9 @@ final readonly class SourceLinter
         $violations = new ViolationCollector($source);
         $styles = $this->styleAttributes($source->code());
         $assigned = $this->assignedVariables($source->content);
+
+        $annotations = IgnoreAnnotation::allIn($source, $scope->importableRegistries !== null && basename(dirname($source->path)) === 'demos');
+        $used = [];
 
         foreach ($styles as [$start, $end]) {
             $this->checkStyleNumbers(substr($source->code(), $start, $end - $start), $start, $violations);
@@ -58,20 +64,92 @@ final readonly class SourceLinter
                 continue;
             }
 
-            $this->checkFunctions($literal, $violations);
+            $waivers = $this->waiversFor($literal, $source, $annotations);
+            $broken = $violations->waive(
+                array_column($waivers, 'rule'),
+                fn () => $this->checkValues($literal, $scope, $source, $violations),
+            );
 
-            if ($this->literals->isDimension($literal->text)) {
-                $violations->warning('no-inline-style-literal', $literal->offset, $literal->text,
-                    "`{$literal->text}` is a hard-coded dimension.",
-                    'Declare it as a token and reference it with `var(--…)`.');
+            foreach ($waivers as $waiver) {
+                $used[$waiver->offset] = ($used[$waiver->offset] ?? false) || in_array($waiver->rule, $broken, true);
             }
+        }
 
-            foreach ($literal->classTokens() as $class) {
-                $this->checkClass($class, $scope, $violations);
+        foreach ($annotations as $annotation) {
+            $problem = $annotation->problem ?? (($used[$annotation->offset] ?? false) ? null : 'no displayed text of the next line breaks this rule');
+
+            if ($problem !== null) {
+                $violations->error('invalid-ignore', $annotation->offset, $annotation->text,
+                    "This annotation is void: {$problem}.",
+                    'Write `// token-lint-ignore <rule> -- <reason>` on the line before the displayed text, or remove it.');
             }
         }
 
         return $violations->all();
+    }
+
+    private function checkValues(StringLiteral $literal, LintScope $scope, SourceFile $source, ViolationCollector $violations): void
+    {
+        $this->checkFunctions($literal, $violations);
+
+        if ($this->literals->isDimension($literal->text) && $this->isStyleValue($literal, $source)) {
+            $violations->warning('no-inline-style-literal', $literal->offset, $literal->text,
+                "`{$literal->text}` is a hard-coded dimension.",
+                'Declare it as a token and reference it with `var(--…)`.');
+        }
+
+        foreach ($literal->classTokens() as $class) {
+            $this->checkClass($class, $scope, $violations);
+        }
+    }
+
+    /**
+     * Whether a string ends up in CSS: it is the value of a style property, of a custom property,
+     * or of a name that one of them reads. Anything else, such as `<Step description="8.1s" />`, is text.
+     */
+    private function isStyleValue(StringLiteral $literal, SourceFile $source): bool
+    {
+        $target = '/(?:(?<property>--[\w-]+["\'`]?(?:\s+as\s+[\w.]+)?\]?|\b'.self::STYLE_PROPERTY.')["\']?|\b(?<name>[A-Za-z_$][\w$]*)(?:\s*:\s*[\w.<>\[\]| ]+)?)\s*(?<![=!<>])[=:]\s*\{?(?:[^;{}=]*(?:\?[^;{}=]*:|\?|\|\|)\s*)?$/';
+        $before = substr($source->content, max(0, $literal->offset - 1 - 120), min(120, $literal->offset - 1));
+
+        if (preg_match('/\bsetProperty\([^)]*,\s*$/', $before) === 1) {
+            return true;
+        }
+
+        if (preg_match($target, $before, $match) !== 1) {
+            return false;
+        }
+
+        if (($match['name'] ?? '') === '') {
+            return true;
+        }
+
+        $name = '(?<![\w$.])'.preg_quote($match['name'], '/').'(?![\w$])';
+        $readers = '--[\w-]+["\'`](?:\s+as\s+[\w.]+)?\s*\]?\s*:|\b'.self::STYLE_PROPERTY.'["\']?\s*[:=]|\bsetProperty\([^,)]*,';
+
+        return preg_match("/(?:{$readers})[^,;\n]*{$name}/", $source->content) === 1;
+    }
+
+    /**
+     * Annotations of the line before a string, unless that string is plainly a class or an attribute that paints.
+     *
+     * @param  list<IgnoreAnnotation>  $annotations
+     * @return list<IgnoreAnnotation>
+     */
+    private function waiversFor(StringLiteral $literal, SourceFile $source, array $annotations): array
+    {
+        if ($annotations === []
+            || preg_match('/(?:\b[cC]lassName\w*\s*[=:]\s*\{?|\b(?:cn|cva|clsx|twMerge)\()$/', $literal->context) === 1
+            || preg_match(self::COLOR_PROPERTY, $literal->context) === 1) {
+            return [];
+        }
+
+        $line = $source->positionAt($literal->offset)[0];
+
+        return array_values(array_filter(
+            $annotations,
+            static fn (IgnoreAnnotation $annotation): bool => $annotation->problem === null && $annotation->line === $line - 1,
+        ));
     }
 
     /**

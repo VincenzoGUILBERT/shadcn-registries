@@ -4,17 +4,26 @@
     "description": "Warm orange actions on stone greys, large radii, rounded type and glowing shadows.",
     "dependencies": ["@fontsource-variable/nunito"],
     "tokens": {
-        "background": { "light": "var(--white)", "dark": "var(--stone-950)" },
+        "background": {
+            "light": "var(--white)",
+            "dark": "var(--stone-950)"
+        },
         "foreground": {
             "light": "var(--stone-950)",
             "dark": "var(--stone-50)"
         },
-        "card": { "light": "var(--white)", "dark": "var(--stone-900)" },
+        "card": {
+            "light": "var(--white)",
+            "dark": "var(--stone-900)"
+        },
         "card-foreground": {
             "light": "var(--stone-950)",
             "dark": "var(--stone-50)"
         },
-        "popover": { "light": "var(--white)", "dark": "var(--stone-900)" },
+        "popover": {
+            "light": "var(--white)",
+            "dark": "var(--stone-900)"
+        },
         "popover-foreground": {
             "light": "var(--stone-950)",
             "dark": "var(--stone-50)"
@@ -27,7 +36,10 @@
             "light": "var(--orange-900)",
             "dark": "var(--orange-200)"
         },
-        "muted": { "light": "var(--stone-100)", "dark": "var(--stone-800)" },
+        "muted": {
+            "light": "var(--stone-100)",
+            "dark": "var(--stone-800)"
+        },
         "muted-foreground": {
             "light": "var(--stone-600)",
             "dark": "var(--stone-400)"
@@ -36,7 +48,10 @@
             "light": "var(--rose-700)",
             "dark": "var(--rose-400)"
         },
-        "accent": { "light": "var(--orange-50)", "dark": "var(--stone-800)" },
+        "accent": {
+            "light": "var(--orange-50)",
+            "dark": "var(--stone-800)"
+        },
         "accent-foreground": {
             "light": "var(--orange-900)",
             "dark": "var(--orange-200)"
@@ -49,7 +64,10 @@
             "light": "var(--stone-200)",
             "dark": "var(--white-alpha-15)"
         },
-        "sidebar": { "light": "var(--stone-50)", "dark": "var(--stone-900)" },
+        "sidebar": {
+            "light": "var(--stone-50)",
+            "dark": "var(--stone-900)"
+        },
         "sidebar-foreground": {
             "light": "var(--stone-950)",
             "dark": "var(--stone-50)"
@@ -74,7 +92,10 @@
             "light": "var(--white)",
             "dark": "var(--orange-950)"
         },
-        "ring": { "light": "var(--orange-500)", "dark": "var(--orange-400)" },
+        "ring": {
+            "light": "var(--orange-500)",
+            "dark": "var(--orange-400)"
+        },
         "sidebar-primary": {
             "light": "var(--orange-700)",
             "dark": "var(--orange-400)"
@@ -95,17 +116,52 @@
             "light": "var(--orange-500)",
             "dark": "var(--orange-400)"
         },
-        "chart-2": { "light": "var(--rose-500)", "dark": "var(--rose-400)" },
-        "chart-3": { "light": "var(--amber-400)", "dark": "var(--amber-300)" },
-        "chart-4": { "light": "var(--stone-500)", "dark": "var(--stone-400)" },
+        "chart-2": {
+            "light": "var(--rose-500)",
+            "dark": "var(--rose-400)"
+        },
+        "chart-3": {
+            "light": "var(--amber-400)",
+            "dark": "var(--amber-300)"
+        },
+        "chart-4": {
+            "light": "var(--stone-500)",
+            "dark": "var(--stone-400)"
+        },
         "chart-5": {
             "light": "var(--orange-800)",
             "dark": "var(--orange-200)"
         },
-        "radius": { "value": "1rem" },
-        "font-sans": { "value": "var(--font-family-rounded)" },
-        "shadow-tint": { "value": "var(--orange-900)" },
-        "shadow-strength": { "value": "1.8" },
-        "overlay-blur": { "value": "var(--blur-size-8)" }
+        "radius": {
+            "value": "1rem"
+        },
+        "font-sans": {
+            "value": "var(--font-family-rounded)"
+        },
+        "shadow-tint": {
+            "value": "var(--orange-900)"
+        },
+        "shadow-strength": {
+            "value": "1.8"
+        },
+        "overlay-blur": {
+            "value": "var(--blur-size-8)"
+        },
+        "syntax-token-string": {
+            "light": "var(--amber-800)",
+            "dark": "var(--amber-200)"
+        },
+        "syntax-token-function": {
+            "light": "var(--orange-700)",
+            "dark": "var(--orange-300)"
+        },
+        "syntax-token-constant": {
+            "light": "var(--violet-700)",
+            "dark": "var(--violet-300)"
+        },
+        "syntax-token-parameter": {
+            "light": "var(--stone-700)",
+            "dark": "var(--stone-300)"
+        }
     }
 }

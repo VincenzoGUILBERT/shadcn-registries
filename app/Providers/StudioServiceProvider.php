@@ -10,6 +10,7 @@ use App\Studio\ComponentGenerator;
 use App\Studio\Draft;
 use App\Studio\DraftRepository;
 use App\Studio\GenerationLimits;
+use App\Studio\Promoter;
 use App\Studio\PromptBuilder;
 use App\Studio\Validation\TypeChecker;
 use Illuminate\Contracts\Foundation\Application;
@@ -53,7 +54,17 @@ final class StudioServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        Route::bind('draft', static fn (string $id): Draft => app(DraftRepository::class)->find($id)
-            ?? abort(404, "Draft {$id} does not exist."));
+        Route::bind('draft', static function (string $id): Draft {
+            $draft = app(DraftRepository::class)->find($id);
+
+            if ($draft !== null) {
+                return $draft;
+            }
+
+            $item = app(Promoter::class)->destination($id);
+
+            abort_if($item === null, 404, "Draft {$id} does not exist.");
+            abort(to_route('items.show', $item));
+        });
     }
 }

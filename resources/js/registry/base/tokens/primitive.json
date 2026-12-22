@@ -1,7 +1,15 @@
 {
     "tokens": {
-        "white": { "type": "color", "group": "base", "value": "oklch(1 0 0)" },
-        "black": { "type": "color", "group": "base", "value": "oklch(0 0 0)" },
+        "white": {
+            "type": "color",
+            "group": "base",
+            "value": "oklch(1 0 0)"
+        },
+        "black": {
+            "type": "color",
+            "group": "base",
+            "value": "oklch(0 0 0)"
+        },
         "white-alpha-5": {
             "type": "color",
             "group": "alpha",
@@ -750,6 +758,62 @@
             "group": "blue",
             "value": "oklch(0.282 0.091 267.935)"
         },
+        "violet-50": {
+            "type": "color",
+            "group": "violet",
+            "value": "oklch(0.969 0.016 293.756)",
+            "description": "Info hue."
+        },
+        "violet-100": {
+            "type": "color",
+            "group": "violet",
+            "value": "oklch(0.943 0.029 294.588)"
+        },
+        "violet-200": {
+            "type": "color",
+            "group": "violet",
+            "value": "oklch(0.894 0.057 293.283)"
+        },
+        "violet-300": {
+            "type": "color",
+            "group": "violet",
+            "value": "oklch(0.811 0.111 293.571)"
+        },
+        "violet-400": {
+            "type": "color",
+            "group": "violet",
+            "value": "oklch(0.702 0.183 293.541)"
+        },
+        "violet-500": {
+            "type": "color",
+            "group": "violet",
+            "value": "oklch(0.606 0.25 292.717)"
+        },
+        "violet-600": {
+            "type": "color",
+            "group": "violet",
+            "value": "oklch(0.541 0.281 293.009)"
+        },
+        "violet-700": {
+            "type": "color",
+            "group": "violet",
+            "value": "oklch(0.491 0.27 292.581)"
+        },
+        "violet-800": {
+            "type": "color",
+            "group": "violet",
+            "value": "oklch(0.432 0.232 292.759)"
+        },
+        "violet-900": {
+            "type": "color",
+            "group": "violet",
+            "value": "oklch(0.38 0.189 293.745)"
+        },
+        "violet-950": {
+            "type": "color",
+            "group": "violet",
+            "value": "oklch(0.283 0.141 291.089)"
+        },
         "spacing-unit": {
             "type": "dimension",
             "group": "size",
@@ -780,9 +844,27 @@
             "value": "5px",
             "description": "Amount an element nested in a control subtracts from the outer radius."
         },
-        "stroke-1": { "type": "dimension", "group": "size", "value": "1px" },
-        "stroke-2": { "type": "dimension", "group": "size", "value": "2px" },
-        "stroke-3": { "type": "dimension", "group": "size", "value": "3px" },
+        "radius-infinite": {
+            "type": "radius",
+            "value": "calc(infinity * 1px)",
+            "description": "Fully rounded, whatever the size of the box.",
+            "group": "size"
+        },
+        "stroke-1": {
+            "type": "dimension",
+            "group": "size",
+            "value": "1px"
+        },
+        "stroke-2": {
+            "type": "dimension",
+            "group": "size",
+            "value": "2px"
+        },
+        "stroke-3": {
+            "type": "dimension",
+            "group": "size",
+            "value": "3px"
+        },
         "text-size-10": {
             "type": "font-size",
             "group": "typography",
@@ -877,7 +959,11 @@
             "group": "elevation",
             "value": "0 25px 50px -12px color-mix(in oklab, var(--shadow-tint) calc(25% * var(--shadow-strength)), transparent)"
         },
-        "duration-0": { "type": "duration", "group": "motion", "value": "0ms" },
+        "duration-0": {
+            "type": "duration",
+            "group": "motion",
+            "value": "0ms"
+        },
         "duration-75": {
             "type": "duration",
             "group": "motion",
@@ -958,20 +1044,80 @@
             "value": "cubic-bezier(0.32, 0.72, 0, 1)",
             "description": "Sheet-like decelerate for large surfaces."
         },
-        "layer-0": { "type": "z-index", "group": "layer", "value": "0" },
-        "layer-10": { "type": "z-index", "group": "layer", "value": "10" },
-        "layer-20": { "type": "z-index", "group": "layer", "value": "20" },
-        "layer-50": { "type": "z-index", "group": "layer", "value": "50" },
-        "layer-100": { "type": "z-index", "group": "layer", "value": "100" },
-        "layer-110": { "type": "z-index", "group": "layer", "value": "110" },
-        "blur-size-none": { "type": "blur", "group": "effect", "value": "0px" },
-        "blur-size-4": { "type": "blur", "group": "effect", "value": "4px" },
-        "blur-size-8": { "type": "blur", "group": "effect", "value": "8px" },
-        "blur-size-12": { "type": "blur", "group": "effect", "value": "12px" },
-        "blur-size-16": { "type": "blur", "group": "effect", "value": "16px" },
-        "blur-size-24": { "type": "blur", "group": "effect", "value": "24px" },
-        "alpha-50": { "type": "opacity", "group": "effect", "value": "0.5" },
-        "alpha-60": { "type": "opacity", "group": "effect", "value": "0.6" },
-        "alpha-40": { "type": "opacity", "group": "effect", "value": "0.4" }
+        "layer-0": {
+            "type": "z-index",
+            "group": "layer",
+            "value": "0"
+        },
+        "layer-10": {
+            "type": "z-index",
+            "group": "layer",
+            "value": "10"
+        },
+        "layer-20": {
+            "type": "z-index",
+            "group": "layer",
+            "value": "20"
+        },
+        "layer-50": {
+            "type": "z-index",
+            "group": "layer",
+            "value": "50"
+        },
+        "layer-100": {
+            "type": "z-index",
+            "group": "layer",
+            "value": "100"
+        },
+        "layer-110": {
+            "type": "z-index",
+            "group": "layer",
+            "value": "110"
+        },
+        "blur-size-none": {
+            "type": "blur",
+            "group": "effect",
+            "value": "0px"
+        },
+        "blur-size-4": {
+            "type": "blur",
+            "group": "effect",
+            "value": "4px"
+        },
+        "blur-size-8": {
+            "type": "blur",
+            "group": "effect",
+            "value": "8px"
+        },
+        "blur-size-12": {
+            "type": "blur",
+            "group": "effect",
+            "value": "12px"
+        },
+        "blur-size-16": {
+            "type": "blur",
+            "group": "effect",
+            "value": "16px"
+        },
+        "blur-size-24": {
+            "type": "blur",
+            "group": "effect",
+            "value": "24px"
+        },
+        "alpha-50": {
+            "type": "opacity",
+            "group": "effect",
+            "value": "0.5"
+        },
+        "alpha-60": {
+            "type": "opacity",
+            "group": "effect",
+            "value": "0.6"
+        },
+        "alpha-40": {
+            "type": "opacity",
+            "group": "effect",
+            "value": "0.4"
+        }
     }
 }

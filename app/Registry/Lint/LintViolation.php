@@ -13,6 +13,9 @@ final readonly class LintViolation
 
     public const string WARNING = 'warning';
 
+    /** Waived by an annotation: counted by the reports, not listed. */
+    public const string IGNORED = 'ignored';
+
     public function __construct(
         public string $rule,
         public string $severity,

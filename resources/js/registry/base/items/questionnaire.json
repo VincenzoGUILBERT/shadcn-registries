@@ -33,7 +33,7 @@
         },
         "questionnaire-choice-border-checked": {
             "type": "color",
-            "value": "color-mix(in oklab, var(--primary) 40%, transparent)",
+            "value": "color-mix(in oklab, var(--primary) 40%, var(--questionnaire-choice-border))",
             "description": "Border of the selected choice."
         },
         "questionnaire-choice-shadow": {

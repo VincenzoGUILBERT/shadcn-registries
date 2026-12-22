@@ -7,7 +7,7 @@
     "tokens": {
         "avatar-radius": {
             "type": "radius",
-            "value": "calc(infinity * var(--spacing))",
+            "value": "var(--radius-full)",
             "description": "Outline of the avatar, its image, its fallback and the group counter. Fully round by default."
         },
         "avatar-border": {

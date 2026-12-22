@@ -31,6 +31,18 @@ test('registry:lint prints JSON', function () {
     expect(json_decode(Artisan::output(), true)[0])->toMatchArray(['registry' => 'base', 'passed' => true, 'violations' => []]);
 });
 
+test('registry:lint reports what demos ignore', function () {
+    File::append("{$this->path}/base/demos/button.tsx", "\n// token-lint-ignore no-raw-color -- Code sample.\nexport const sample = '#ccc';\n");
+
+    foreach (['computed', 'cached'] as $_) {
+        app()->forgetScopedInstances();
+        Artisan::call('registry:lint base --json');
+        expect(json_decode(Artisan::output(), true)[0])->toMatchArray(['passed' => true, 'violations' => [], 'ignoredCount' => 1]);
+    }
+
+    $this->artisan('registry:lint base')->assertSuccessful()->expectsOutputToContain('0 warnings, 1 ignored');
+});
+
 test('registry:validate', function () {
     $this->artisan('registry:validate')->assertSuccessful();
 

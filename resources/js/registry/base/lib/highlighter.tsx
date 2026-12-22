@@ -1,5 +1,6 @@
 import * as React from 'react';
 import {
+    createCssVariablesTheme,
     createHighlighterCore,
     type GrammarState,
     type HighlighterCore,
@@ -35,14 +36,35 @@ const aliases: Record<string, keyof typeof languages> = {
     zsh: 'bash',
 };
 
+// Every color is a variable, `--syntax-token-string` for instance, so that code
+// follows the tokens in both modes and in every preset.
+const theme = createCssVariablesTheme({
+    name: 'tokens',
+    variablePrefix: '--syntax-',
+    fontStyle: false,
+});
+
+const ansiColors = {
+    Black: 'var(--foreground)',
+    Red: 'var(--destructive)',
+    Green: 'var(--success)',
+    Yellow: 'var(--warning)',
+    Blue: 'var(--info)',
+    Magenta: 'var(--syntax-token-function)',
+    Cyan: 'var(--syntax-token-constant)',
+    White: 'var(--muted-foreground)',
+};
+
+for (const [name, color] of Object.entries(ansiColors)) {
+    theme.colors![`terminal.ansi${name}`] = color;
+    theme.colors![`terminal.ansiBright${name}`] = color;
+}
+
 let highlighter: Promise<HighlighterCore> | undefined;
 
 function getHighlighter() {
     highlighter ??= createHighlighterCore({
-        themes: [
-            import('shiki/themes/github-light.mjs'),
-            import('shiki/themes/github-dark.mjs'),
-        ],
+        themes: [theme],
         langs: [],
         engine: createJavaScriptRegexEngine({ forgiving: true }),
     });
@@ -86,8 +108,7 @@ export async function loadHighlighter(language: string) {
             const tokenize = (text: string) =>
                 shiki.codeToTokens(text, {
                     lang,
-                    themes: { light: 'github-light', dark: 'github-dark' },
-                    defaultColor: false,
+                    theme: 'tokens',
                     grammarState: state,
                 }).tokens;
 
@@ -101,11 +122,7 @@ export async function loadHighlighter(language: string) {
             return {
                 lines: tokens.map((line) =>
                     line.map((token, index) => (
-                        <span
-                            key={index}
-                            style={token.htmlStyle as React.CSSProperties}
-                            className="text-(--shiki-light) dark:text-(--shiki-dark)"
-                        >
+                        <span key={index} style={{ color: token.color }}>
                             {token.content}
                         </span>
                     )),

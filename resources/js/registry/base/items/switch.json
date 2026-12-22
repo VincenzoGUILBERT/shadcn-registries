@@ -7,8 +7,7 @@
     "tokens": {
         "switch-track-background": {
             "type": "color",
-            "light": "var(--input)",
-            "dark": "color-mix(in oklab, var(--input) 80%, transparent)",
+            "value": "var(--control-track)",
             "description": "Track when off."
         },
         "switch-track-background-checked": {
@@ -30,7 +29,7 @@
         },
         "switch-radius": {
             "type": "radius",
-            "value": "var(--radius-4xl)",
+            "value": "var(--radius-pill)",
             "description": "Corners of the track and the thumb."
         },
         "switch-shadow": {

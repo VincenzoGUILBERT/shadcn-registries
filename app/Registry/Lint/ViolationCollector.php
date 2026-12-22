@@ -16,7 +16,28 @@ final class ViolationCollector
     /** @var array<string, LintViolation> */
     private array $violations = [];
 
+    /** @var list<string> rules waived for the literal being checked */
+    private array $waived = [];
+
+    /** @var array<string, true> rules actually waived for that literal */
+    private array $used = [];
+
     public function __construct(private readonly SourceFile $source) {}
+
+    /**
+     * Counts violations of some rules as ignored for the duration of a check.
+     *
+     * @param  list<string>  $rules
+     * @return list<string> the rules that were broken
+     */
+    public function waive(array $rules, callable $check): array
+    {
+        [$this->waived, $this->used] = [$rules, []];
+        $check();
+        $this->waived = [];
+
+        return array_keys($this->used);
+    }
 
     public function error(string $rule, int $offset, string $snippet, string $message, ?string $suggestion = null): void
     {
@@ -38,6 +59,11 @@ final class ViolationCollector
 
     private function add(string $severity, string $rule, int $offset, string $snippet, string $message, ?string $suggestion): void
     {
+        if (in_array($rule, $this->waived, true)) {
+            $severity = LintViolation::IGNORED;
+            $this->used[$rule] = true;
+        }
+
         [$line, $column] = $this->source->positionAt($offset);
 
         $this->violations["{$rule}:{$offset}:{$message}"] ??= new LintViolation(

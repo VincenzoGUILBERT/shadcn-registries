@@ -7,7 +7,7 @@
     "tokens": {
         "message-avatar-radius": {
             "type": "radius",
-            "value": "calc(infinity * var(--spacing))",
+            "value": "var(--radius-full)",
             "description": "Mask around the avatar. Fully round by default."
         },
         "message-avatar-background": {
