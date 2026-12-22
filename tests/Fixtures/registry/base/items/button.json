@@ -1,0 +1,17 @@
+{
+    "name": "button",
+    "type": "registry:ui",
+    "title": "Button",
+    "description": "Triggers an action.",
+    "category": "actions",
+    "dependencies": ["extra-package"],
+    "tokens": {
+        "button-radius": { "type": "radius", "value": "var(--radius-md)" },
+        "button-border": {
+            "type": "color",
+            "light": "var(--shade)",
+            "dark": "var(--primary)"
+        }
+    },
+    "controls": [{ "prop": "children", "type": "text", "default": "Button" }]
+}

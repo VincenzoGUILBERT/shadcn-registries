@@ -1,0 +1,8 @@
+{
+    "tokens": {
+        "glass-tint": {
+            "type": "color",
+            "value": "color-mix(in oklch, var(--background) 40%, transparent)"
+        }
+    }
+}

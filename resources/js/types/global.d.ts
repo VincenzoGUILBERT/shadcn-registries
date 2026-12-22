@@ -1,4 +1,4 @@
-import type { Auth } from '@/types/auth';
+import type { AppShared, NavRegistry } from '@/types/registry';
 
 declare module 'react' {
     interface InputHTMLAttributes<T> {
@@ -9,9 +9,8 @@ declare module 'react' {
 declare module '@inertiajs/core' {
     export interface InertiaConfig {
         sharedPageProps: {
-            name: string;
-            auth: Auth;
-            sidebarOpen: boolean;
+            app: AppShared;
+            nav: NavRegistry[];
             [key: string]: unknown;
         };
     }

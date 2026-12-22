@@ -1,0 +1,9 @@
+{
+    "name": "{{ name }}",
+    "namespace": "@{{ name }}",
+    "title": "{{ title }}",
+    "description": "",
+    "extends": {{ extends }},
+    "prefix": "{{ prefix }}",
+    "categories": {{ categories }}
+}

@@ -1,0 +1,55 @@
+{
+    "name": "card",
+    "type": "registry:ui",
+    "title": "Card",
+    "description": "Groups related content on a raised surface, with header, action, content and footer regions.",
+    "category": "layout",
+    "tokens": {
+        "card-radius": {
+            "type": "radius",
+            "value": "var(--radius-xl)",
+            "description": "Corners of the card and of media bleeding to its edges."
+        },
+        "card-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-xs)",
+            "description": "Elevation."
+        },
+        "card-ring": {
+            "type": "color",
+            "value": "var(--surface-border)",
+            "description": "Hairline around the card."
+        },
+        "card-padding": {
+            "type": "dimension",
+            "value": "calc(var(--spacing) * 6)",
+            "description": "Inner padding and gap between regions."
+        },
+        "card-padding-sm": {
+            "type": "dimension",
+            "value": "calc(var(--spacing) * 4)",
+            "description": "Inner padding and gap of the sm size."
+        }
+    },
+    "controls": [
+        {
+            "prop": "size",
+            "type": "select",
+            "options": ["default", "sm"],
+            "default": "default"
+        },
+        { "prop": "title", "type": "text", "default": "Project settings" },
+        {
+            "prop": "description",
+            "type": "text",
+            "default": "Rename the project or change who can see it."
+        },
+        {
+            "prop": "action",
+            "label": "Header action",
+            "type": "boolean",
+            "default": true
+        },
+        { "prop": "footer", "type": "boolean", "default": true }
+    ]
+}

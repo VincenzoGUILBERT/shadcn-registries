@@ -1,0 +1,19 @@
+import { {{ component }} } from '@/registry/{{ registry }}/ui/{{ name }}';
+import type { DemoExample } from '@/types/registry';
+
+export default function Demo(props: Record<string, unknown>) {
+    return <{{ component }} {...props} />;
+}
+
+export const examples: DemoExample[] = [
+    {
+        name: 'variants',
+        title: 'Variants',
+        render: () => (
+            <div className="flex flex-wrap gap-4">
+                <{{ component }}>Default</{{ component }}>
+                <{{ component }} variant="muted">Muted</{{ component }}>
+            </div>
+        ),
+    },
+];

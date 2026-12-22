@@ -1,0 +1,101 @@
+{
+    "name": "ocean",
+    "title": "Ocean",
+    "description": "Deep blue actions on cool slate greys, tighter corners and blue-tinted shadows.",
+    "tokens": {
+        "background": { "light": "var(--white)", "dark": "var(--slate-950)" },
+        "foreground": {
+            "light": "var(--slate-950)",
+            "dark": "var(--slate-50)"
+        },
+        "card": { "light": "var(--white)", "dark": "var(--slate-900)" },
+        "card-foreground": {
+            "light": "var(--slate-950)",
+            "dark": "var(--slate-50)"
+        },
+        "popover": { "light": "var(--white)", "dark": "var(--slate-900)" },
+        "popover-foreground": {
+            "light": "var(--slate-950)",
+            "dark": "var(--slate-50)"
+        },
+        "secondary": {
+            "light": "var(--slate-100)",
+            "dark": "var(--slate-800)"
+        },
+        "secondary-foreground": {
+            "light": "var(--slate-900)",
+            "dark": "var(--slate-50)"
+        },
+        "muted": { "light": "var(--slate-100)", "dark": "var(--slate-800)" },
+        "muted-foreground": {
+            "light": "var(--slate-600)",
+            "dark": "var(--slate-400)"
+        },
+        "destructive": { "light": "var(--red-700)", "dark": "var(--red-400)" },
+        "accent": { "light": "var(--blue-50)", "dark": "var(--slate-800)" },
+        "accent-foreground": {
+            "light": "var(--blue-900)",
+            "dark": "var(--blue-200)"
+        },
+        "border": {
+            "light": "var(--slate-200)",
+            "dark": "var(--white-alpha-10)"
+        },
+        "input": {
+            "light": "var(--slate-200)",
+            "dark": "var(--white-alpha-15)"
+        },
+        "sidebar": { "light": "var(--slate-50)", "dark": "var(--slate-900)" },
+        "sidebar-foreground": {
+            "light": "var(--slate-950)",
+            "dark": "var(--slate-50)"
+        },
+        "sidebar-accent": {
+            "light": "var(--slate-100)",
+            "dark": "var(--slate-800)"
+        },
+        "sidebar-accent-foreground": {
+            "light": "var(--slate-900)",
+            "dark": "var(--slate-50)"
+        },
+        "sidebar-border": {
+            "light": "var(--slate-200)",
+            "dark": "var(--white-alpha-10)"
+        },
+        "primary": { "light": "var(--blue-700)", "dark": "var(--blue-400)" },
+        "primary-foreground": {
+            "light": "var(--white)",
+            "dark": "var(--blue-950)"
+        },
+        "ring": { "light": "var(--blue-500)", "dark": "var(--blue-400)" },
+        "sidebar-primary": {
+            "light": "var(--blue-700)",
+            "dark": "var(--blue-400)"
+        },
+        "sidebar-primary-foreground": {
+            "light": "var(--white)",
+            "dark": "var(--blue-950)"
+        },
+        "sidebar-ring": {
+            "light": "var(--blue-500)",
+            "dark": "var(--blue-400)"
+        },
+        "info": { "light": "var(--sky-700)", "dark": "var(--sky-400)" },
+        "info-foreground": {
+            "light": "var(--white)",
+            "dark": "var(--sky-950)"
+        },
+        "overlay": {
+            "light": "color-mix(in oklab, var(--slate-900) 25%, transparent)",
+            "dark": "var(--black-alpha-40)"
+        },
+        "chart-1": { "light": "var(--blue-600)", "dark": "var(--blue-400)" },
+        "chart-2": { "light": "var(--sky-500)", "dark": "var(--sky-400)" },
+        "chart-3": { "light": "var(--teal-600)", "dark": "var(--teal-400)" },
+        "chart-4": { "light": "var(--slate-500)", "dark": "var(--slate-400)" },
+        "chart-5": { "light": "var(--blue-900)", "dark": "var(--blue-200)" },
+        "radius": { "value": "0.5rem" },
+        "shadow-tint": { "value": "var(--blue-900)" },
+        "shadow-strength": { "value": "1.6" }
+    }
+}

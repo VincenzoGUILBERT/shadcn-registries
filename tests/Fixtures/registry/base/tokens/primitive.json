@@ -1,0 +1,10 @@
+{
+    "tokens": {
+        "neutral-0": { "type": "color", "value": "oklch(1 0 0)" },
+        "neutral-900": { "type": "color", "value": "oklch(0.2 0 0)" },
+        "blue-600": { "type": "color", "value": "oklch(0.5 0.2 260)" },
+        "ms-150": { "type": "duration", "value": "150ms" },
+        "ms-300": { "type": "duration", "value": "300ms" },
+        "level-50": { "type": "z-index", "value": "50" }
+    }
+}

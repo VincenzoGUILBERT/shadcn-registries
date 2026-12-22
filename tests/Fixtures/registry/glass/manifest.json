@@ -1,0 +1,7 @@
+{
+    "name": "glass",
+    "namespace": "@glass",
+    "title": "Glass",
+    "extends": ["base"],
+    "prefix": "glass-"
+}

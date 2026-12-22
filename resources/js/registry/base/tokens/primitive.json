@@ -1,0 +1,977 @@
+{
+    "tokens": {
+        "white": { "type": "color", "group": "base", "value": "oklch(1 0 0)" },
+        "black": { "type": "color", "group": "base", "value": "oklch(0 0 0)" },
+        "white-alpha-5": {
+            "type": "color",
+            "group": "alpha",
+            "value": "oklch(1 0 0 / 5%)"
+        },
+        "white-alpha-10": {
+            "type": "color",
+            "group": "alpha",
+            "value": "oklch(1 0 0 / 10%)"
+        },
+        "white-alpha-15": {
+            "type": "color",
+            "group": "alpha",
+            "value": "oklch(1 0 0 / 15%)"
+        },
+        "white-alpha-20": {
+            "type": "color",
+            "group": "alpha",
+            "value": "oklch(1 0 0 / 20%)"
+        },
+        "white-alpha-30": {
+            "type": "color",
+            "group": "alpha",
+            "value": "oklch(1 0 0 / 30%)"
+        },
+        "white-alpha-40": {
+            "type": "color",
+            "group": "alpha",
+            "value": "oklch(1 0 0 / 40%)"
+        },
+        "white-alpha-60": {
+            "type": "color",
+            "group": "alpha",
+            "value": "oklch(1 0 0 / 60%)"
+        },
+        "white-alpha-80": {
+            "type": "color",
+            "group": "alpha",
+            "value": "oklch(1 0 0 / 80%)"
+        },
+        "black-alpha-5": {
+            "type": "color",
+            "group": "alpha",
+            "value": "oklch(0 0 0 / 5%)"
+        },
+        "black-alpha-10": {
+            "type": "color",
+            "group": "alpha",
+            "value": "oklch(0 0 0 / 10%)"
+        },
+        "black-alpha-15": {
+            "type": "color",
+            "group": "alpha",
+            "value": "oklch(0 0 0 / 15%)"
+        },
+        "black-alpha-20": {
+            "type": "color",
+            "group": "alpha",
+            "value": "oklch(0 0 0 / 20%)"
+        },
+        "black-alpha-30": {
+            "type": "color",
+            "group": "alpha",
+            "value": "oklch(0 0 0 / 30%)"
+        },
+        "black-alpha-40": {
+            "type": "color",
+            "group": "alpha",
+            "value": "oklch(0 0 0 / 40%)"
+        },
+        "black-alpha-60": {
+            "type": "color",
+            "group": "alpha",
+            "value": "oklch(0 0 0 / 60%)"
+        },
+        "black-alpha-80": {
+            "type": "color",
+            "group": "alpha",
+            "value": "oklch(0 0 0 / 80%)"
+        },
+        "neutral-50": {
+            "type": "color",
+            "group": "neutral",
+            "value": "oklch(0.985 0 0)",
+            "description": "Default grey ramp of the registry, chroma-free."
+        },
+        "neutral-100": {
+            "type": "color",
+            "group": "neutral",
+            "value": "oklch(0.97 0 0)"
+        },
+        "neutral-200": {
+            "type": "color",
+            "group": "neutral",
+            "value": "oklch(0.922 0 0)"
+        },
+        "neutral-300": {
+            "type": "color",
+            "group": "neutral",
+            "value": "oklch(0.87 0 0)"
+        },
+        "neutral-400": {
+            "type": "color",
+            "group": "neutral",
+            "value": "oklch(0.708 0 0)"
+        },
+        "neutral-500": {
+            "type": "color",
+            "group": "neutral",
+            "value": "oklch(0.556 0 0)"
+        },
+        "neutral-600": {
+            "type": "color",
+            "group": "neutral",
+            "value": "oklch(0.439 0 0)"
+        },
+        "neutral-700": {
+            "type": "color",
+            "group": "neutral",
+            "value": "oklch(0.371 0 0)"
+        },
+        "neutral-800": {
+            "type": "color",
+            "group": "neutral",
+            "value": "oklch(0.269 0 0)"
+        },
+        "neutral-900": {
+            "type": "color",
+            "group": "neutral",
+            "value": "oklch(0.205 0 0)"
+        },
+        "neutral-950": {
+            "type": "color",
+            "group": "neutral",
+            "value": "oklch(0.145 0 0)"
+        },
+        "sage-50": {
+            "type": "color",
+            "group": "sage",
+            "value": "oklch(0.985 0.004 150)",
+            "description": "Green-tinted grey ramp, used by the Forest preset."
+        },
+        "sage-100": {
+            "type": "color",
+            "group": "sage",
+            "value": "oklch(0.968 0.007 150)"
+        },
+        "sage-200": {
+            "type": "color",
+            "group": "sage",
+            "value": "oklch(0.923 0.011 150)"
+        },
+        "sage-300": {
+            "type": "color",
+            "group": "sage",
+            "value": "oklch(0.867 0.015 150)"
+        },
+        "sage-400": {
+            "type": "color",
+            "group": "sage",
+            "value": "oklch(0.708 0.018 150)"
+        },
+        "sage-500": {
+            "type": "color",
+            "group": "sage",
+            "value": "oklch(0.553 0.02 150)"
+        },
+        "sage-600": {
+            "type": "color",
+            "group": "sage",
+            "value": "oklch(0.442 0.02 150)"
+        },
+        "sage-700": {
+            "type": "color",
+            "group": "sage",
+            "value": "oklch(0.372 0.019 150)"
+        },
+        "sage-800": {
+            "type": "color",
+            "group": "sage",
+            "value": "oklch(0.274 0.017 150)"
+        },
+        "sage-900": {
+            "type": "color",
+            "group": "sage",
+            "value": "oklch(0.21 0.014 150)"
+        },
+        "sage-950": {
+            "type": "color",
+            "group": "sage",
+            "value": "oklch(0.158 0.011 150)"
+        },
+        "slate-50": {
+            "type": "color",
+            "group": "slate",
+            "value": "oklch(0.984 0.003 247.858)",
+            "description": "Cool grey ramp, used by the Ocean preset."
+        },
+        "slate-100": {
+            "type": "color",
+            "group": "slate",
+            "value": "oklch(0.968 0.007 247.896)"
+        },
+        "slate-200": {
+            "type": "color",
+            "group": "slate",
+            "value": "oklch(0.929 0.013 255.508)"
+        },
+        "slate-300": {
+            "type": "color",
+            "group": "slate",
+            "value": "oklch(0.869 0.022 252.894)"
+        },
+        "slate-400": {
+            "type": "color",
+            "group": "slate",
+            "value": "oklch(0.704 0.04 256.788)"
+        },
+        "slate-500": {
+            "type": "color",
+            "group": "slate",
+            "value": "oklch(0.554 0.046 257.417)"
+        },
+        "slate-600": {
+            "type": "color",
+            "group": "slate",
+            "value": "oklch(0.446 0.043 257.281)"
+        },
+        "slate-700": {
+            "type": "color",
+            "group": "slate",
+            "value": "oklch(0.372 0.044 257.287)"
+        },
+        "slate-800": {
+            "type": "color",
+            "group": "slate",
+            "value": "oklch(0.279 0.041 260.031)"
+        },
+        "slate-900": {
+            "type": "color",
+            "group": "slate",
+            "value": "oklch(0.208 0.042 265.755)"
+        },
+        "slate-950": {
+            "type": "color",
+            "group": "slate",
+            "value": "oklch(0.129 0.042 264.695)"
+        },
+        "stone-50": {
+            "type": "color",
+            "group": "stone",
+            "value": "oklch(0.985 0.001 106.423)",
+            "description": "Warm grey ramp, used by the Sunset preset."
+        },
+        "stone-100": {
+            "type": "color",
+            "group": "stone",
+            "value": "oklch(0.97 0.001 106.424)"
+        },
+        "stone-200": {
+            "type": "color",
+            "group": "stone",
+            "value": "oklch(0.923 0.003 48.717)"
+        },
+        "stone-300": {
+            "type": "color",
+            "group": "stone",
+            "value": "oklch(0.869 0.005 56.366)"
+        },
+        "stone-400": {
+            "type": "color",
+            "group": "stone",
+            "value": "oklch(0.709 0.01 56.259)"
+        },
+        "stone-500": {
+            "type": "color",
+            "group": "stone",
+            "value": "oklch(0.553 0.013 58.071)"
+        },
+        "stone-600": {
+            "type": "color",
+            "group": "stone",
+            "value": "oklch(0.444 0.011 73.639)"
+        },
+        "stone-700": {
+            "type": "color",
+            "group": "stone",
+            "value": "oklch(0.374 0.01 67.558)"
+        },
+        "stone-800": {
+            "type": "color",
+            "group": "stone",
+            "value": "oklch(0.268 0.007 34.298)"
+        },
+        "stone-900": {
+            "type": "color",
+            "group": "stone",
+            "value": "oklch(0.216 0.006 56.043)"
+        },
+        "stone-950": {
+            "type": "color",
+            "group": "stone",
+            "value": "oklch(0.147 0.004 49.25)"
+        },
+        "red-50": {
+            "type": "color",
+            "group": "red",
+            "value": "oklch(0.971 0.013 17.38)",
+            "description": "Destructive hue."
+        },
+        "red-100": {
+            "type": "color",
+            "group": "red",
+            "value": "oklch(0.936 0.032 17.717)"
+        },
+        "red-200": {
+            "type": "color",
+            "group": "red",
+            "value": "oklch(0.885 0.062 18.334)"
+        },
+        "red-300": {
+            "type": "color",
+            "group": "red",
+            "value": "oklch(0.808 0.114 19.571)"
+        },
+        "red-400": {
+            "type": "color",
+            "group": "red",
+            "value": "oklch(0.704 0.191 22.216)"
+        },
+        "red-500": {
+            "type": "color",
+            "group": "red",
+            "value": "oklch(0.637 0.237 25.331)"
+        },
+        "red-600": {
+            "type": "color",
+            "group": "red",
+            "value": "oklch(0.577 0.245 27.325)"
+        },
+        "red-700": {
+            "type": "color",
+            "group": "red",
+            "value": "oklch(0.505 0.213 27.518)"
+        },
+        "red-800": {
+            "type": "color",
+            "group": "red",
+            "value": "oklch(0.444 0.177 26.899)"
+        },
+        "red-900": {
+            "type": "color",
+            "group": "red",
+            "value": "oklch(0.396 0.141 25.723)"
+        },
+        "red-950": {
+            "type": "color",
+            "group": "red",
+            "value": "oklch(0.258 0.092 26.042)"
+        },
+        "rose-50": {
+            "type": "color",
+            "group": "rose",
+            "value": "oklch(0.969 0.015 12.422)"
+        },
+        "rose-100": {
+            "type": "color",
+            "group": "rose",
+            "value": "oklch(0.941 0.03 12.58)"
+        },
+        "rose-200": {
+            "type": "color",
+            "group": "rose",
+            "value": "oklch(0.892 0.058 10.001)"
+        },
+        "rose-300": {
+            "type": "color",
+            "group": "rose",
+            "value": "oklch(0.81 0.117 11.638)"
+        },
+        "rose-400": {
+            "type": "color",
+            "group": "rose",
+            "value": "oklch(0.712 0.194 13.428)"
+        },
+        "rose-500": {
+            "type": "color",
+            "group": "rose",
+            "value": "oklch(0.645 0.246 16.439)"
+        },
+        "rose-600": {
+            "type": "color",
+            "group": "rose",
+            "value": "oklch(0.586 0.253 17.585)"
+        },
+        "rose-700": {
+            "type": "color",
+            "group": "rose",
+            "value": "oklch(0.514 0.222 16.935)"
+        },
+        "rose-800": {
+            "type": "color",
+            "group": "rose",
+            "value": "oklch(0.455 0.188 13.697)"
+        },
+        "rose-900": {
+            "type": "color",
+            "group": "rose",
+            "value": "oklch(0.41 0.159 10.272)"
+        },
+        "rose-950": {
+            "type": "color",
+            "group": "rose",
+            "value": "oklch(0.271 0.105 12.094)"
+        },
+        "orange-50": {
+            "type": "color",
+            "group": "orange",
+            "value": "oklch(0.98 0.016 73.684)"
+        },
+        "orange-100": {
+            "type": "color",
+            "group": "orange",
+            "value": "oklch(0.954 0.038 75.164)"
+        },
+        "orange-200": {
+            "type": "color",
+            "group": "orange",
+            "value": "oklch(0.901 0.076 70.697)"
+        },
+        "orange-300": {
+            "type": "color",
+            "group": "orange",
+            "value": "oklch(0.837 0.128 66.29)"
+        },
+        "orange-400": {
+            "type": "color",
+            "group": "orange",
+            "value": "oklch(0.75 0.183 55.934)"
+        },
+        "orange-500": {
+            "type": "color",
+            "group": "orange",
+            "value": "oklch(0.705 0.213 47.604)"
+        },
+        "orange-600": {
+            "type": "color",
+            "group": "orange",
+            "value": "oklch(0.646 0.222 41.116)"
+        },
+        "orange-700": {
+            "type": "color",
+            "group": "orange",
+            "value": "oklch(0.553 0.195 38.402)"
+        },
+        "orange-800": {
+            "type": "color",
+            "group": "orange",
+            "value": "oklch(0.47 0.157 37.304)"
+        },
+        "orange-900": {
+            "type": "color",
+            "group": "orange",
+            "value": "oklch(0.408 0.123 38.172)"
+        },
+        "orange-950": {
+            "type": "color",
+            "group": "orange",
+            "value": "oklch(0.266 0.079 36.259)"
+        },
+        "amber-50": {
+            "type": "color",
+            "group": "amber",
+            "value": "oklch(0.987 0.022 95.277)",
+            "description": "Warning hue."
+        },
+        "amber-100": {
+            "type": "color",
+            "group": "amber",
+            "value": "oklch(0.962 0.059 95.617)"
+        },
+        "amber-200": {
+            "type": "color",
+            "group": "amber",
+            "value": "oklch(0.924 0.12 95.746)"
+        },
+        "amber-300": {
+            "type": "color",
+            "group": "amber",
+            "value": "oklch(0.879 0.169 91.605)"
+        },
+        "amber-400": {
+            "type": "color",
+            "group": "amber",
+            "value": "oklch(0.828 0.189 84.429)"
+        },
+        "amber-500": {
+            "type": "color",
+            "group": "amber",
+            "value": "oklch(0.769 0.188 70.08)"
+        },
+        "amber-600": {
+            "type": "color",
+            "group": "amber",
+            "value": "oklch(0.666 0.179 58.318)"
+        },
+        "amber-700": {
+            "type": "color",
+            "group": "amber",
+            "value": "oklch(0.555 0.163 48.998)"
+        },
+        "amber-800": {
+            "type": "color",
+            "group": "amber",
+            "value": "oklch(0.473 0.137 46.201)"
+        },
+        "amber-900": {
+            "type": "color",
+            "group": "amber",
+            "value": "oklch(0.414 0.112 45.904)"
+        },
+        "amber-950": {
+            "type": "color",
+            "group": "amber",
+            "value": "oklch(0.279 0.077 45.635)"
+        },
+        "green-50": {
+            "type": "color",
+            "group": "green",
+            "value": "oklch(0.982 0.018 155.826)",
+            "description": "Success hue."
+        },
+        "green-100": {
+            "type": "color",
+            "group": "green",
+            "value": "oklch(0.962 0.044 156.743)"
+        },
+        "green-200": {
+            "type": "color",
+            "group": "green",
+            "value": "oklch(0.925 0.084 155.995)"
+        },
+        "green-300": {
+            "type": "color",
+            "group": "green",
+            "value": "oklch(0.871 0.15 154.449)"
+        },
+        "green-400": {
+            "type": "color",
+            "group": "green",
+            "value": "oklch(0.792 0.209 151.711)"
+        },
+        "green-500": {
+            "type": "color",
+            "group": "green",
+            "value": "oklch(0.723 0.219 149.579)"
+        },
+        "green-600": {
+            "type": "color",
+            "group": "green",
+            "value": "oklch(0.627 0.194 149.214)"
+        },
+        "green-700": {
+            "type": "color",
+            "group": "green",
+            "value": "oklch(0.527 0.154 150.069)"
+        },
+        "green-800": {
+            "type": "color",
+            "group": "green",
+            "value": "oklch(0.448 0.119 151.328)"
+        },
+        "green-900": {
+            "type": "color",
+            "group": "green",
+            "value": "oklch(0.393 0.095 152.535)"
+        },
+        "green-950": {
+            "type": "color",
+            "group": "green",
+            "value": "oklch(0.266 0.065 152.934)"
+        },
+        "teal-50": {
+            "type": "color",
+            "group": "teal",
+            "value": "oklch(0.984 0.014 180.72)"
+        },
+        "teal-100": {
+            "type": "color",
+            "group": "teal",
+            "value": "oklch(0.953 0.051 180.801)"
+        },
+        "teal-200": {
+            "type": "color",
+            "group": "teal",
+            "value": "oklch(0.91 0.096 180.426)"
+        },
+        "teal-300": {
+            "type": "color",
+            "group": "teal",
+            "value": "oklch(0.855 0.138 181.071)"
+        },
+        "teal-400": {
+            "type": "color",
+            "group": "teal",
+            "value": "oklch(0.777 0.152 181.912)"
+        },
+        "teal-500": {
+            "type": "color",
+            "group": "teal",
+            "value": "oklch(0.704 0.14 182.503)"
+        },
+        "teal-600": {
+            "type": "color",
+            "group": "teal",
+            "value": "oklch(0.6 0.118 184.704)"
+        },
+        "teal-700": {
+            "type": "color",
+            "group": "teal",
+            "value": "oklch(0.511 0.096 186.391)"
+        },
+        "teal-800": {
+            "type": "color",
+            "group": "teal",
+            "value": "oklch(0.437 0.078 188.216)"
+        },
+        "teal-900": {
+            "type": "color",
+            "group": "teal",
+            "value": "oklch(0.386 0.063 188.416)"
+        },
+        "teal-950": {
+            "type": "color",
+            "group": "teal",
+            "value": "oklch(0.277 0.046 192.524)"
+        },
+        "sky-50": {
+            "type": "color",
+            "group": "sky",
+            "value": "oklch(0.977 0.013 236.62)"
+        },
+        "sky-100": {
+            "type": "color",
+            "group": "sky",
+            "value": "oklch(0.951 0.026 236.824)"
+        },
+        "sky-200": {
+            "type": "color",
+            "group": "sky",
+            "value": "oklch(0.901 0.058 230.902)"
+        },
+        "sky-300": {
+            "type": "color",
+            "group": "sky",
+            "value": "oklch(0.828 0.111 230.318)"
+        },
+        "sky-400": {
+            "type": "color",
+            "group": "sky",
+            "value": "oklch(0.746 0.16 232.661)"
+        },
+        "sky-500": {
+            "type": "color",
+            "group": "sky",
+            "value": "oklch(0.685 0.169 237.323)"
+        },
+        "sky-600": {
+            "type": "color",
+            "group": "sky",
+            "value": "oklch(0.588 0.158 241.966)"
+        },
+        "sky-700": {
+            "type": "color",
+            "group": "sky",
+            "value": "oklch(0.5 0.134 242.749)"
+        },
+        "sky-800": {
+            "type": "color",
+            "group": "sky",
+            "value": "oklch(0.443 0.11 240.79)"
+        },
+        "sky-900": {
+            "type": "color",
+            "group": "sky",
+            "value": "oklch(0.391 0.09 240.876)"
+        },
+        "sky-950": {
+            "type": "color",
+            "group": "sky",
+            "value": "oklch(0.293 0.066 243.157)"
+        },
+        "blue-50": {
+            "type": "color",
+            "group": "blue",
+            "value": "oklch(0.97 0.014 254.604)",
+            "description": "Info hue."
+        },
+        "blue-100": {
+            "type": "color",
+            "group": "blue",
+            "value": "oklch(0.932 0.032 255.585)"
+        },
+        "blue-200": {
+            "type": "color",
+            "group": "blue",
+            "value": "oklch(0.882 0.059 254.128)"
+        },
+        "blue-300": {
+            "type": "color",
+            "group": "blue",
+            "value": "oklch(0.809 0.105 251.813)"
+        },
+        "blue-400": {
+            "type": "color",
+            "group": "blue",
+            "value": "oklch(0.707 0.165 254.624)"
+        },
+        "blue-500": {
+            "type": "color",
+            "group": "blue",
+            "value": "oklch(0.623 0.214 259.815)"
+        },
+        "blue-600": {
+            "type": "color",
+            "group": "blue",
+            "value": "oklch(0.546 0.245 262.881)"
+        },
+        "blue-700": {
+            "type": "color",
+            "group": "blue",
+            "value": "oklch(0.488 0.243 264.376)"
+        },
+        "blue-800": {
+            "type": "color",
+            "group": "blue",
+            "value": "oklch(0.424 0.199 265.638)"
+        },
+        "blue-900": {
+            "type": "color",
+            "group": "blue",
+            "value": "oklch(0.379 0.146 265.522)"
+        },
+        "blue-950": {
+            "type": "color",
+            "group": "blue",
+            "value": "oklch(0.282 0.091 267.935)"
+        },
+        "spacing-unit": {
+            "type": "dimension",
+            "group": "size",
+            "value": "0.25rem",
+            "description": "One step of the spacing scale; every p-*, gap-*, h-*, size-* utility is a multiple of it."
+        },
+        "radius-base": {
+            "type": "radius",
+            "group": "size",
+            "value": "0.625rem",
+            "description": "Default corner radius the whole radius scale derives from."
+        },
+        "radius-cap-xs": {
+            "type": "radius",
+            "group": "size",
+            "value": "8px",
+            "description": "Upper bound for the radius of extra-small controls."
+        },
+        "radius-cap-sm": {
+            "type": "radius",
+            "group": "size",
+            "value": "10px",
+            "description": "Upper bound for the radius of small controls."
+        },
+        "radius-inset": {
+            "type": "radius",
+            "group": "size",
+            "value": "5px",
+            "description": "Amount an element nested in a control subtracts from the outer radius."
+        },
+        "stroke-1": { "type": "dimension", "group": "size", "value": "1px" },
+        "stroke-2": { "type": "dimension", "group": "size", "value": "2px" },
+        "stroke-3": { "type": "dimension", "group": "size", "value": "3px" },
+        "text-size-10": {
+            "type": "font-size",
+            "group": "typography",
+            "value": "0.625rem",
+            "description": "10px at the default root size."
+        },
+        "text-size-13": {
+            "type": "font-size",
+            "group": "typography",
+            "value": "0.8rem",
+            "description": "12.8px at the default root size."
+        },
+        "font-family-inter": {
+            "type": "font-family",
+            "group": "typography",
+            "value": "'Inter Variable', sans-serif",
+            "description": "Self-hosted through @fontsource-variable/inter."
+        },
+        "font-family-jetbrains-mono": {
+            "type": "font-family",
+            "group": "typography",
+            "value": "'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+            "description": "Self-hosted through @fontsource-variable/jetbrains-mono."
+        },
+        "font-family-system": {
+            "type": "font-family",
+            "group": "typography",
+            "value": "ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'"
+        },
+        "font-family-rounded": {
+            "type": "font-family",
+            "group": "typography",
+            "value": "'Nunito Variable', ui-rounded, 'Inter Variable', sans-serif",
+            "description": "Self-hosted through @fontsource-variable/nunito."
+        },
+        "font-family-serif": {
+            "type": "font-family",
+            "group": "typography",
+            "value": "'Source Serif 4 Variable', ui-serif, Georgia, serif",
+            "description": "Self-hosted through @fontsource-variable/source-serif-4."
+        },
+        "shadow-tint": {
+            "type": "color",
+            "group": "elevation",
+            "value": "var(--black)",
+            "description": "Hue of every elevation; presets tint it."
+        },
+        "shadow-strength": {
+            "type": "number",
+            "group": "elevation",
+            "value": "1",
+            "description": "Multiplier applied to the alpha of every elevation."
+        },
+        "elevation-none": {
+            "type": "shadow",
+            "group": "elevation",
+            "value": "0 0 transparent",
+            "description": "No elevation; unlike `none` it stays valid inside a shadow list."
+        },
+        "elevation-2xs": {
+            "type": "shadow",
+            "group": "elevation",
+            "value": "0 1px color-mix(in oklab, var(--shadow-tint) calc(5% * var(--shadow-strength)), transparent)"
+        },
+        "elevation-xs": {
+            "type": "shadow",
+            "group": "elevation",
+            "value": "0 1px 2px 0 color-mix(in oklab, var(--shadow-tint) calc(5% * var(--shadow-strength)), transparent)"
+        },
+        "elevation-sm": {
+            "type": "shadow",
+            "group": "elevation",
+            "value": "0 1px 3px 0 color-mix(in oklab, var(--shadow-tint) calc(10% * var(--shadow-strength)), transparent), 0 1px 2px -1px color-mix(in oklab, var(--shadow-tint) calc(10% * var(--shadow-strength)), transparent)"
+        },
+        "elevation-md": {
+            "type": "shadow",
+            "group": "elevation",
+            "value": "0 4px 6px -1px color-mix(in oklab, var(--shadow-tint) calc(10% * var(--shadow-strength)), transparent), 0 2px 4px -2px color-mix(in oklab, var(--shadow-tint) calc(10% * var(--shadow-strength)), transparent)"
+        },
+        "elevation-lg": {
+            "type": "shadow",
+            "group": "elevation",
+            "value": "0 10px 15px -3px color-mix(in oklab, var(--shadow-tint) calc(10% * var(--shadow-strength)), transparent), 0 4px 6px -4px color-mix(in oklab, var(--shadow-tint) calc(10% * var(--shadow-strength)), transparent)"
+        },
+        "elevation-xl": {
+            "type": "shadow",
+            "group": "elevation",
+            "value": "0 20px 25px -5px color-mix(in oklab, var(--shadow-tint) calc(10% * var(--shadow-strength)), transparent), 0 8px 10px -6px color-mix(in oklab, var(--shadow-tint) calc(10% * var(--shadow-strength)), transparent)"
+        },
+        "elevation-2xl": {
+            "type": "shadow",
+            "group": "elevation",
+            "value": "0 25px 50px -12px color-mix(in oklab, var(--shadow-tint) calc(25% * var(--shadow-strength)), transparent)"
+        },
+        "duration-0": { "type": "duration", "group": "motion", "value": "0ms" },
+        "duration-75": {
+            "type": "duration",
+            "group": "motion",
+            "value": "75ms"
+        },
+        "duration-100": {
+            "type": "duration",
+            "group": "motion",
+            "value": "100ms"
+        },
+        "duration-150": {
+            "type": "duration",
+            "group": "motion",
+            "value": "150ms"
+        },
+        "duration-200": {
+            "type": "duration",
+            "group": "motion",
+            "value": "200ms"
+        },
+        "duration-250": {
+            "type": "duration",
+            "group": "motion",
+            "value": "250ms"
+        },
+        "duration-300": {
+            "type": "duration",
+            "group": "motion",
+            "value": "300ms"
+        },
+        "duration-350": {
+            "type": "duration",
+            "group": "motion",
+            "value": "350ms"
+        },
+        "duration-450": {
+            "type": "duration",
+            "group": "motion",
+            "value": "450ms"
+        },
+        "duration-500": {
+            "type": "duration",
+            "group": "motion",
+            "value": "500ms"
+        },
+        "duration-1000": {
+            "type": "duration",
+            "group": "motion",
+            "value": "1000ms"
+        },
+        "curve-in-out": {
+            "type": "easing",
+            "group": "motion",
+            "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+            "description": "Symmetric ease-in-out."
+        },
+        "curve-out": {
+            "type": "easing",
+            "group": "motion",
+            "value": "cubic-bezier(0, 0, 0.2, 1)",
+            "description": "Plain decelerate."
+        },
+        "curve-in-strong": {
+            "type": "easing",
+            "group": "motion",
+            "value": "cubic-bezier(0.7, 0, 0.84, 0)",
+            "description": "Sharp accelerate."
+        },
+        "curve-out-strong": {
+            "type": "easing",
+            "group": "motion",
+            "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "description": "Fast start, long settle (out-quint)."
+        },
+        "curve-spatial": {
+            "type": "easing",
+            "group": "motion",
+            "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+            "description": "Sheet-like decelerate for large surfaces."
+        },
+        "layer-0": { "type": "z-index", "group": "layer", "value": "0" },
+        "layer-10": { "type": "z-index", "group": "layer", "value": "10" },
+        "layer-20": { "type": "z-index", "group": "layer", "value": "20" },
+        "layer-50": { "type": "z-index", "group": "layer", "value": "50" },
+        "layer-100": { "type": "z-index", "group": "layer", "value": "100" },
+        "layer-110": { "type": "z-index", "group": "layer", "value": "110" },
+        "blur-size-none": { "type": "blur", "group": "effect", "value": "0px" },
+        "blur-size-4": { "type": "blur", "group": "effect", "value": "4px" },
+        "blur-size-8": { "type": "blur", "group": "effect", "value": "8px" },
+        "blur-size-12": { "type": "blur", "group": "effect", "value": "12px" },
+        "blur-size-16": { "type": "blur", "group": "effect", "value": "16px" },
+        "blur-size-24": { "type": "blur", "group": "effect", "value": "24px" },
+        "alpha-50": { "type": "opacity", "group": "effect", "value": "0.5" },
+        "alpha-60": { "type": "opacity", "group": "effect", "value": "0.6" },
+        "alpha-40": { "type": "opacity", "group": "effect", "value": "0.4" }
+    }
+}

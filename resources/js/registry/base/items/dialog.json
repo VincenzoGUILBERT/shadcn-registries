@@ -1,0 +1,69 @@
+{
+    "name": "dialog",
+    "type": "registry:ui",
+    "title": "Dialog",
+    "description": "Modal window over a scrim, for short tasks that need full attention.",
+    "category": "overlays",
+    "tokens": {
+        "dialog-overlay-background": {
+            "type": "color",
+            "value": "var(--overlay)",
+            "description": "Scrim behind the dialog."
+        },
+        "dialog-overlay-blur": {
+            "type": "blur",
+            "value": "var(--overlay-blur)",
+            "description": "Backdrop blur of the scrim."
+        },
+        "dialog-background": {
+            "type": "color",
+            "value": "var(--popover)",
+            "description": "Surface of the dialog."
+        },
+        "dialog-foreground": {
+            "type": "color",
+            "value": "var(--popover-foreground)",
+            "description": "Text inside the dialog."
+        },
+        "dialog-ring": {
+            "type": "color",
+            "value": "var(--surface-border)",
+            "description": "Hairline around the dialog."
+        },
+        "dialog-radius": {
+            "type": "radius",
+            "value": "var(--radius-xl)",
+            "description": "Corners of the dialog."
+        },
+        "dialog-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-none)",
+            "description": "Elevation; flat by default, the scrim does the separation."
+        },
+        "dialog-padding": {
+            "type": "dimension",
+            "value": "calc(var(--spacing) * 6)",
+            "description": "Inner padding."
+        },
+        "dialog-duration": {
+            "type": "duration",
+            "value": "var(--duration-fast)",
+            "description": "Enter and exit animation of the scrim and the dialog."
+        }
+    },
+    "controls": [
+        { "prop": "title", "type": "text", "default": "Invite teammates" },
+        {
+            "prop": "description",
+            "type": "text",
+            "default": "They will get an email with a link to join the workspace."
+        },
+        {
+            "prop": "showCloseButton",
+            "label": "Close button",
+            "type": "boolean",
+            "default": true
+        },
+        { "prop": "modal", "type": "boolean", "default": true }
+    ]
+}

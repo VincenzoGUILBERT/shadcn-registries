@@ -1,0 +1,138 @@
+<?php
+
+dataset('allowed classes', [
+    'p-4 gap-2 text-sm rounded-md shadow-sm opacity-50',
+    'bg-primary/80 text-primary hover:bg-background',
+    'bg-transparent text-current border-inherit',
+    'w-3/4 -translate-x-1/2 size-2.5 aspect-square',
+    'rounded-(--button-radius) duration-(--duration-fast) z-(--z-popover)',
+    'text-(color:--primary) text-(length:--radius)',
+    'data-[state=open]:p-4 aria-[haspopup]:p-4 not-aria-[haspopup]:p-4',
+    "[&_svg:not([class*='size-'])]:size-4",
+    'has-data-[icon=inline-end]:pr-2 has-[>svg]:pr-2',
+    'group-data-[x=y]/name:flex peer-data-[size=10px]/menu:flex',
+    'supports-[backdrop-filter]:bg-primary/60',
+    'max-[600px]:hidden [@media(min-width:40rem)]:flex',
+    '[&_line[stroke=\'#ccc\']]:stroke-primary',
+    'min-w-(--anchor-width) max-h-(--available-height) origin-(--transform-origin)',
+    'w-(--sidebar-width) [--sidebar-width:--spacing(4)]',
+    '[--cell-size:--spacing(8)] size-[--cell-size] size-(--cell-size)',
+    'w-[calc(var(--radius)+(--spacing(4)))]',
+    'translate-x-[-50%] h-[calc(100dvh-100%)] w-[50vw] max-h-[80svh]',
+    'grid-cols-[auto_1fr] grid-rows-[minmax(0,1fr)] line-clamp-[3]',
+    'bg-[color-mix(in_oklch,var(--primary),var(--background)_5%)]',
+    'bg-[oklch(from_var(--primary)_0.93_c_h)]',
+    'transition-[width,height] will-change-[transform] [interpolate-size:allow-keywords]',
+    'ease-[cubic-bezier(0.22,1,0.36,1)] [scale:0.9]',
+    'h-[calc(100%+0px)] m-(--radius,0px)',
+    'duration-initial duration-0 z-auto',
+    'content-[\'white\'] bg-[url(#abc)]',
+    'w-(--container-sm) text-(length:--text-sm) p-(--spacing)',
+    'grid-cols-[1fr_max-content] flex-[2]',
+]);
+
+test('token based classes are accepted', function (string $classes) {
+    expect(lintSource('<div className="'.$classes.'" />'))->toBe([]);
+})->with('allowed classes');
+
+test('hard-coded classes are rejected', function (string $class, string $rule, ?string $suggestion = null) {
+    $violations = lintSource('<div className="flex '.$class.'" />');
+
+    expect($violations)->toHaveCount(1)
+        ->and($violations[0]->rule)->toBe($rule)
+        ->and($violations[0]->severity)->toBe('error')
+        ->and($violations[0]->line)->toBe(1);
+
+    if ($suggestion !== null) {
+        expect($violations[0]->suggestion)->toBe($suggestion);
+    }
+})->with([
+    ['bg-blue-500', 'no-raw-color'],
+    ['dark:hover:border-t-zinc-950/50', 'no-raw-color'],
+    ['text-white', 'no-raw-color'],
+    ['bg-black/50', 'no-raw-color'],
+    ['bg-[#fff]', 'no-raw-color'],
+    ['bg-[rgb(0_0_0/50%)]', 'no-raw-color'],
+    ['text-[oklch(0.5_0.2_30)]', 'no-raw-color'],
+    ['bg-[red]', 'no-raw-color'],
+    ['[color:white]', 'no-raw-color'],
+    ['p-[13px]', 'no-arbitrary-literal', 'p-3.25'],
+    ['translate-y-[-2.5rem]', 'no-arbitrary-literal', '-translate-y-10'],
+    ['text-[0.8rem]', 'no-arbitrary-literal'],
+    ['rounded-[min(var(--radius-md),8px)]', 'no-arbitrary-literal'],
+    ['w-[calc(100%-2px)]', 'no-arbitrary-literal'],
+    ['h-[calc(100dvh-1rem)]', 'no-arbitrary-literal'],
+    ['w-(--radius,8px)', 'no-arbitrary-literal'],
+    ['shadow-[0_0_0_1px_var(--primary)]', 'no-arbitrary-literal'],
+    ['duration-[200ms]', 'no-arbitrary-literal'],
+    ['rotate-[45deg]', 'no-arbitrary-literal'],
+    ['md:[--gap:8px]', 'no-arbitrary-literal'],
+    ['tracking-[.2em]!', 'no-arbitrary-literal'],
+    ['duration-200', 'no-hardcoded-duration', 'duration-(--duration-fast)'],
+    ['data-open:duration-450', 'no-hardcoded-duration', 'duration-(--duration-slow)'],
+    ['delay-150', 'no-hardcoded-duration', 'delay-(--duration-fast)'],
+    ['z-10', 'no-hardcoded-z-index', 'z-(--z-popover)'],
+    ['-z-10', 'no-hardcoded-z-index'],
+    ['focus:z-[100]', 'no-hardcoded-z-index'],
+    ['bg-(--nope)', 'unknown-token'],
+    ['w-[calc(var(--nope)*2)]', 'unknown-token'],
+    ['rounded-(--button-radus)', 'unknown-token', 'Did you mean `--button-radius`?'],
+    ['bg-(--neutral-0)', 'no-primitive-reference'],
+    ['bg-[var(--neutral-0)]', 'no-primitive-reference'],
+]);
+
+test('a shadow holding a colour and lengths breaks both rules', function () {
+    expect(rules(lintSource('cn("shadow-[0_0_4px_#000]")')))->toEqualCanonicalizing(['no-raw-color', 'no-arbitrary-literal']);
+});
+
+test('sources without hard-coded values are accepted', function (string $source) {
+    expect(lintSource($source))->toBe([]);
+})->with([
+    'comment' => ['// bg-white #fff'],
+    'fragment link' => ['<a href="#abc">a</a>'],
+    'order number' => ['<Cell value="Order #1234" />'],
+    'import path' => ['import { a } from "@/registry/base/ui/button"'],
+    'runtime template' => ['cn(`w-[${width}px] bg-(--color-${key})`)'],
+    'variable set through style' => ['<i style={{ "--size": size }} className="w-(--size)" />'],
+    'variable set with a cast' => ['<i style={{ ["--size" as string]: size }} className="w-(--size)" />'],
+    'variable set imperatively' => ['node.style.setProperty("--size", size); cn("w-(--size)")'],
+    'chart colour' => ['const config = { desktop: { label: "Desktop" } }; <Bar fill="var(--color-desktop)" />'],
+    'token styles' => ['<i style={{ color: "var(--primary)", width: `${width}px`, top: 0, opacity: 0.5, width: "50%" }} />'],
+    'percentage size' => ['<Panel defaultSize="25%" />'],
+    'current colour' => ['<path fill="currentColor" stroke="none" />'],
+]);
+
+test('hard-coded values outside classes are rejected', function (string $source, string $rule) {
+    expect(rules(lintSource($source)))->toBe([$rule]);
+})->with([
+    'hex string' => ['const accent = "#ff0000"', 'no-raw-color'],
+    'CSS string' => ['const shadow = "0 0 #000"', 'no-raw-color'],
+    'function in template' => ['const c = `hsl(10 20% 30% / ${alpha})`', 'no-raw-color'],
+    'SVG attribute' => ['<path fill="white" />', 'no-raw-color'],
+    'style colour' => ['<i style={{ color: "#fff" }} />', 'no-inline-style-literal'],
+    'style colour keyword' => ['<i style={{ background: "red" }} />', 'no-inline-style-literal'],
+    'style length' => ['<i style={{ width: "12px" }} />', 'no-inline-style-literal'],
+    'style number' => ['<i style={{ marginTop: 12 }} />', 'no-inline-style-literal'],
+    'style z-index' => ['<i style={{ ...rest, zIndex: 50 }} />', 'no-inline-style-literal'],
+    'conditional style' => ['<i style={open ? { height: "1rem" } : undefined} />', 'no-inline-style-literal'],
+    'application import' => ['import { a } from "@/components/a"', 'invalid-import'],
+    'relative import' => ['import { a } from "./a"', 'invalid-import'],
+    'import from a registry that is not extended' => ['import { a } from "@/registry/glass/ui/a"', 'invalid-import'],
+]);
+
+test('a dimension kept in a constant is a warning', function () {
+    $violations = lintSource('const SIDEBAR_WIDTH = "16rem"');
+
+    expect($violations)->toHaveCount(1)
+        ->and($violations[0]->severity)->toBe('warning');
+});
+
+test('violations point to the offending class', function () {
+    $violations = lintSource("const a = cva(\n  \"flex dark:p-[13px]\"\n)");
+
+    expect($violations[0])
+        ->line->toBe(2)
+        ->column->toBe(17)
+        ->snippet->toBe('dark:p-[13px]')
+        ->file->toBe('source.tsx');
+});

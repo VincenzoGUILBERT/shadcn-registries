@@ -1,0 +1,99 @@
+import { ArrowRightIcon, CircleXIcon, TriangleAlertIcon } from 'lucide-react';
+
+import { CopyButton } from '@/components/common/copy-button';
+import type { LintViolation } from '@/types/registry';
+
+function groupByFile(violations: LintViolation[]) {
+    return Object.entries(
+        Object.groupBy(violations, (violation) => violation.file),
+    );
+}
+
+/** Renders `backticked` parts of a linter message as code. */
+function InlineCode({ text }: { text: string }) {
+    return text.split('`').map((part, index) =>
+        index % 2 === 1 ? (
+            <code key={index} className="font-mono">
+                {part}
+            </code>
+        ) : (
+            part
+        ),
+    );
+}
+
+function ViolationRow({ violation }: { violation: LintViolation }) {
+    const isError = violation.severity === 'error';
+    const Icon = isError ? CircleXIcon : TriangleAlertIcon;
+
+    return (
+        <li className="grid grid-cols-[auto_1fr] gap-x-2 gap-y-1 px-3 py-2 hover:bg-muted/40">
+            <Icon
+                className={`mt-0.5 size-3.5 ${isError ? 'text-destructive' : 'text-warning'}`}
+                aria-label={violation.severity}
+            />
+            <div className="flex min-w-0 flex-col gap-1">
+                <div className="flex flex-wrap items-baseline gap-x-3 text-xs">
+                    <span className="min-w-0 flex-1 basis-48">
+                        <InlineCode text={violation.message} />
+                    </span>
+                    <span className="font-mono text-muted-foreground">
+                        {violation.rule}
+                    </span>
+                    <span className="font-mono text-muted-foreground tabular-nums">
+                        {violation.line}:{violation.column}
+                    </span>
+                </div>
+                <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+                    {violation.snippet && (
+                        <code className="max-w-full truncate rounded-sm bg-muted px-1.5 py-0.5 font-mono text-foreground">
+                            {violation.snippet}
+                        </code>
+                    )}
+                    {violation.suggestion && (
+                        <>
+                            <ArrowRightIcon
+                                className="size-3 shrink-0"
+                                aria-label="Suggestion:"
+                            />
+                            <span className="min-w-0">
+                                <InlineCode text={violation.suggestion} />
+                            </span>
+                        </>
+                    )}
+                </div>
+            </div>
+        </li>
+    );
+}
+
+export function ViolationList({ violations }: { violations: LintViolation[] }) {
+    return (
+        <div>
+            {groupByFile(violations).map(([file, entries = []]) => (
+                <section key={file}>
+                    <h3 className="sticky top-0 z-(--z-sticky) flex h-7 items-center gap-1 border-b border-border bg-muted pr-1 pl-3">
+                        <span className="truncate font-mono text-xs">
+                            {file}
+                        </span>
+                        <CopyButton
+                            value={`${file}:${entries[0]?.line ?? 1}`}
+                            label="File path"
+                        />
+                        <span className="ml-auto pr-2 text-xs text-muted-foreground tabular-nums">
+                            {entries.length}
+                        </span>
+                    </h3>
+                    <ul className="divide-y divide-border border-b border-border">
+                        {entries.map((violation, index) => (
+                            <ViolationRow
+                                key={`${violation.rule}:${violation.line}:${violation.column}:${index}`}
+                                violation={violation}
+                            />
+                        ))}
+                    </ul>
+                </section>
+            ))}
+        </div>
+    );
+}

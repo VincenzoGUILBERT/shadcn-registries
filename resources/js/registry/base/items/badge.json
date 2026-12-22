@@ -1,0 +1,92 @@
+{
+    "name": "badge",
+    "type": "registry:ui",
+    "title": "Badge",
+    "description": "Compact label for a status, a count or a category.",
+    "category": "data-display",
+    "tokens": {
+        "badge-radius": {
+            "type": "radius",
+            "value": "var(--radius-4xl)",
+            "description": "Corners of the badge."
+        },
+        "badge-default-background": {
+            "type": "color",
+            "value": "var(--primary)",
+            "description": "Fill of the default variant."
+        },
+        "badge-default-background-hover": {
+            "type": "color",
+            "value": "color-mix(in oklab, var(--primary) 80%, transparent)",
+            "description": "Fill of the default variant when it is a hovered link."
+        },
+        "badge-default-foreground": {
+            "type": "color",
+            "value": "var(--primary-foreground)",
+            "description": "Text of the default variant."
+        },
+        "badge-secondary-background": {
+            "type": "color",
+            "value": "var(--secondary)",
+            "description": "Fill of the secondary variant."
+        },
+        "badge-secondary-background-hover": {
+            "type": "color",
+            "value": "color-mix(in oklab, var(--secondary) 80%, transparent)",
+            "description": "Fill of the secondary variant when it is a hovered link."
+        },
+        "badge-secondary-foreground": {
+            "type": "color",
+            "value": "var(--secondary-foreground)",
+            "description": "Text of the secondary variant."
+        },
+        "badge-destructive-background": {
+            "type": "color",
+            "value": "var(--destructive-subtle)",
+            "description": "Fill of the destructive variant."
+        },
+        "badge-destructive-background-hover": {
+            "type": "color",
+            "value": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+            "description": "Fill of the destructive variant when it is a hovered link."
+        },
+        "badge-destructive-foreground": {
+            "type": "color",
+            "value": "var(--destructive)",
+            "description": "Text of the destructive variant."
+        },
+        "badge-outline-border": {
+            "type": "color",
+            "value": "var(--border)",
+            "description": "Border of the outline variant."
+        },
+        "badge-ghost-background-hover": {
+            "type": "color",
+            "light": "var(--muted)",
+            "dark": "color-mix(in oklab, var(--muted) 50%, transparent)",
+            "description": "Fill of the ghost variant on hover."
+        }
+    },
+    "controls": [
+        {
+            "prop": "variant",
+            "type": "select",
+            "options": [
+                "default",
+                "secondary",
+                "destructive",
+                "outline",
+                "ghost",
+                "link"
+            ],
+            "default": "default"
+        },
+        {
+            "prop": "children",
+            "label": "Label",
+            "type": "text",
+            "default": "In review"
+        },
+        { "prop": "icon", "type": "boolean", "default": false }
+    ]
+}

@@ -1,0 +1,9 @@
+{
+    "name": "base",
+    "namespace": "@base",
+    "title": "Base",
+    "description": "Shared foundation.",
+    "extends": [],
+    "prefix": "",
+    "categories": ["actions", "layout"]
+}

@@ -1,0 +1,10 @@
+{
+    "name": "ocean",
+    "title": "Ocean",
+    "description": "Blue actions.",
+    "tokens": {
+        "primary": { "light": "var(--blue-600)", "dark": "var(--neutral-0)" },
+        "background": { "value": "var(--neutral-0)" },
+        "radius": { "value": "1rem" }
+    }
+}

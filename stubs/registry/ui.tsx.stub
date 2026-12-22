@@ -1,0 +1,34 @@
+import * as React from "react"
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
+
+const {{ variable }}Variants = cva(
+  "inline-flex items-center gap-2 rounded-(--{{ name }}-radius) border p-4 text-sm transition-colors duration-(--{{ name }}-duration)",
+  {
+    variants: {
+      variant: {
+        default: "border-border bg-card text-card-foreground",
+        muted: "border-transparent bg-muted text-muted-foreground",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  }
+)
+
+function {{ component }}({
+  className,
+  variant,
+  ...props
+}: React.ComponentProps<"div"> & VariantProps<typeof {{ variable }}Variants>) {
+  return (
+    <div
+      data-slot="{{ name }}"
+      className={cn({{ variable }}Variants({ variant }), className)}
+      {...props}
+    />
+  )
+}
+
+export { {{ component }}, {{ variable }}Variants }

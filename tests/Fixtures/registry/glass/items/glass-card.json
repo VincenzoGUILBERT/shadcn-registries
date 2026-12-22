@@ -1,0 +1,10 @@
+{
+    "name": "glass-card",
+    "type": "registry:ui",
+    "title": "Glass card",
+    "description": "Card on frosted glass.",
+    "category": "layout",
+    "tokens": {
+        "glass-card-surface": { "type": "color", "value": "var(--glass-tint)" }
+    }
+}

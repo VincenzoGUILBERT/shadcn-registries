@@ -1,0 +1,145 @@
+{
+    "name": "button",
+    "type": "registry:ui",
+    "title": "Button",
+    "description": "Triggers an action. Six variants, eight sizes, icon-only shapes and a loading-friendly layout.",
+    "category": "actions",
+    "tokens": {
+        "button-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of default and large buttons, and of every size inside a button group."
+        },
+        "button-radius-sm": {
+            "type": "radius",
+            "value": "var(--radius-control-sm)",
+            "description": "Corners of the sm sizes."
+        },
+        "button-radius-xs": {
+            "type": "radius",
+            "value": "var(--radius-control-xs)",
+            "description": "Corners of the xs sizes."
+        },
+        "button-default-background": {
+            "type": "color",
+            "value": "var(--primary)",
+            "description": "Fill of the default variant."
+        },
+        "button-default-background-hover": {
+            "type": "color",
+            "value": "color-mix(in oklab, var(--primary) 80%, transparent)",
+            "description": "Fill of the default variant on hover."
+        },
+        "button-default-foreground": {
+            "type": "color",
+            "value": "var(--primary-foreground)",
+            "description": "Label of the default variant."
+        },
+        "button-outline-background": {
+            "type": "color",
+            "light": "var(--background)",
+            "dark": "var(--control)",
+            "description": "Fill of the outline variant."
+        },
+        "button-outline-background-hover": {
+            "type": "color",
+            "value": "var(--control-hover)",
+            "description": "Fill of the outline variant on hover or while its popup is open."
+        },
+        "button-outline-border": {
+            "type": "color",
+            "light": "var(--border)",
+            "dark": "var(--input)",
+            "description": "Border of the outline variant."
+        },
+        "button-outline-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-xs)",
+            "description": "Elevation of the outline variant."
+        },
+        "button-secondary-background": {
+            "type": "color",
+            "value": "var(--secondary)",
+            "description": "Fill of the secondary variant."
+        },
+        "button-secondary-background-hover": {
+            "type": "color",
+            "value": "var(--secondary-hover)",
+            "description": "Fill of the secondary variant on hover."
+        },
+        "button-secondary-foreground": {
+            "type": "color",
+            "value": "var(--secondary-foreground)",
+            "description": "Label of the secondary variant."
+        },
+        "button-ghost-background-hover": {
+            "type": "color",
+            "light": "var(--muted)",
+            "dark": "color-mix(in oklab, var(--muted) 50%, transparent)",
+            "description": "Fill of the ghost variant on hover."
+        },
+        "button-destructive-background": {
+            "type": "color",
+            "value": "var(--destructive-subtle)",
+            "description": "Fill of the destructive variant."
+        },
+        "button-destructive-background-hover": {
+            "type": "color",
+            "value": "var(--destructive-subtle-hover)",
+            "description": "Fill of the destructive variant on hover."
+        },
+        "button-destructive-foreground": {
+            "type": "color",
+            "value": "var(--destructive)",
+            "description": "Label of the destructive variant."
+        },
+        "button-link-foreground": {
+            "type": "color",
+            "value": "var(--primary)",
+            "description": "Label of the link variant."
+        }
+    },
+    "controls": [
+        {
+            "prop": "variant",
+            "type": "select",
+            "options": [
+                "default",
+                "outline",
+                "secondary",
+                "ghost",
+                "destructive",
+                "link"
+            ],
+            "default": "default"
+        },
+        {
+            "prop": "size",
+            "type": "select",
+            "options": [
+                "default",
+                "xs",
+                "sm",
+                "lg",
+                "icon",
+                "icon-xs",
+                "icon-sm",
+                "icon-lg"
+            ],
+            "default": "default"
+        },
+        {
+            "prop": "children",
+            "label": "Label",
+            "type": "text",
+            "default": "Save changes"
+        },
+        {
+            "prop": "icon",
+            "label": "Icon",
+            "type": "boolean",
+            "default": false
+        },
+        { "prop": "disabled", "type": "boolean", "default": false }
+    ]
+}

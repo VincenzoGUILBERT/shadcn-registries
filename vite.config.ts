@@ -5,9 +5,11 @@ import react from '@vitejs/plugin-react';
 import laravel from 'laravel-vite-plugin';
 import { bunny } from 'laravel-vite-plugin/fonts';
 import { defineConfig, lazyPlugins } from 'vite-plus';
+import { registryTokens } from './vite/registry-tokens';
 
 export default defineConfig({
     plugins: lazyPlugins(() => [
+        registryTokens(),
         laravel({
             input: ['resources/css/app.css', 'resources/js/app.tsx'],
             refresh: true,

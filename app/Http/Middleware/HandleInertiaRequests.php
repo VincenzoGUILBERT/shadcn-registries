@@ -1,7 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Middleware;
 
+use App\Registry\RegistryPresenter;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -16,15 +19,7 @@ class HandleInertiaRequests extends Middleware
      */
     protected $rootView = 'app';
 
-    /**
-     * Determines the current asset version.
-     *
-     * @see https://inertiajs.com/asset-versioning
-     */
-    public function version(Request $request): ?string
-    {
-        return parent::version($request);
-    }
+    public function __construct(private readonly RegistryPresenter $presenter) {}
 
     /**
      * Define the props that are shared by default.
@@ -37,10 +32,12 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
-            'name' => config('app.name'),
-            'auth' => [
-                'user' => $request->user(),
+            'app' => [
+                'name' => config()->string('app.name'),
+                'canWrite' => app()->environment('local'),
+                'baseUrl' => url('/'),
             ],
+            'nav' => fn (): array => $this->presenter->navigation(),
         ];
     }
 }

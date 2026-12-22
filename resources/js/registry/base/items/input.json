@@ -1,0 +1,49 @@
+{
+    "name": "input",
+    "type": "registry:ui",
+    "title": "Input",
+    "description": "Single-line text field with focus, invalid, disabled and file states.",
+    "category": "forms",
+    "tokens": {
+        "input-background": {
+            "type": "color",
+            "value": "var(--control)",
+            "description": "Fill of the field."
+        },
+        "input-border": {
+            "type": "color",
+            "value": "var(--input)",
+            "description": "Border at rest."
+        },
+        "input-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of the field."
+        },
+        "input-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-xs)",
+            "description": "Elevation of the field."
+        }
+    },
+    "controls": [
+        {
+            "prop": "type",
+            "type": "select",
+            "options": [
+                "text",
+                "email",
+                "password",
+                "number",
+                "search",
+                "url",
+                "date",
+                "file"
+            ],
+            "default": "text"
+        },
+        { "prop": "placeholder", "type": "text", "default": "Search projects" },
+        { "prop": "disabled", "type": "boolean", "default": false },
+        { "prop": "invalid", "type": "boolean", "default": false }
+    ]
+}

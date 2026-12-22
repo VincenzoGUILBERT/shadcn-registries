@@ -1,0 +1,30 @@
+{
+    "name": "{{ name }}",
+    "type": "registry:ui",
+    "title": "{{ title }}",
+    "description": "",
+    "category": "{{ category }}",
+    "tokens": {
+        "{{ name }}-radius": {
+            "type": "radius",
+            "value": "var(--radius)"
+        },
+        "{{ name }}-duration": {
+            "type": "duration",
+            "value": "var(--duration-fast)"
+        }
+    },
+    "controls": [
+        {
+            "prop": "variant",
+            "type": "select",
+            "options": ["default", "muted"],
+            "default": "default"
+        },
+        {
+            "prop": "children",
+            "type": "text",
+            "default": "{{ title }}"
+        }
+    ]
+}

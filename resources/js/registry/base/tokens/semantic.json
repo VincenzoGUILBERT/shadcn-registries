@@ -1,0 +1,712 @@
+{
+    "tokens": {
+        "background": {
+            "type": "color",
+            "group": "surface",
+            "light": "var(--white)",
+            "dark": "var(--neutral-950)",
+            "description": "Page background."
+        },
+        "foreground": {
+            "type": "color",
+            "group": "surface",
+            "light": "var(--neutral-950)",
+            "dark": "var(--neutral-50)",
+            "description": "Default text colour."
+        },
+        "card": {
+            "type": "color",
+            "group": "surface",
+            "light": "var(--white)",
+            "dark": "var(--neutral-900)",
+            "description": "Surface of cards and panels."
+        },
+        "card-foreground": {
+            "type": "color",
+            "group": "surface",
+            "light": "var(--neutral-950)",
+            "dark": "var(--neutral-50)"
+        },
+        "popover": {
+            "type": "color",
+            "group": "surface",
+            "light": "var(--white)",
+            "dark": "var(--neutral-900)",
+            "description": "Surface of anything floating: menus, popovers, dialogs."
+        },
+        "popover-foreground": {
+            "type": "color",
+            "group": "surface",
+            "light": "var(--neutral-950)",
+            "dark": "var(--neutral-50)"
+        },
+        "surface-border": {
+            "type": "color",
+            "group": "surface",
+            "value": "color-mix(in oklab, var(--foreground) 10%, transparent)",
+            "description": "Hairline ring around cards, popups and dialogs."
+        },
+        "overlay": {
+            "type": "color",
+            "group": "surface",
+            "value": "var(--black-alpha-10)",
+            "description": "Scrim behind modal surfaces."
+        },
+        "primary": {
+            "type": "color",
+            "group": "action",
+            "light": "var(--neutral-900)",
+            "dark": "var(--neutral-200)",
+            "description": "Main call to action."
+        },
+        "primary-foreground": {
+            "type": "color",
+            "group": "action",
+            "light": "var(--neutral-50)",
+            "dark": "var(--neutral-900)"
+        },
+        "primary-subtle": {
+            "type": "color",
+            "group": "action",
+            "light": "oklch(from var(--primary) 0.93 calc(c * 0.4) h)",
+            "dark": "oklch(from var(--primary) 0.3 calc(c * 0.4) h)",
+            "description": "Pale tint of the primary hue; pair it with foreground."
+        },
+        "primary-subtle-hover": {
+            "type": "color",
+            "group": "action",
+            "light": "oklch(from var(--primary) 0.88 calc(c * 0.5) h)",
+            "dark": "oklch(from var(--primary) 0.35 calc(c * 0.5) h)"
+        },
+        "secondary": {
+            "type": "color",
+            "group": "action",
+            "light": "var(--neutral-100)",
+            "dark": "var(--neutral-800)",
+            "description": "Lower-emphasis action."
+        },
+        "secondary-foreground": {
+            "type": "color",
+            "group": "action",
+            "light": "var(--neutral-900)",
+            "dark": "var(--neutral-50)"
+        },
+        "secondary-hover": {
+            "type": "color",
+            "group": "action",
+            "value": "color-mix(in oklch, var(--secondary), var(--foreground) 5%)",
+            "description": "Hover state of secondary surfaces."
+        },
+        "muted": {
+            "type": "color",
+            "group": "surface",
+            "light": "var(--neutral-100)",
+            "dark": "var(--neutral-800)",
+            "description": "Quiet background: hover rows, tracks, wells."
+        },
+        "muted-foreground": {
+            "type": "color",
+            "group": "surface",
+            "light": "var(--neutral-500)",
+            "dark": "var(--neutral-400)",
+            "description": "Secondary text and icons."
+        },
+        "muted-hover": {
+            "type": "color",
+            "group": "surface",
+            "value": "color-mix(in oklch, var(--muted), var(--foreground) 5%)",
+            "description": "Hover state of muted surfaces."
+        },
+        "accent": {
+            "type": "color",
+            "group": "surface",
+            "light": "var(--neutral-100)",
+            "dark": "var(--neutral-800)",
+            "description": "Highlighted item in menus and lists."
+        },
+        "accent-foreground": {
+            "type": "color",
+            "group": "surface",
+            "light": "var(--neutral-900)",
+            "dark": "var(--neutral-50)"
+        },
+        "destructive": {
+            "type": "color",
+            "group": "status",
+            "light": "var(--red-600)",
+            "dark": "var(--red-400)",
+            "description": "Dangerous actions and errors. Readable both as fill and as text."
+        },
+        "destructive-foreground": {
+            "type": "color",
+            "group": "status",
+            "light": "var(--white)",
+            "dark": "var(--red-950)",
+            "description": "Text on a solid destructive fill."
+        },
+        "destructive-subtle": {
+            "type": "color",
+            "group": "status",
+            "light": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+            "dark": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+            "description": "Tinted destructive background; pair it with destructive as text."
+        },
+        "destructive-subtle-hover": {
+            "type": "color",
+            "group": "status",
+            "light": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+            "dark": "color-mix(in oklab, var(--destructive) 30%, transparent)"
+        },
+        "destructive-border": {
+            "type": "color",
+            "group": "status",
+            "light": "var(--destructive)",
+            "dark": "color-mix(in oklab, var(--destructive) 50%, transparent)",
+            "description": "Border of invalid controls."
+        },
+        "destructive-ring": {
+            "type": "color",
+            "group": "status",
+            "light": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+            "dark": "color-mix(in oklab, var(--destructive) 40%, transparent)",
+            "description": "Focus/invalid ring of destructive and invalid controls."
+        },
+        "success": {
+            "type": "color",
+            "group": "status",
+            "light": "var(--green-700)",
+            "dark": "var(--green-400)",
+            "description": "Positive outcome. Readable both as fill and as text."
+        },
+        "success-foreground": {
+            "type": "color",
+            "group": "status",
+            "light": "var(--white)",
+            "dark": "var(--green-950)",
+            "description": "Text on a solid success fill."
+        },
+        "success-subtle": {
+            "type": "color",
+            "group": "status",
+            "light": "color-mix(in oklab, var(--success) 10%, transparent)",
+            "dark": "color-mix(in oklab, var(--success) 20%, transparent)",
+            "description": "Tinted success background; pair it with success as text."
+        },
+        "warning": {
+            "type": "color",
+            "group": "status",
+            "light": "var(--amber-700)",
+            "dark": "var(--amber-400)",
+            "description": "Needs attention. Readable both as fill and as text."
+        },
+        "warning-foreground": {
+            "type": "color",
+            "group": "status",
+            "light": "var(--white)",
+            "dark": "var(--amber-950)",
+            "description": "Text on a solid warning fill."
+        },
+        "warning-subtle": {
+            "type": "color",
+            "group": "status",
+            "light": "color-mix(in oklab, var(--warning) 10%, transparent)",
+            "dark": "color-mix(in oklab, var(--warning) 20%, transparent)",
+            "description": "Tinted warning background; pair it with warning as text."
+        },
+        "info": {
+            "type": "color",
+            "group": "status",
+            "light": "var(--blue-600)",
+            "dark": "var(--blue-400)",
+            "description": "Neutral information. Readable both as fill and as text."
+        },
+        "info-foreground": {
+            "type": "color",
+            "group": "status",
+            "light": "var(--white)",
+            "dark": "var(--blue-950)",
+            "description": "Text on a solid info fill."
+        },
+        "info-subtle": {
+            "type": "color",
+            "group": "status",
+            "light": "color-mix(in oklab, var(--info) 10%, transparent)",
+            "dark": "color-mix(in oklab, var(--info) 20%, transparent)",
+            "description": "Tinted info background; pair it with info as text."
+        },
+        "border": {
+            "type": "color",
+            "group": "control",
+            "light": "var(--neutral-200)",
+            "dark": "var(--white-alpha-10)",
+            "description": "Default border and separator."
+        },
+        "input": {
+            "type": "color",
+            "group": "control",
+            "light": "var(--neutral-200)",
+            "dark": "var(--white-alpha-15)",
+            "description": "Border of form controls."
+        },
+        "control": {
+            "type": "color",
+            "group": "control",
+            "light": "transparent",
+            "dark": "color-mix(in oklab, var(--input) 30%, transparent)",
+            "description": "Fill of form controls (inputs, selects, checkboxes)."
+        },
+        "control-hover": {
+            "type": "color",
+            "group": "control",
+            "light": "var(--muted)",
+            "dark": "color-mix(in oklab, var(--input) 50%, transparent)",
+            "description": "Fill of form controls on hover."
+        },
+        "control-thumb": {
+            "type": "color",
+            "group": "control",
+            "value": "var(--white)",
+            "description": "Draggable thumb, white in both modes."
+        },
+        "ring": {
+            "type": "color",
+            "group": "focus",
+            "light": "var(--neutral-400)",
+            "dark": "var(--neutral-500)",
+            "description": "Focus colour: border at full strength, halo through focus-ring."
+        },
+        "focus-ring": {
+            "type": "color",
+            "group": "focus",
+            "value": "color-mix(in oklab, var(--ring) 50%, transparent)",
+            "description": "Translucent halo drawn around the focused element."
+        },
+        "focus-ring-width": {
+            "type": "dimension",
+            "group": "focus",
+            "value": "var(--stroke-3)",
+            "description": "Thickness of the focus halo."
+        },
+        "chart-1": {
+            "type": "color",
+            "group": "chart",
+            "light": "var(--neutral-300)",
+            "dark": "var(--neutral-300)"
+        },
+        "chart-2": {
+            "type": "color",
+            "group": "chart",
+            "light": "var(--neutral-500)",
+            "dark": "var(--neutral-500)"
+        },
+        "chart-3": {
+            "type": "color",
+            "group": "chart",
+            "light": "var(--neutral-600)",
+            "dark": "var(--neutral-600)"
+        },
+        "chart-4": {
+            "type": "color",
+            "group": "chart",
+            "light": "var(--neutral-700)",
+            "dark": "var(--neutral-700)"
+        },
+        "chart-5": {
+            "type": "color",
+            "group": "chart",
+            "light": "var(--neutral-800)",
+            "dark": "var(--neutral-800)"
+        },
+        "sidebar": {
+            "type": "color",
+            "group": "sidebar",
+            "light": "var(--neutral-50)",
+            "dark": "var(--neutral-900)"
+        },
+        "sidebar-foreground": {
+            "type": "color",
+            "group": "sidebar",
+            "light": "var(--neutral-950)",
+            "dark": "var(--neutral-50)"
+        },
+        "sidebar-primary": {
+            "type": "color",
+            "group": "sidebar",
+            "light": "var(--neutral-900)",
+            "dark": "var(--blue-700)"
+        },
+        "sidebar-primary-foreground": {
+            "type": "color",
+            "group": "sidebar",
+            "light": "var(--neutral-50)",
+            "dark": "var(--neutral-50)"
+        },
+        "sidebar-accent": {
+            "type": "color",
+            "group": "sidebar",
+            "light": "var(--neutral-100)",
+            "dark": "var(--neutral-800)"
+        },
+        "sidebar-accent-foreground": {
+            "type": "color",
+            "group": "sidebar",
+            "light": "var(--neutral-900)",
+            "dark": "var(--neutral-50)"
+        },
+        "sidebar-border": {
+            "type": "color",
+            "group": "sidebar",
+            "light": "var(--neutral-200)",
+            "dark": "var(--white-alpha-10)"
+        },
+        "sidebar-ring": {
+            "type": "color",
+            "group": "sidebar",
+            "light": "var(--neutral-400)",
+            "dark": "var(--neutral-500)"
+        },
+        "radius": {
+            "type": "radius",
+            "group": "radius",
+            "value": "var(--radius-base)",
+            "description": "Master radius; the whole scale follows it."
+        },
+        "radius-xs": {
+            "type": "radius",
+            "group": "radius",
+            "value": "calc(var(--radius) * 0.2)",
+            "description": "Tiny marks: tooltip arrow, legend swatch.",
+            "theme": true
+        },
+        "radius-sm": {
+            "type": "radius",
+            "group": "radius",
+            "value": "calc(var(--radius) * 0.6)",
+            "description": "Items nested in a popup.",
+            "theme": true
+        },
+        "radius-md": {
+            "type": "radius",
+            "group": "radius",
+            "value": "calc(var(--radius) * 0.8)",
+            "description": "Controls: buttons, inputs.",
+            "theme": true
+        },
+        "radius-lg": {
+            "type": "radius",
+            "group": "radius",
+            "value": "var(--radius)",
+            "description": "Popups and wells.",
+            "theme": true
+        },
+        "radius-xl": {
+            "type": "radius",
+            "group": "radius",
+            "value": "calc(var(--radius) * 1.4)",
+            "description": "Cards and dialogs.",
+            "theme": true
+        },
+        "radius-2xl": {
+            "type": "radius",
+            "group": "radius",
+            "value": "calc(var(--radius) * 1.8)",
+            "theme": true
+        },
+        "radius-3xl": {
+            "type": "radius",
+            "group": "radius",
+            "value": "calc(var(--radius) * 2.2)",
+            "theme": true
+        },
+        "radius-4xl": {
+            "type": "radius",
+            "group": "radius",
+            "value": "calc(var(--radius) * 2.6)",
+            "description": "Pills such as badges.",
+            "theme": true
+        },
+        "radius-control-sm": {
+            "type": "radius",
+            "group": "radius",
+            "value": "min(var(--radius-md), var(--radius-cap-sm))",
+            "description": "Controls 32px high: follows radius-md, capped so they never look like pills."
+        },
+        "radius-control-xs": {
+            "type": "radius",
+            "group": "radius",
+            "value": "min(var(--radius-md), var(--radius-cap-xs))",
+            "description": "Controls 24px high: follows radius-md, capped."
+        },
+        "radius-inner": {
+            "type": "radius",
+            "group": "radius",
+            "value": "max(0px, calc(var(--radius) - var(--radius-inset)))",
+            "description": "Elements inset in a control (kbd or button inside an input group)."
+        },
+        "radius-indicator": {
+            "type": "radius",
+            "group": "radius",
+            "value": "calc(var(--radius) * 0.4)",
+            "description": "16px indicators: checkbox, choice box."
+        },
+        "font-sans": {
+            "type": "font-family",
+            "group": "typography",
+            "value": "var(--font-family-inter)",
+            "description": "Body and UI text.",
+            "theme": "--font-sans"
+        },
+        "font-heading": {
+            "type": "font-family",
+            "group": "typography",
+            "value": "var(--font-sans)",
+            "description": "Titles; follows font-sans unless overridden.",
+            "theme": "--font-heading"
+        },
+        "font-mono": {
+            "type": "font-family",
+            "group": "typography",
+            "value": "var(--font-family-jetbrains-mono)",
+            "description": "Code, shortcuts, token names.",
+            "theme": "--font-mono"
+        },
+        "font-size-2xs": {
+            "type": "font-size",
+            "group": "typography",
+            "value": "var(--text-size-10)",
+            "description": "Micro labels (shortcut hints). Below text-xs."
+        },
+        "font-size-caption": {
+            "type": "font-size",
+            "group": "typography",
+            "value": "var(--text-size-13)",
+            "description": "Between text-xs and text-sm (calendar weekdays)."
+        },
+        "spacing": {
+            "type": "dimension",
+            "group": "layout",
+            "value": "var(--spacing-unit)",
+            "description": "Base step of all spacing and sizing utilities; lower it for a denser UI.",
+            "theme": "--spacing"
+        },
+        "viewport-gutter": {
+            "type": "dimension",
+            "group": "layout",
+            "value": "calc(var(--spacing) * 8)",
+            "description": "Total horizontal space a centred modal keeps from the viewport edges."
+        },
+        "border-width": {
+            "type": "dimension",
+            "group": "layout",
+            "value": "var(--stroke-1)",
+            "description": "Width of the bare border/border-t/divide utilities.",
+            "theme": "--default-border-width"
+        },
+        "shadow-none": {
+            "type": "shadow",
+            "group": "elevation",
+            "value": "var(--elevation-none)",
+            "description": "Flat. Default for tier 3 shadows of surfaces that have none."
+        },
+        "shadow-2xs": {
+            "type": "shadow",
+            "group": "elevation",
+            "value": "var(--elevation-2xs)",
+            "description": "Barely-there lift.",
+            "theme": "--shadow-2xs"
+        },
+        "shadow-xs": {
+            "type": "shadow",
+            "group": "elevation",
+            "value": "var(--elevation-xs)",
+            "description": "Controls and cards.",
+            "theme": "--shadow-xs"
+        },
+        "shadow-sm": {
+            "type": "shadow",
+            "group": "elevation",
+            "value": "var(--elevation-sm)",
+            "description": "Active tab, small raised parts.",
+            "theme": "--shadow-sm"
+        },
+        "shadow-md": {
+            "type": "shadow",
+            "group": "elevation",
+            "value": "var(--elevation-md)",
+            "description": "Popups.",
+            "theme": "--shadow-md"
+        },
+        "shadow-lg": {
+            "type": "shadow",
+            "group": "elevation",
+            "value": "var(--elevation-lg)",
+            "description": "Submenus, sheets, toasts.",
+            "theme": "--shadow-lg"
+        },
+        "shadow-xl": {
+            "type": "shadow",
+            "group": "elevation",
+            "value": "var(--elevation-xl)",
+            "description": "Chart tooltip.",
+            "theme": "--shadow-xl"
+        },
+        "shadow-2xl": {
+            "type": "shadow",
+            "group": "elevation",
+            "value": "var(--elevation-2xl)",
+            "description": "Largest elevation.",
+            "theme": "--shadow-2xl"
+        },
+        "duration-instant": {
+            "type": "duration",
+            "group": "motion",
+            "value": "var(--duration-0)",
+            "description": "No transition, e.g. while dragging."
+        },
+        "duration-fast": {
+            "type": "duration",
+            "group": "motion",
+            "value": "var(--duration-100)",
+            "description": "Popups, dialogs, row highlights."
+        },
+        "duration-moderate": {
+            "type": "duration",
+            "group": "motion",
+            "value": "var(--duration-150)",
+            "description": "Default of the bare transition-* utilities.",
+            "theme": "--default-transition-duration"
+        },
+        "duration-normal": {
+            "type": "duration",
+            "group": "motion",
+            "value": "var(--duration-200)",
+            "description": "Expanding or sliding parts: sidebar, sheet, collapsible."
+        },
+        "duration-slow": {
+            "type": "duration",
+            "group": "motion",
+            "value": "var(--duration-300)",
+            "description": "Icon rotations, content cross-fades."
+        },
+        "duration-slower": {
+            "type": "duration",
+            "group": "motion",
+            "value": "var(--duration-350)",
+            "description": "Morphing popups (navigation menu)."
+        },
+        "duration-slowest": {
+            "type": "duration",
+            "group": "motion",
+            "value": "var(--duration-450)",
+            "description": "Full-size surfaces: drawer, toast stack."
+        },
+        "ease-standard": {
+            "type": "easing",
+            "group": "motion",
+            "value": "var(--curve-in-out)",
+            "description": "State changes in place. Default of the bare transition-* utilities.",
+            "theme": "--ease-standard"
+        },
+        "ease-default": {
+            "type": "easing",
+            "group": "motion",
+            "value": "var(--ease-standard)",
+            "description": "Curve of the bare transition-* utilities.",
+            "theme": "--default-transition-timing-function"
+        },
+        "ease-emphasized": {
+            "type": "easing",
+            "group": "motion",
+            "value": "var(--curve-out-strong)",
+            "description": "Prominent entrances and morphs.",
+            "theme": "--ease-emphasized"
+        },
+        "ease-enter": {
+            "type": "easing",
+            "group": "motion",
+            "value": "var(--curve-out)",
+            "description": "Small elements appearing.",
+            "theme": "--ease-enter"
+        },
+        "ease-exit": {
+            "type": "easing",
+            "group": "motion",
+            "value": "var(--curve-in-strong)",
+            "description": "Elements leaving.",
+            "theme": "--ease-exit"
+        },
+        "ease-spatial": {
+            "type": "easing",
+            "group": "motion",
+            "value": "var(--curve-spatial)",
+            "description": "Large surfaces crossing the screen, and their scrim.",
+            "theme": "--ease-spatial"
+        },
+        "z-base": {
+            "type": "z-index",
+            "group": "layer",
+            "value": "var(--layer-0)",
+            "description": "Resets a local stacking context."
+        },
+        "z-raised": {
+            "type": "z-index",
+            "group": "layer",
+            "value": "var(--layer-10)",
+            "description": "Local lift inside a component (focused item, badge on an avatar)."
+        },
+        "z-sticky": {
+            "type": "z-index",
+            "group": "layer",
+            "value": "var(--layer-20)",
+            "description": "Sticky headers and rails."
+        },
+        "z-dropdown": {
+            "type": "z-index",
+            "group": "layer",
+            "value": "var(--layer-50)",
+            "description": "Menus and selects. Shares its level with the other floating layers so the last one opened wins."
+        },
+        "z-overlay": {
+            "type": "z-index",
+            "group": "layer",
+            "value": "var(--layer-50)",
+            "description": "Scrims. Shares its level with the other floating layers so the last one opened wins."
+        },
+        "z-modal": {
+            "type": "z-index",
+            "group": "layer",
+            "value": "var(--layer-50)",
+            "description": "Dialogs, sheets, drawers. Shares its level with the other floating layers so the last one opened wins."
+        },
+        "z-popover": {
+            "type": "z-index",
+            "group": "layer",
+            "value": "var(--layer-50)",
+            "description": "Popovers, hover cards. Shares its level with the other floating layers so the last one opened wins."
+        },
+        "z-toast": {
+            "type": "z-index",
+            "group": "layer",
+            "value": "var(--layer-100)",
+            "description": "Notifications, above any modal."
+        },
+        "z-tooltip": {
+            "type": "z-index",
+            "group": "layer",
+            "value": "var(--layer-110)",
+            "description": "Always on top."
+        },
+        "disabled-opacity": {
+            "type": "opacity",
+            "group": "effect",
+            "value": "var(--alpha-50)",
+            "description": "Opacity of disabled controls."
+        },
+        "overlay-blur": {
+            "type": "blur",
+            "group": "effect",
+            "value": "var(--blur-size-4)",
+            "description": "Backdrop blur behind modal scrims."
+        }
+    }
+}

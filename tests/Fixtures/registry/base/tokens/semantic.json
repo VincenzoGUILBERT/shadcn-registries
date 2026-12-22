@@ -1,0 +1,35 @@
+{
+    "tokens": {
+        "background": {
+            "type": "color",
+            "group": "surface",
+            "description": "Page background.",
+            "light": "var(--neutral-0)",
+            "dark": "var(--neutral-900)"
+        },
+        "primary": {
+            "type": "color",
+            "light": "var(--neutral-900)",
+            "dark": "var(--neutral-0)"
+        },
+        "shade": {
+            "type": "color",
+            "theme": false,
+            "value": "color-mix(in oklch, var(--primary) 10%, transparent)"
+        },
+        "radius": { "type": "radius", "value": "0.5rem" },
+        "radius-md": {
+            "type": "radius",
+            "theme": true,
+            "value": "calc(var(--radius) * 0.8)"
+        },
+        "elevation": {
+            "type": "shadow",
+            "theme": "--shadow-raised",
+            "value": "0 1px 2px var(--shade)"
+        },
+        "duration-fast": { "type": "duration", "value": "var(--ms-150)" },
+        "duration-slow": { "type": "duration", "value": "var(--ms-300)" },
+        "z-popover": { "type": "z-index", "value": "var(--level-50)" }
+    }
+}

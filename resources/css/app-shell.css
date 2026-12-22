@@ -1,1 +1,51 @@
-/* App shell styles (non-token). */
+/*
+ * Non-utility CSS of the Registry Forge UI. Token-only, like everything else.
+ */
+
+:root {
+    color-scheme: light;
+}
+
+.dark {
+    color-scheme: dark;
+}
+
+/* Preview canvas: dotted grid drawn with the border token. */
+@utility canvas-dots {
+    background-image: radial-gradient(
+        circle at center,
+        color-mix(in oklab, var(--muted-foreground) 35%, transparent) 1px,
+        transparent 1px
+    );
+    background-size: calc(var(--spacing) * 4) calc(var(--spacing) * 4);
+}
+
+/* Checkerboard behind swatches, so translucent colours read as such. */
+@utility swatch-checker {
+    background-image: conic-gradient(
+        var(--muted-foreground) 25%,
+        var(--background) 0 50%,
+        var(--muted-foreground) 0 75%,
+        var(--background) 0
+    );
+    background-size: calc(var(--spacing) * 2) calc(var(--spacing) * 2);
+}
+
+/* Motion specimen for duration and easing tokens. */
+@utility motion-specimen {
+    animation: motion-specimen var(--specimen-duration, var(--duration-slow))
+        var(--specimen-easing, var(--ease-standard)) infinite alternate;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+@keyframes motion-specimen {
+    from {
+        left: 0;
+    }
+    to {
+        left: calc(100% - var(--spacing) * 3);
+    }
+}

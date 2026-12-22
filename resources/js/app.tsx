@@ -1,10 +1,13 @@
 import { createInertiaApp } from '@inertiajs/react';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+import { AppShell } from '@/components/shell/app-shell';
+
+const appName = import.meta.env.VITE_APP_NAME || 'Registry Forge';
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
+    layout: () => AppShell,
     progress: {
-        color: '#4B5563',
+        color: 'var(--primary)',
     },
 });
