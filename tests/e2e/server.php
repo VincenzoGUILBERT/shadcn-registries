@@ -2,7 +2,8 @@
 
 /*
 | Router of the server started by the end-to-end tests: `php artisan serve`, except that the built
-| assets are used even while `npm run dev` is running in the same checkout.
+| assets are used even while `npm run dev` is running in the same checkout, and that the registries
+| come from REGISTRY_PATH: those of the application, and one that extends them.
 */
 
 use Illuminate\Foundation\Application;
@@ -22,5 +23,8 @@ require "{$root}/vendor/autoload.php";
 
 /** @var Application $app */
 $app = require "{$root}/bootstrap/app.php";
-$app->booted(static fn () => Vite::useHotFile("{$root}/public/hot-ignored-by-e2e"));
+$app->booted(static function (): void {
+    Vite::useHotFile(public_path('hot-ignored-by-e2e'));
+    config(['registry.path' => getenv('REGISTRY_PATH')]);
+});
 $app->handleRequest(Request::capture());

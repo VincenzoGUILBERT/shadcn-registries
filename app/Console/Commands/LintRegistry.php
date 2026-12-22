@@ -65,7 +65,7 @@ final class LintRegistry extends Command
         $this->line("  {$status} <options=bold>{$report->registry}</>: {$summary->errorCount} errors, {$summary->warningCount} warnings{$ignored}");
 
         foreach ($summary->ignored as $violation) {
-            $this->line('    <fg=gray>ignored '.OutputFormatter::escape("{$violation->file}:{$violation->line} {$violation->rule}: {$violation->snippet}").'</>');
+            $this->line('    <fg=gray>ignored '.OutputFormatter::escape("{$violation->file}:{$violation->line} {$violation->rule}: {$violation->snippet} ({$violation->reason})").'</>');
         }
     }
 

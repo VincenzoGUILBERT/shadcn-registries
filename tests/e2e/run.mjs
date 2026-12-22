@@ -4,7 +4,8 @@
  */
 import { randomBytes } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { readdir, rm, stat } from 'node:fs/promises';
+import { cp, mkdtemp, readdir, rm, stat } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { testApplication } from './app.mjs';
@@ -22,6 +23,7 @@ import {
 
 const startedAt = performance.now();
 let browser;
+let registries;
 
 for (const signal of ['SIGINT', 'SIGTERM']) {
     process.on(signal, () => {
@@ -37,6 +39,15 @@ try {
     if (await isBuildStale()) {
         await step('build the assets', () => run('npm', ['run', 'build']));
     }
+
+    registries = await mkdtemp(join(tmpdir(), 'registries-'));
+    await cp(join(root, 'resources/js/registry'), registries, {
+        recursive: true,
+        filter: (source) => !source.endsWith('_drafts'),
+    });
+    await cp(join(import.meta.dirname, 'registries'), registries, {
+        recursive: true,
+    });
 
     browser = await step('launch the browser', launchBrowser);
     const app = await step('start the application', () =>
@@ -58,6 +69,7 @@ try {
                     CACHE_STORE: 'array',
                     LOG_CHANNEL: 'stderr',
                     PHP_CLI_SERVER_WORKERS: '4',
+                    REGISTRY_PATH: registries,
                     SESSION_DRIVER: 'array',
                 },
             },
@@ -82,6 +94,10 @@ try {
 } finally {
     await browser?.close();
     stopAll();
+
+    if (registries) {
+        await rm(registries, { recursive: true, force: true });
+    }
 }
 
 const seconds = ((performance.now() - startedAt) / 1000).toFixed(0);

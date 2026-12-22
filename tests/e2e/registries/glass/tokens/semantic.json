@@ -1,0 +1,16 @@
+{
+    "tokens": {
+        "glass": {
+            "type": "color",
+            "light": "color-mix(in oklab, var(--card) 60%, transparent)",
+            "dark": "color-mix(in oklab, var(--card) 45%, transparent)",
+            "description": "Translucent surface.",
+            "group": "glass"
+        },
+        "glass-blur": {
+            "type": "blur",
+            "value": "var(--glass-blur-md)",
+            "description": "Blur behind glass surfaces."
+        }
+    }
+}

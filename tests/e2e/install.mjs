@@ -16,8 +16,18 @@ import {
     step,
 } from './support.mjs';
 
-const COMPONENTS = ['button', 'dialog', 'sidebar', 'code-block', 'chart'];
-const PRESET = 'theme-ocean';
+const COMPONENTS = [
+    '@base/button',
+    '@base/dialog',
+    '@base/sidebar',
+    '@base/code-block',
+    '@base/use-highlighted-code',
+    '@base/chart',
+    // Extends @base: its own item brings @base/card.
+    '@glass/glass-card',
+];
+const PRESET = '@base/theme-ocean';
+const PRESET_WITH_FONT = '@base/theme-sunset';
 
 /** Where the aliases of consumer/components.json put each type of file. */
 const DIRECTORIES = {
@@ -55,18 +65,10 @@ async function install(browser, app, stock, directory) {
     );
     const cli = `shadcn@${dependencies.shadcn.match(/\d+/)[0]}`;
     const add = (names, ...flags) =>
-        run(
-            'npx',
-            [
-                '--yes',
-                cli,
-                'add',
-                ...names.map((name) => `@base/${name}`),
-                '--yes',
-                ...flags,
-            ],
-            { cwd: directory, env: { REGISTRY_URL: stock.url } },
-        );
+        run('npx', ['--yes', cli, 'add', ...names, '--yes', ...flags], {
+            cwd: directory,
+            env: { REGISTRY_URL: stock.url },
+        });
 
     await step('create a blank project', async () => {
         await cp(join(import.meta.dirname, 'consumer'), directory, {
@@ -74,7 +76,10 @@ async function install(browser, app, stock, directory) {
         });
         const file = join(directory, 'components.json');
         const config = JSON.parse(await readFile(file, 'utf8'));
-        config.registries = { '@base': `${app.origin}/r/base/{name}.json` };
+        config.registries = {
+            '@base': `${app.origin}/r/base/{name}.json`,
+            '@glass': `${app.origin}/r/glass/{name}.json`,
+        };
         await writeFile(file, JSON.stringify(config, null, 4));
         await run('npm', ['install', '--no-audit', '--no-fund'], {
             cwd: directory,
@@ -129,7 +134,7 @@ async function install(browser, app, stock, directory) {
 
     await check('the preset overrides the tokens', async () => {
         const css = await readCss();
-        const preset = await json(`${app.origin}/r/base/${PRESET}.json`);
+        const preset = await json(itemUrl(app, PRESET));
 
         assertEmpty(
             missingVariables(preset, css),
@@ -142,13 +147,6 @@ async function install(browser, app, stock, directory) {
     });
 
     await step('the project typechecks and builds', async () => {
-        // The CLI installs the font packages, importing them is left to the project.
-        const tokens = await json(`${app.origin}/r/base/tokens.json`);
-        const fonts = tokens.dependencies.map((name) => `@import '${name}';\n`);
-        await writeFile(
-            stylesheet,
-            fonts.join('') + (await readFile(stylesheet, 'utf8')),
-        );
         await run('npx', ['tsc', '--noEmit'], { cwd: directory });
         await run('npx', ['vite', 'build'], { cwd: directory });
     });
@@ -158,19 +156,26 @@ async function install(browser, app, stock, directory) {
     await check(
         'a project keeps its own theme until it adds the tokens',
         async () => {
-            const stockTheme = [
-                '@import "tailwindcss";',
-                ':root { --primary: oklch(0.6 0.2 30); }',
-                '.dark { --primary: oklch(0.7 0.2 30); }',
-            ];
-            await writeFile(stylesheet, stockTheme.join('\n'));
+            // What `shadcn init` leaves, shortened.
+            const stockTheme = `
+                @import "tailwindcss";
+                @import "tw-animate-css";
+                @import "shadcn/tailwind.css";
+                @custom-variant dark (&:is(.dark *));
+                :root { --primary: oklch(0.6 0.2 30); }
+                .dark { --primary: oklch(0.7 0.2 30); }
+                @layer base {
+                    * { @apply border-border outline-ring/50; }
+                }
+            `;
+            await writeFile(stylesheet, stockTheme);
 
-            await add(['button'], '--overwrite');
+            await add(['@base/button'], '--overwrite');
             const kept = await readCss();
             assert.equal(kept.light.primary, 'oklch(0.6 0.2 30)');
             assert.equal(kept.dark.primary, 'oklch(0.7 0.2 30)');
 
-            await add(['tokens']);
+            await add(['@base/tokens']);
             const tokens = await json(`${app.origin}/r/base/tokens.json`);
             assertEmpty(
                 missingVariables(tokens, await readCss()),
@@ -179,13 +184,37 @@ async function install(browser, app, stock, directory) {
         },
     );
 
+    await check('stylesheets are imported once, fonts included', async () => {
+        await add([PRESET_WITH_FONT]);
+        const css = await readFile(stylesheet, 'utf8');
+        const { css: rules } = await json(`${app.origin}/r/base/tokens.json`);
+        const preset = await json(itemUrl(app, PRESET_WITH_FONT));
+        const imports = [...css.matchAll(/@import\s+["']([^"']+)["']/g)].map(
+            ([, name]) => name,
+        );
+        const expected = Object.keys({ ...rules, ...preset.css })
+            .filter((rule) => rule.startsWith('@import'))
+            .map((rule) => rule.split('"')[1]);
+
+        assert.deepEqual(
+            imports.sort(),
+            ['tailwindcss', ...expected].sort(),
+            'imports of the stylesheet',
+        );
+        assert.equal(
+            css.match(/@apply\s+border-border/g).length,
+            1,
+            'base rules of the stylesheet',
+        );
+    });
+
     await check('every item installs and typechecks', async () => {
         const index = await json(`${app.origin}/r/base/registry.json`);
         const names = index.items
             .filter((item) => item.type !== 'registry:theme')
-            .map((item) => item.name);
+            .map((item) => `@base/${item.name}`);
 
-        await add(names, '--overwrite');
+        await add([...names, '@glass/glass-card'], '--overwrite');
         await assertRewritten(directory);
         await assertDeclared(directory, await readCss());
         await run('npx', ['tsc', '--noEmit'], { cwd: directory });
@@ -260,6 +289,14 @@ async function testPage(browser, directory) {
             3,
             'bars of the chart',
         );
+        assert.equal(
+            await page
+                .locator('.recharts-text')
+                .first()
+                .evaluate((node) => getComputedStyle(node).fill),
+            await resolve('fill', 'var(--muted-foreground)'),
+            'axis labels of the chart',
+        );
         assert.ok(
             await page.evaluate(() =>
                 [...document.fonts].some(
@@ -272,6 +309,39 @@ async function testPage(browser, directory) {
         );
     });
 
+    await check('code is highlighted with the syntax tokens', async () => {
+        const lines = page.locator('[data-slot=code-block-content]');
+        const colorOf = (text) =>
+            lines
+                .locator('span[style]', { hasText: text })
+                .evaluate((node) => getComputedStyle(node).color);
+
+        for (const [text, token] of [
+            ['const', 'syntax-token-keyword'],
+            ['"team"', 'syntax-token-string-expression'],
+            ['Three seats', 'syntax-token-comment'],
+        ]) {
+            assert.equal(await colorOf(text), await color(token), text);
+        }
+    });
+
+    await check('an extending registry reuses the components', async () => {
+        const card = page.locator('[data-slot=glass-card]');
+
+        assert.equal(await background(card), await color('glass'));
+        assert.equal(
+            await card.evaluate(
+                (node) => getComputedStyle(node).backdropFilter,
+            ),
+            await resolve('backdrop-filter', 'blur(var(--glass-blur-md))'),
+        );
+        assert.equal(
+            await card.evaluate((node) => getComputedStyle(node).borderRadius),
+            await resolve('border-radius', 'var(--card-radius)'),
+            'radius of the base card',
+        );
+    });
+
     await check('the dialog opens and closes', async () => {
         await page.getByRole('button', { name: 'Open dialog' }).click();
         const dialog = page.getByRole('dialog', { name: 'Invite teammates' });
@@ -281,6 +351,14 @@ async function testPage(browser, directory) {
             await background(dialog),
             await color('popover'),
             'dialog background',
+        );
+        // `data-open:animate-in`: a variant of shadcn/tailwind.css and a utility of tw-animate-css.
+        assert.equal(
+            await dialog.evaluate(
+                (node) => getComputedStyle(node).animationName,
+            ),
+            'enter',
+            'dialog animation',
         );
         await page.keyboard.press('Escape');
         await dialog.waitFor({ state: 'detached' });
@@ -347,6 +425,11 @@ async function startStockRegistry() {
     };
 }
 
+/** Address of `@registry/item`. */
+function itemUrl(app, name) {
+    return `${app.origin}/r/${name.slice(1)}.json`;
+}
+
 /** The items installed by `add`, dependencies included. */
 async function resolveItems(app, names) {
     const items = new Map();
@@ -356,13 +439,9 @@ async function resolveItems(app, names) {
         const name = queue.pop();
 
         if (!items.has(name)) {
-            const item = await json(`${app.origin}/r/base/${name}.json`);
+            const item = await json(itemUrl(app, name));
             items.set(name, item);
-            queue.push(
-                ...(item.registryDependencies ?? []).map((dependency) =>
-                    dependency.replace('@base/', ''),
-                ),
-            );
+            queue.push(...(item.registryDependencies ?? []));
         }
     }
 
@@ -383,7 +462,7 @@ async function assertRewritten(directory) {
 
     for (const file of await installedFiles(directory)) {
         const content = await readFile(join(directory, file), 'utf8');
-        const match = content.match(/.*(?:@\/registry\/|registry\/base\/).*/);
+        const match = content.match(/.*(?:@\/registry\/|registry\/\w+\/).*/);
 
         if (match) {
             problems.push(`${file}: ${match[0].trim()}`);

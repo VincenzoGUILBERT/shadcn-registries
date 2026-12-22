@@ -78,12 +78,14 @@ return [
     | Prompt and validation
     |--------------------------------------------------------------------------
     |
+    | `conventions` is the documentation on tokens, shared with human authors.
     | `example` is the item shown to Claude as a finished component.
     | `packages` are the npm packages a generated component may import.
     |
     */
 
     'prompt_path' => resource_path('prompts/studio'),
+    'conventions' => base_path('docs/token-conventions.md'),
     'example' => 'base/card',
 
     'packages' => [

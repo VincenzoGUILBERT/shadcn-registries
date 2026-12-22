@@ -68,12 +68,11 @@ export function DraftPreview({
                 minSize="30%"
                 style={{ overflow: 'hidden' }}
             >
-                {/* Tokens of a draft are not in the app stylesheet. */}
-                <style>{draft.css}</style>
                 <PreviewCanvas
                     registry={draft.alias}
                     item={draft.item}
                     values={values}
+                    css={draft.css}
                 />
             </ResizablePanel>
             <ResizableHandle />

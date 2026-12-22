@@ -2,7 +2,7 @@
     "name": "sunset",
     "title": "Sunset",
     "description": "Warm orange actions on stone greys, large radii, rounded type and glowing shadows.",
-    "dependencies": ["@fontsource-variable/nunito"],
+    "css": { "@import \"@fontsource-variable/nunito\"": {} },
     "tokens": {
         "background": { "light": "var(--white)", "dark": "var(--stone-950)" },
         "foreground": {

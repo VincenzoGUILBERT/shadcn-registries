@@ -1,4 +1,9 @@
-import { ArrowRightIcon, CircleXIcon, TriangleAlertIcon } from 'lucide-react';
+import {
+    ArrowRightIcon,
+    CircleXIcon,
+    EyeOffIcon,
+    TriangleAlertIcon,
+} from 'lucide-react';
 
 import { CopyButton } from '@/components/common/copy-button';
 import type { LintViolation } from '@/types/registry';
@@ -22,14 +27,19 @@ function InlineCode({ text }: { text: string }) {
     );
 }
 
+const severities = {
+    error: { icon: CircleXIcon, className: 'text-destructive' },
+    warning: { icon: TriangleAlertIcon, className: 'text-warning' },
+    ignored: { icon: EyeOffIcon, className: 'text-muted-foreground' },
+};
+
 function ViolationRow({ violation }: { violation: LintViolation }) {
-    const isError = violation.severity === 'error';
-    const Icon = isError ? CircleXIcon : TriangleAlertIcon;
+    const { icon: Icon, className } = severities[violation.severity];
 
     return (
         <li className="grid grid-cols-[auto_1fr] gap-x-2 gap-y-1 px-3 py-2 hover:bg-muted/40">
             <Icon
-                className={`mt-0.5 size-3.5 ${isError ? 'text-destructive' : 'text-warning'}`}
+                className={`mt-0.5 size-3.5 ${className}`}
                 aria-label={violation.severity}
             />
             <div className="flex min-w-0 flex-col gap-1">
@@ -50,7 +60,12 @@ function ViolationRow({ violation }: { violation: LintViolation }) {
                             {violation.snippet}
                         </code>
                     )}
-                    {violation.suggestion && (
+                    {violation.reason && (
+                        <span className="min-w-0">
+                            Ignored: {violation.reason}
+                        </span>
+                    )}
+                    {!violation.reason && violation.suggestion && (
                         <>
                             <ArrowRightIcon
                                 className="size-3 shrink-0"
@@ -95,5 +110,28 @@ export function ViolationList({ violations }: { violations: LintViolation[] }) {
                 </section>
             ))}
         </div>
+    );
+}
+
+/** What annotations waived, with their reasons. Nothing when there is none. */
+export function IgnoredViolations({
+    violations,
+}: {
+    violations: LintViolation[];
+}) {
+    if (violations.length === 0) {
+        return null;
+    }
+
+    return (
+        <section>
+            <h2 className="flex h-8 items-center gap-2 border-y border-border px-3 text-xs font-medium">
+                Ignored on purpose
+                <span className="font-normal text-muted-foreground tabular-nums">
+                    {violations.length}
+                </span>
+            </h2>
+            <ViolationList violations={violations} />
+        </section>
     );
 }

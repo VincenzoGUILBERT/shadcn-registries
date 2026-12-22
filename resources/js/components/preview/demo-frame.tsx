@@ -72,8 +72,7 @@ export function DemoFrame({ registry, item, children }: DemoFrameProps) {
                 description={
                     <>
                         Add <code className="font-mono">demos/{item}.tsx</code>{' '}
-                        to the {registry} registry to preview this component
-                        here.
+                        to the {registry} registry to see this item in use.
                     </>
                 }
             />

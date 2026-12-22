@@ -31,10 +31,11 @@ final readonly class DraftValidator
 
         // The linter reads tokens and files from the item: it needs a well-formed one.
         if (! array_any($violations, static fn (LintViolation $violation): bool => $violation->rule === ItemRules::INVALID_ITEM)) {
+            $report = $this->linter->lint($this->drafts->asRegistry($draft))->report;
             $violations = [
                 ...$violations,
                 ...array_filter(
-                    $this->linter->lint($this->drafts->asRegistry($draft))->report->violations,
+                    [...$report->violations, ...$report->ignored],
                     static fn (LintViolation $violation): bool => $violation->rule !== 'missing-file',
                 ),
             ];

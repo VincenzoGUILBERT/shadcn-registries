@@ -13,6 +13,34 @@ const semanticFiles = import.meta.glob<TokenFile>(
     { eager: true, import: 'default' },
 );
 
+/**
+ * The active preset as seen from a registry. A registry may complete a preset
+ * it inherits by shipping one of the same name.
+ */
+export function activePreset(
+    presets: Preset[],
+    active: string | null,
+): Preset | null {
+    const matching = presets.filter(({ name }) => name === active);
+    const last = matching.at(-1);
+
+    return last
+        ? {
+              ...last,
+              tokens: Object.assign(
+                  {},
+                  ...matching.map(({ tokens }) => tokens),
+              ) as Preset['tokens'],
+          }
+        : null;
+}
+
+/** Every registry declares its own names, so one table serves them all. */
+const semanticTokens = Object.assign(
+    {},
+    ...Object.values(semanticFiles).map(({ tokens }) => tokens),
+) as TokenFile['tokens'];
+
 /** Tokens the preset miniatures are painted with. */
 const SPECIMEN_TOKENS = [
     'background',
@@ -26,21 +54,16 @@ const SPECIMEN_TOKENS = [
 ];
 
 /**
- * Specimen tokens under a preset, as custom properties. The registry's own
- * values fill the gaps, so that the preset active on the page never leaks in.
+ * Specimen tokens under a preset, as custom properties. The default values
+ * fill the gaps, so that the preset active on the page never leaks in.
  */
 export function specimenVariables(
-    registry: string,
     preset: Preset | null,
     mode: ColorMode,
 ): Record<string, string> {
-    const defaults =
-        semanticFiles[`/resources/js/registry/${registry}/tokens/semantic.json`]
-            ?.tokens ?? {};
-
     return Object.fromEntries(
         SPECIMEN_TOKENS.flatMap((name) => {
-            const token = preset?.tokens[name] ?? defaults[name];
+            const token = preset?.tokens[name] ?? semanticTokens[name];
             const css = token?.value ?? token?.[mode];
 
             return css === undefined ? [] : [[`--${name}`, css]];

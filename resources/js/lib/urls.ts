@@ -1,3 +1,5 @@
+import type { RegistryNamespace } from '@/types/registry';
+
 export const urls = {
     home: () => '/',
     registry: (registry: string) => `/registries/${registry}`,
@@ -11,6 +13,7 @@ export const urls = {
         return search ? `/lint?${search}` : '/lint';
     },
     studio: () => '/studio',
+    preview: () => '/preview',
 };
 
 /** Reads one query parameter from an Inertia page url (path + query). */
@@ -26,9 +29,7 @@ export function parseNamespaced(reference: string) {
 }
 
 /** `components.json` fragment that registers a namespace. */
-export function componentsJsonSnippet(
-    registries: { namespace: string; urlTemplate: string }[],
-): string {
+export function componentsJsonSnippet(registries: RegistryNamespace[]): string {
     return JSON.stringify(
         {
             registries: Object.fromEntries(

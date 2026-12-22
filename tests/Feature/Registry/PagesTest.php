@@ -42,6 +42,7 @@ test('overview', function () {
             'tokenCounts' => ['primitive' => 6, 'semantic' => 9, 'component' => 2],
             'presets' => [[
                 'name' => 'ocean',
+                'registry' => 'base',
                 'title' => 'Ocean',
                 'description' => 'Blue actions.',
                 'tokens' => [
@@ -50,9 +51,12 @@ test('overview', function () {
                     'radius' => ['value' => '1rem'],
                 ],
             ]],
-            'lint' => ['passed' => true, 'errorCount' => 0, 'warningCount' => 0],
+            'lint' => ['passed' => true, 'errorCount' => 0, 'warningCount' => 0, 'ignoredCount' => 0],
             'urlTemplate' => 'http://localhost:8000/r/base/{name}.json',
-        ]));
+            'requires' => [],
+        ])
+        ->where('registries.2.requires', [['namespace' => '@base', 'urlTemplate' => 'http://localhost:8000/r/base/{name}.json']])
+        ->where('registries.2.presets.0.registry', 'base'));
 });
 
 test('registry', function () {
@@ -68,7 +72,7 @@ test('registry', function () {
             'category' => 'actions',
             'tokenCount' => 2,
             'hasDemo' => true,
-            'lint' => ['passed' => true, 'errorCount' => 0, 'warningCount' => 0],
+            'lint' => ['passed' => true, 'errorCount' => 0, 'warningCount' => 0, 'ignoredCount' => 0],
         ])
         ->where('items.1.hasDemo', false));
 });
@@ -84,7 +88,7 @@ test('item', function () {
             ->where('tokens.0.name', 'button-radius')
             ->where('usedTokens', fn ($tokens) => $tokens->pluck('name')->all() === ['neutral-0', 'neutral-900', 'ms-150', 'primary', 'shade', 'radius', 'radius-md', 'duration-fast'])
             ->where('controls', [['prop' => 'children', 'type' => 'text', 'default' => 'Button']])
-            ->where('lintReport', ['passed' => true, 'errorCount' => 0, 'warningCount' => 0, 'violations' => []])
+            ->where('lintReport', ['passed' => true, 'errorCount' => 0, 'warningCount' => 0, 'ignoredCount' => 0, 'violations' => [], 'ignored' => []])
             ->where('installCommand', 'npx shadcn@latest add @base/button')
             ->where('jsonUrl', 'http://localhost:8000/r/base/button.json')
             ->where('previous', null)
@@ -103,7 +107,8 @@ test('an item without demo nor metadata', function () {
 test('tokens include those of the extended registries', function () {
     $this->get(route('tokens.index', 'glass'))->assertOk()->assertInertia(fn (Assert $page) => $page
         ->component('tokens/index')
-        ->where('presets', [])
+        ->where('presets.0.name', 'ocean')
+        ->where('presets.0.registry', 'base')
         ->where('tokens.0.name', 'glass-tint')
         ->where('tokens', function ($tokens) {
             $tokens = $tokens->keyBy('name');
@@ -139,7 +144,24 @@ test('lint', function () {
         ->component('lint/index')
         ->where('reports', fn ($reports) => $reports->pluck('registry')->all() === ['bare', 'base', 'glass', 'app'])
         ->has('reports.1.items.button', fn (Assert $report) => $report
-            ->where('passed', true)->where('errorCount', 0)->where('warningCount', 0)->where('violations', [])));
+            ->where('passed', true)->where('errorCount', 0)->where('warningCount', 0)->where('ignoredCount', 0)->where('violations', [])->where('ignored', [])));
+});
+
+test('the preview document', function () {
+    $this->get(route('preview'))->assertOk()->assertSee('id="preview"', false);
+});
+
+test('a hook has a page of its own', function () {
+    $path = writableRegistries().'/base';
+    file_put_contents("{$path}/items/use-media.json", '{"type":"registry:hook","title":"useMedia"}');
+
+    $this->get(route('items.show', ['base', 'use-media']))->assertOk()->assertInertia(fn (Assert $page) => $page
+        ->where('item.type', 'registry:hook')
+        ->where('item.hasDemo', false)
+        ->where('item.demoSource', null)
+        ->where('item.files.0.path', 'hooks/use-media.ts')
+        ->where('item.installCommand', 'npx shadcn@latest add @base/use-media')
+        ->where('item.lintReport.passed', true));
 });
 
 test('unknown pages', function (string $url) {

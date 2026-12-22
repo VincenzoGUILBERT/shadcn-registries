@@ -40,13 +40,40 @@ final readonly class TokenCompiler
         $registries = $this->registries->all();
         $variables = CssVariables::fromTokens($this->registries->allTokens()->all());
 
+        [$imports, $rules] = $this->stylesheetRules($registries);
+
         return implode("\n\n", array_filter([
             self::HEADER,
+            implode("\n", $imports),
             $this->block('@theme inline', $variables->theme),
             $this->block(':root', $variables->light),
             $this->block('.dark', $variables->dark),
             ...$this->presetBlocks($registries),
+            ...$rules,
         ]))."\n";
+    }
+
+    /**
+     * The `css` of the manifests. Presets only contribute imports, such as their fonts: they are all
+     * compiled into one stylesheet, where any other rule would apply whether or not the preset is on.
+     *
+     * @param  array<string, Registry>  $registries
+     * @return array{list<string>, list<string>}
+     */
+    private function stylesheetRules(array $registries): array
+    {
+        $imports = $rules = [];
+
+        foreach ($registries as $registry) {
+            $imports = [...$imports, ...$registry->css->imports()->toCss()];
+            $rules = [...$rules, ...$registry->css->withoutImports()->toCss()];
+
+            foreach ($registry->presets as $preset) {
+                $imports = [...$imports, ...$preset->css->imports()->toCss()];
+            }
+        }
+
+        return [array_values(array_unique($imports)), array_values(array_unique($rules))];
     }
 
     /**

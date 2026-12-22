@@ -22,10 +22,6 @@ const applied = new Set<string>();
 
 /** Mirrors the edits on `<html>`, for the mode currently on screen. */
 function applyEdits() {
-    if (typeof document === 'undefined') {
-        return;
-    }
-
     const { style } = document.documentElement;
     const { mode } = themeStore.get();
     const edits = tokenEditsStore.get();

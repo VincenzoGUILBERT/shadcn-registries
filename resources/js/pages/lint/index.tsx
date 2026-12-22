@@ -9,7 +9,10 @@ import { EmptyState } from '@/components/common/empty-state';
 import { FilterInput } from '@/components/common/filter-input';
 import { LintStatus } from '@/components/common/lint-status';
 import { PanelTab, PanelTabsList } from '@/components/common/panel-tabs';
-import { ViolationList } from '@/components/common/violation-list';
+import {
+    IgnoredViolations,
+    ViolationList,
+} from '@/components/common/violation-list';
 import { queryParam, urls } from '@/lib/urls';
 import { Button } from '@/registry/base/ui/button';
 import {
@@ -18,13 +21,9 @@ import {
     ResizablePanelGroup,
 } from '@/registry/base/ui/resizable';
 import { Tabs, TabsContent } from '@/registry/base/ui/tabs';
-import type {
-    LintSeverity,
-    LintViolation,
-    RegistryLintReport,
-} from '@/types/registry';
+import type { LintViolation, RegistryLintReport } from '@/types/registry';
 
-type SeverityFilter = 'all' | LintSeverity;
+type SeverityFilter = 'all' | LintViolation['severity'];
 
 function Facet({ title, children }: { title: string; children: ReactNode }) {
     return (
@@ -91,9 +90,9 @@ function ReportView({
     const [filter, setFilter] = useState('');
     const layout = useDefaultLayout({ id: 'forge:lint' });
     const query = filter.trim().toLowerCase();
-    const scope = item
-        ? (report.items[item]?.violations ?? [])
-        : report.violations;
+    const source = item ? report.items[item] : report;
+    const scope =
+        (severity === 'ignored' ? source?.ignored : source?.violations) ?? [];
     const violations = scope.filter(
         (violation) =>
             (severity === 'all' || violation.severity === severity) &&
@@ -114,16 +113,17 @@ function ReportView({
 
     if (report.violations.length === 0) {
         return (
-            <div className="flex h-full">
+            <div className="flex h-full scrollbar-thin flex-col overflow-y-auto">
                 <EmptyState
                     icon={CircleCheckIcon}
                     title="Nothing hard-coded"
                     description={
                         itemCount > 0
-                            ? `All ${itemCount} components in ${report.registry} read their values from tokens.`
+                            ? `All ${itemCount} items of ${report.registry} read their values from tokens.`
                             : 'Every value in this code reads from a token.'
                     }
                 />
+                <IgnoredViolations violations={report.ignored} />
             </div>
         );
     }
@@ -132,6 +132,15 @@ function ReportView({
         ['all', 'All', report.violations.length],
         ['error', 'Errors', report.errorCount],
         ['warning', 'Warnings', report.warningCount],
+        ...(report.ignoredCount > 0
+            ? [
+                  ['ignored', 'Ignored', report.ignoredCount] as [
+                      SeverityFilter,
+                      string,
+                      number,
+                  ],
+              ]
+            : []),
     ];
 
     return (
@@ -152,7 +161,10 @@ function ReportView({
                             key={value}
                             label={label}
                             isActive={severity === value}
-                            onClick={() => setSeverity(value)}
+                            onClick={() => {
+                                setSeverity(value);
+                                setRule(null);
+                            }}
                         >
                             {count}
                         </FacetRow>
@@ -173,7 +185,7 @@ function ReportView({
                         </FacetRow>
                     ))}
                 </Facet>
-                <Facet title="Component">
+                <Facet title="Item">
                     {items.map(([name, result]) => (
                         <FacetRow
                             key={name}
@@ -208,7 +220,7 @@ function ReportView({
                             className="w-72"
                         />
                         <span className="text-muted-foreground tabular-nums">
-                            {violations.length} of {report.violations.length}
+                            {violations.length} of {scope.length}
                         </span>
                         {item && (
                             <Link

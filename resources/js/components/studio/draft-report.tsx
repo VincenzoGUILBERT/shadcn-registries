@@ -5,7 +5,10 @@ import {
 } from 'lucide-react';
 
 import { EmptyState } from '@/components/common/empty-state';
-import { ViolationList } from '@/components/common/violation-list';
+import {
+    IgnoredViolations,
+    ViolationList,
+} from '@/components/common/violation-list';
 import type { LintViolation } from '@/types/registry';
 import type { DraftDetail, TypeDiagnostic } from '@/types/studio';
 
@@ -22,6 +25,14 @@ function toViolation(diagnostic: TypeDiagnostic): LintViolation {
     };
 }
 
+/** Paths of a draft, relative to it. */
+function relativeTo(alias: string, violations: LintViolation[]) {
+    return violations.map((violation) => ({
+        ...violation,
+        file: violation.file.split(`${alias}/`).at(-1) ?? '',
+    }));
+}
+
 /** Lint violations and type errors as one list, with paths inside the draft. */
 export function draftProblems({
     alias,
@@ -29,10 +40,7 @@ export function draftProblems({
 }: Pick<DraftDetail, 'alias' | 'report'>): LintViolation[] {
     return report
         ? [
-              ...report.lint.violations.map((violation) => ({
-                  ...violation,
-                  file: violation.file.split(`${alias}/`).at(-1) ?? '',
-              })),
+              ...relativeTo(alias, report.lint.violations),
               ...report.typecheck.diagnostics.map(toViolation),
           ]
         : [];
@@ -84,6 +92,9 @@ export function DraftReport({ draft }: { draft: DraftDetail }) {
                     }
                 />
             )}
+            <IgnoredViolations
+                violations={relativeTo(draft.alias, report.lint.ignored)}
+            />
         </div>
     );
 }

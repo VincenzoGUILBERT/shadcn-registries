@@ -1,5 +1,6 @@
 import { REGEXP_ONLY_DIGITS, REGEXP_ONLY_DIGITS_AND_CHARS } from 'input-otp';
 import { useState } from 'react';
+import type { ComponentProps } from 'react';
 
 import { Button } from '@/registry/base/ui/button';
 import {
@@ -32,6 +33,16 @@ interface PlaygroundProps {
     invalid?: boolean;
 }
 
+/** `defaultValue` of input-otp makes React warn: it sets `value` as well. */
+function PrefilledOTP({
+    defaultValue = '',
+    ...props
+}: ComponentProps<typeof InputOTP> & { defaultValue?: string }) {
+    const [value, setValue] = useState(defaultValue);
+
+    return <InputOTP value={value} onChange={setValue} {...props} />;
+}
+
 function slots(from: number, to: number, invalid?: boolean) {
     return Array.from({ length: to - from }, (_, offset) => (
         <InputOTPSlot
@@ -53,7 +64,7 @@ export default function Demo(props: Record<string, unknown>) {
     const half = Math.ceil(maxLength / 2);
 
     return (
-        <InputOTP
+        <PrefilledOTP
             key={`${pattern}-${maxLength}`}
             aria-label="Playground code"
             maxLength={maxLength}
@@ -77,7 +88,7 @@ export default function Demo(props: Record<string, unknown>) {
             ) : (
                 <InputOTPGroup>{slots(0, maxLength, invalid)}</InputOTPGroup>
             )}
-        </InputOTP>
+        </PrefilledOTP>
     );
 }
 
@@ -130,10 +141,14 @@ export const examples: DemoExample[] = [
         description: 'One group, two groups, or separate slots.',
         render: () => (
             <div className="flex flex-wrap items-center gap-8">
-                <InputOTP aria-label="PIN" maxLength={4} defaultValue="4821">
+                <PrefilledOTP
+                    aria-label="PIN"
+                    maxLength={4}
+                    defaultValue="4821"
+                >
                     <InputOTPGroup>{slots(0, 4)}</InputOTPGroup>
-                </InputOTP>
-                <InputOTP
+                </PrefilledOTP>
+                <PrefilledOTP
                     aria-label="Code in pairs"
                     maxLength={6}
                     defaultValue="903"
@@ -142,7 +157,7 @@ export const examples: DemoExample[] = [
                     <InputOTPGroup>{slots(0, 2)}</InputOTPGroup>
                     <InputOTPGroup>{slots(2, 4)}</InputOTPGroup>
                     <InputOTPGroup>{slots(4, 6)}</InputOTPGroup>
-                </InputOTP>
+                </PrefilledOTP>
             </div>
         ),
     },
@@ -150,7 +165,7 @@ export const examples: DemoExample[] = [
         name: 'alphanumeric',
         title: 'Letters and digits',
         render: () => (
-            <InputOTP
+            <PrefilledOTP
                 aria-label="Invite code"
                 maxLength={8}
                 pattern={REGEXP_ONLY_DIGITS_AND_CHARS}
@@ -160,7 +175,7 @@ export const examples: DemoExample[] = [
                 <InputOTPGroup>{slots(0, 4)}</InputOTPGroup>
                 <InputOTPSeparator />
                 <InputOTPGroup>{slots(4, 8)}</InputOTPGroup>
-            </InputOTP>
+            </PrefilledOTP>
         ),
     },
     {
@@ -172,14 +187,14 @@ export const examples: DemoExample[] = [
                 <FieldLabel htmlFor="input-otp-demo-invalid">
                     Recovery code
                 </FieldLabel>
-                <InputOTP
+                <PrefilledOTP
                     id="input-otp-demo-invalid"
                     maxLength={6}
                     defaultValue="118204"
                     aria-invalid
                 >
                     <InputOTPGroup>{slots(0, 6, true)}</InputOTPGroup>
-                </InputOTP>
+                </PrefilledOTP>
                 <FieldError>This code was already used.</FieldError>
             </Field>
         ),
@@ -188,14 +203,14 @@ export const examples: DemoExample[] = [
         name: 'disabled',
         title: 'Disabled',
         render: () => (
-            <InputOTP
+            <PrefilledOTP
                 aria-label="Expired code"
                 maxLength={6}
                 defaultValue="775310"
                 disabled
             >
                 <InputOTPGroup>{slots(0, 6)}</InputOTPGroup>
-            </InputOTP>
+            </PrefilledOTP>
         ),
     },
     {

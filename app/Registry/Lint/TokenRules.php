@@ -12,6 +12,7 @@ use App\Registry\RegistryRepository;
 use App\Registry\Source\ItemSource;
 use App\Registry\Source\SourceFile;
 use App\Registry\Tokens\TokenTable;
+use Illuminate\Support\Str;
 
 /**
  * Structural rules on the JSON files of a registry.
@@ -63,10 +64,13 @@ final readonly class TokenRules
         $source = $this->registries->source(is_file($json) ? $json : "{$registry->path}/{$item->files[0]['path']}");
         $violations = new ViolationCollector($source);
 
-        if (! str_starts_with($item->name, $registry->prefix)) {
+        // React wants hooks to start with `use`.
+        $prefix = ($item->type === 'registry:hook' ? 'use-' : '').$registry->prefix;
+
+        if (! str_starts_with($item->name, $prefix)) {
             $violations->error('prefix', 0, $item->name,
-                "Items of {$registry->namespace} must start with `{$registry->prefix}`.",
-                "Rename it to `{$registry->prefix}{$item->name}`.");
+                "Items of {$registry->namespace} must start with `{$prefix}`.",
+                'Rename it to `'.$prefix.Str::chopStart($item->name, 'use-').'`.');
         }
 
         foreach ($item->files as $file) {

@@ -14,12 +14,9 @@ function subscribe(listener: () => void) {
  * substituted. Follows the mode, the preset and live token edits.
  */
 export function useComputedVar(name: string): string {
-    return useSyncExternalStore(
-        subscribe,
-        () =>
-            getComputedStyle(document.documentElement)
-                .getPropertyValue(`--${name}`)
-                .trim(),
-        () => '',
+    return useSyncExternalStore(subscribe, () =>
+        getComputedStyle(document.documentElement)
+            .getPropertyValue(`--${name}`)
+            .trim(),
     );
 }

@@ -10,6 +10,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [RegistryController::class, 'index'])->name('home');
 Route::get('/lint', LintController::class)->name('lint.index');
 
+// Document of the preview canvas, driven by the page that embeds it.
+Route::view('/preview', 'preview')->name('preview');
+
 Route::prefix('/registries/{registry}')->group(function (): void {
     Route::get('/', [RegistryController::class, 'show'])->name('registries.show');
     Route::get('/items/{item}', [RegistryController::class, 'item'])->name('items.show');

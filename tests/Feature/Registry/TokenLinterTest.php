@@ -72,6 +72,18 @@ test('presets may only override shared tokens', function (array $tokens, array $
     'inlined theme variable' => [['radius-md' => ['value' => '1px']], ['warning invalid-token']],
 ]);
 
+test('hooks carry the prefix after `use`', function (string $name, array $expected) {
+    $path = writableRegistries().'/glass';
+    mkdir("{$path}/hooks");
+    file_put_contents("{$path}/hooks/{$name}.ts", 'export const useTilt = () => 1;');
+    file_put_contents("{$path}/items/{$name}.json", '{"type":"registry:hook"}');
+
+    expect(array_column(app(TokenLinter::class)->lint(registry('glass'))->forItem($name)->violations, 'suggestion'))->toBe($expected);
+})->with([
+    ['use-glass-tilt', []],
+    ['use-tilt', ['Rename it to `use-glass-tilt`.']],
+]);
+
 test('item names carry the registry prefix', function () {
     expect(violationsAfter('glass', 'manifest.json', ['prefix' => 'frost-']))->toBe(['error prefix']);
 });

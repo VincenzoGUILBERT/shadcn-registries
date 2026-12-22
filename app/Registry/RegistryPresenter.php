@@ -65,7 +65,6 @@ final readonly class RegistryPresenter
 
         return [
             'name' => $registry->name,
-            'namespace' => $registry->namespace,
             'title' => $registry->title,
             'description' => $registry->description,
             'extends' => $registry->extends,
@@ -75,6 +74,18 @@ final readonly class RegistryPresenter
             'tokenCounts' => $counts,
             'presets' => $this->presets($registry),
             'lint' => $this->reports->forRegistry($registry)->report->summary(),
+            ...$this->consumption($registry),
+            'requires' => array_map($this->consumption(...), $this->registries->ancestors($registry)),
+        ];
+    }
+
+    /**
+     * @return array{namespace: string, urlTemplate: string} `RegistryNamespace`
+     */
+    private function consumption(Registry $registry): array
+    {
+        return [
+            'namespace' => $registry->namespace,
             'urlTemplate' => url("/r/{$registry->name}").'/{name}.json',
         ];
     }
@@ -132,16 +143,22 @@ final readonly class RegistryPresenter
     }
 
     /**
-     * @return list<array<string, mixed>> `Preset[]`
+     * @return list<array<string, mixed>> `Preset[]` acting on the registry: inherited ones, then its own
      */
     public function presets(Registry $registry): array
     {
-        return array_map(static fn (Preset $preset): array => [
-            'name' => $preset->name,
-            'title' => $preset->title,
-            'description' => $preset->description,
-            'tokens' => (object) $preset->tokens,
-        ], $registry->presets);
+        $presets = array_map(
+            static fn (Registry $visible): array => array_map(static fn (Preset $preset): array => [
+                'name' => $preset->name,
+                'registry' => $visible->name,
+                'title' => $preset->title,
+                'description' => $preset->description,
+                'tokens' => (object) $preset->tokens,
+            ], $visible->presets),
+            [...$this->registries->ancestors($registry), $registry],
+        );
+
+        return array_merge(...$presets);
     }
 
     /**

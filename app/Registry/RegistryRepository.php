@@ -10,6 +10,7 @@ use App\Registry\Data\Registry;
 use App\Registry\Data\Token;
 use App\Registry\Data\TokenTier;
 use App\Registry\Source\SourceFile;
+use App\Registry\Tokens\CssRules;
 use App\Registry\Tokens\TokenTable;
 use Illuminate\Support\Str;
 
@@ -101,7 +102,8 @@ final class RegistryRepository
             prefix: (string) ($manifest['prefix'] ?? ''),
             categories: array_values((array) ($manifest['categories'] ?? [])),
             dependencies: array_values((array) ($manifest['dependencies'] ?? [])),
-            items: $this->loadItems($path, $name),
+            css: new CssRules((array) ($manifest['css'] ?? [])),
+            items: $this->loadItems($path),
             tokens: [
                 ...$this->loadTokens("{$path}/tokens/primitive.json", $name, TokenTier::Primitive),
                 ...$this->loadTokens("{$path}/tokens/semantic.json", $name, TokenTier::Semantic),
@@ -157,14 +159,14 @@ final class RegistryRepository
     /**
      * @return array<string, Item>
      */
-    private function loadItems(string $path, string $registry): array
+    private function loadItems(string $path): array
     {
         $items = [];
         $claimed = [];
 
         foreach (glob("{$path}/items/*.json") ?: [] as $file) {
             $name = basename($file, '.json');
-            $items[$name] = $this->loadItem($name, JsonFile::read($file), $registry);
+            $items[$name] = $this->loadItem($name, JsonFile::read($file), $path);
             $claimed = [...$claimed, ...array_column($items[$name]->files, 'path')];
         }
 
@@ -172,7 +174,7 @@ final class RegistryRepository
             $name = basename($file, '.tsx');
 
             if (! isset($items[$name]) && ! in_array("ui/{$name}.tsx", $claimed, true)) {
-                $items[$name] = $this->loadItem($name, [], $registry);
+                $items[$name] = $this->loadItem($name, [], $path);
             }
         }
 
@@ -184,8 +186,11 @@ final class RegistryRepository
     /**
      * @param  array<string, mixed>  $data
      */
-    private function loadItem(string $name, array $data, string $registry): Item
+    private function loadItem(string $name, array $data, string $path): Item
     {
+        $registry = basename($path);
+        $type = (string) ($data['type'] ?? 'registry:ui');
+        $directory = ['registry:hook' => 'hooks', 'registry:lib' => 'lib'][$type] ?? 'ui';
         $tokens = [];
 
         foreach ((array) ($data['tokens'] ?? []) as $tokenName => $token) {
@@ -195,11 +200,14 @@ final class RegistryRepository
         return new Item(
             name: $name,
             registry: $registry,
-            type: (string) ($data['type'] ?? 'registry:ui'),
+            type: $type,
             title: (string) ($data['title'] ?? Str::headline($name)),
             description: (string) ($data['description'] ?? ''),
             category: (string) ($data['category'] ?? Item::UNCATEGORIZED),
-            files: array_values((array) ($data['files'] ?? [['path' => "ui/{$name}.tsx", 'type' => 'registry:ui']])),
+            files: array_values((array) ($data['files'] ?? [[
+                'path' => Registry::moduleFileIn($path, "{$directory}/{$name}"),
+                'type' => $directory === 'ui' ? 'registry:ui' : $type,
+            ]])),
             dependencies: array_values((array) ($data['dependencies'] ?? [])),
             registryDependencies: array_values((array) ($data['registryDependencies'] ?? [])),
             tokens: $tokens,
@@ -235,6 +243,7 @@ final class RegistryRepository
                 title: (string) ($data['title'] ?? Str::headline($name)),
                 description: isset($data['description']) ? (string) $data['description'] : null,
                 dependencies: array_values((array) ($data['dependencies'] ?? [])),
+                css: new CssRules((array) ($data['css'] ?? [])),
                 tokens: (array) ($data['tokens'] ?? []),
             );
         }, glob("{$path}/themes/*.json") ?: []);

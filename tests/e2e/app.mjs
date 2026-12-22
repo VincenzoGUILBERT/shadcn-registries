@@ -13,6 +13,7 @@ const pages = [
     ['item dialog', '/registries/base/items/dialog'],
     ['item sidebar', '/registries/base/items/sidebar'],
     ['item chart', '/registries/base/items/chart'],
+    ['item use-mobile', '/registries/base/items/use-mobile'],
     ['tokens', '/registries/base/tokens'],
     ['lint', '/lint'],
     ['studio', '/studio'],
@@ -35,11 +36,17 @@ export async function testApplication(browser, app) {
                     `${path} returned ${response.status()}\n${app.log().slice(-3000)}`,
                 );
                 await page.locator('main').first().waitFor();
-                assert.equal(
-                    await page
-                        .getByText('This demo threw while rendering')
-                        .count(),
-                    0,
+                const crashed = await Promise.all(
+                    page
+                        .frames()
+                        .map((frame) =>
+                            frame
+                                .getByText('This demo threw while rendering')
+                                .count(),
+                        ),
+                );
+                assert.ok(
+                    crashed.every((count) => count === 0),
                     `A demo of ${path} threw while rendering.`,
                 );
                 assertEmpty(problems, `${path} reported errors.`);
@@ -48,6 +55,49 @@ export async function testApplication(browser, app) {
             }
         });
     }
+
+    await check('overlays stay inside the preview', async () => {
+        const { page, problems } = await openPage(browser);
+
+        try {
+            await page.goto(`${app.origin}/registries/base/items/dialog`);
+            const preview = page.frameLocator('iframe');
+            await preview.getByRole('button').first().click();
+            await preview.getByRole('dialog').waitFor();
+            assert.equal(await page.getByRole('dialog').count(), 0);
+
+            await page.getByRole('button', { name: /switch to dark/i }).click();
+            await preview.locator('html.dark').waitFor({ state: 'attached' });
+            assertEmpty(problems, 'The page reported errors.');
+        } finally {
+            await page.close();
+        }
+    });
+
+    await check('two registries are browsed side by side', async () => {
+        const { page, problems } = await openPage(browser);
+
+        try {
+            for (const path of [
+                '',
+                '/tokens?token=glass',
+                '/items/glass-card',
+            ]) {
+                await page.goto(`${app.origin}/registries/glass${path}`, {
+                    waitUntil: 'networkidle',
+                });
+                await page.getByText('@base').first().waitFor();
+            }
+
+            await page.getByRole('tab', { name: 'Install' }).click();
+            const install = page.getByRole('tabpanel', { name: 'Install' });
+            await install.getByText('/r/base/{name}.json').waitFor();
+            await install.getByText('/r/glass/{name}.json').waitFor();
+            assertEmpty(problems, 'The page reported errors.');
+        } finally {
+            await page.close();
+        }
+    });
 
     await check('the index lists every item', async () => {
         const index = await json(`${app.origin}/r/base/registry.json`);

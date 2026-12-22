@@ -103,7 +103,7 @@ export function resolveOklch(css: string): Oklch | null {
         return direct;
     }
 
-    if (typeof document === 'undefined' || !CSS.supports('color', css)) {
+    if (!CSS.supports('color', css)) {
         return null;
     }
 

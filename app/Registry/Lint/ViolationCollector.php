@@ -16,7 +16,7 @@ final class ViolationCollector
     /** @var array<string, LintViolation> */
     private array $violations = [];
 
-    /** @var list<string> rules waived for the literal being checked */
+    /** @var array<string, string> rules waived for the literal being checked, with the reasons */
     private array $waived = [];
 
     /** @var array<string, true> rules actually waived for that literal */
@@ -27,12 +27,12 @@ final class ViolationCollector
     /**
      * Counts violations of some rules as ignored for the duration of a check.
      *
-     * @param  list<string>  $rules
+     * @param  array<string, string>  $reasons  keyed by rule
      * @return list<string> the rules that were broken
      */
-    public function waive(array $rules, callable $check): array
+    public function waive(array $reasons, callable $check): array
     {
-        [$this->waived, $this->used] = [$rules, []];
+        [$this->waived, $this->used] = [$reasons, []];
         $check();
         $this->waived = [];
 
@@ -59,7 +59,9 @@ final class ViolationCollector
 
     private function add(string $severity, string $rule, int $offset, string $snippet, string $message, ?string $suggestion): void
     {
-        if (in_array($rule, $this->waived, true)) {
+        $reason = $this->waived[$rule] ?? null;
+
+        if ($reason !== null) {
             $severity = LintViolation::IGNORED;
             $this->used[$rule] = true;
         }
@@ -75,6 +77,7 @@ final class ViolationCollector
             snippet: mb_strimwidth(trim(str_replace("\x01", '…', (string) preg_replace('/\x01+/', "\x01", $snippet))), 0, self::SNIPPET_LENGTH, '…'),
             message: $message,
             suggestion: $suggestion,
+            reason: $reason,
         );
     }
 }

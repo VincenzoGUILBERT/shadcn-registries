@@ -1,0 +1,7 @@
+{
+    "name": "use-mobile",
+    "type": "registry:hook",
+    "title": "useIsMobile",
+    "description": "Tells whether the viewport is narrower than 768px, and follows its changes.",
+    "category": "utilities"
+}

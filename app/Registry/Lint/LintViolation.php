@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Registry\Lint;
 
 /**
- * @phpstan-type ViolationArray array{rule: string, severity: string, file: string, line: int, column: int, snippet: string, message: string, suggestion: string|null}
+ * @phpstan-type ViolationArray array{rule: string, severity: string, file: string, line: int, column: int, snippet: string, message: string, suggestion: string|null, reason?: string|null}
  */
 final readonly class LintViolation
 {
@@ -13,7 +13,7 @@ final readonly class LintViolation
 
     public const string WARNING = 'warning';
 
-    /** Waived by an annotation: counted by the reports, not listed. */
+    /** Waived by an annotation: listed apart, with its reason. */
     public const string IGNORED = 'ignored';
 
     public function __construct(
@@ -25,6 +25,7 @@ final readonly class LintViolation
         public string $snippet,
         public string $message,
         public ?string $suggestion = null,
+        public ?string $reason = null,
     ) {}
 
     /**
@@ -49,6 +50,7 @@ final readonly class LintViolation
             'snippet' => $this->snippet,
             'message' => $this->message,
             'suggestion' => $this->suggestion,
+            ...$this->reason === null ? [] : ['reason' => $this->reason],
         ];
     }
 }

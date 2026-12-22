@@ -16,11 +16,9 @@ import { buttonVariants } from '@/registry/base/ui/button';
 import type { Preset, RegistrySummary } from '@/types/registry';
 
 function PresetButton({
-    registry,
     preset,
     isActive,
 }: {
-    registry: string;
     /** Null stands for the registry's own tokens. */
     preset: Preset | null;
     isActive: boolean;
@@ -33,7 +31,7 @@ function PresetButton({
             onClick={() => setPreset(preset?.name ?? null)}
             className="group/preset grid w-36 gap-1.5 rounded-lg text-left text-xs outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-            <PresetSpecimen registry={registry} preset={preset} />
+            <PresetSpecimen preset={preset} />
             <span className="flex items-center gap-1.5 text-muted-foreground group-hover/preset:text-foreground group-aria-pressed/preset:text-foreground">
                 <span
                     aria-hidden
@@ -76,7 +74,10 @@ function ComponentIndex({ registry }: { registry: string }) {
 
 function RegistryEntry({ registry }: { registry: RegistrySummary }) {
     const { preset: active } = useTheme();
-    const isKnown = registry.presets.some((preset) => preset.name === active);
+    const presets = registry.presets.filter(
+        (preset) => preset.registry === registry.name,
+    );
+    const isKnown = presets.some((preset) => preset.name === active);
 
     return (
         <article className="grid gap-5 border-b border-border p-5">
@@ -113,7 +114,7 @@ function RegistryEntry({ registry }: { registry: RegistrySummary }) {
                         href={urls.registry(registry.name)}
                         className={buttonVariants({ size: 'xs' })}
                     >
-                        Browse {registry.itemCount} components
+                        Browse {registry.itemCount} items
                     </Link>
                     <Link
                         href={urls.tokens(registry.name)}
@@ -154,21 +155,16 @@ function RegistryEntry({ registry }: { registry: RegistrySummary }) {
                     </dd>
                 </div>
             </dl>
-            {registry.presets.length > 0 && (
+            {presets.length > 0 && (
                 <div
                     role="group"
                     aria-label="Theme presets"
                     className="flex flex-wrap gap-3"
                 >
-                    <PresetButton
-                        registry={registry.name}
-                        preset={null}
-                        isActive={!isKnown}
-                    />
-                    {registry.presets.map((preset) => (
+                    <PresetButton preset={null} isActive={!isKnown} />
+                    {presets.map((preset) => (
                         <PresetButton
                             key={preset.name}
-                            registry={registry.name}
                             preset={preset}
                             isActive={preset.name === active}
                         />

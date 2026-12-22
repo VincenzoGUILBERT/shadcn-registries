@@ -25,6 +25,7 @@ final readonly class IgnoreAnnotation
 
     private function __construct(
         public string $rule,
+        public string $reason,
         public string $text,
         public int $offset,
         /** Line of the strings it covers. */
@@ -51,11 +52,12 @@ final readonly class IgnoreAnnotation
             $text = rtrim((string) preg_replace('~\*/.*$~', '', $text));
             preg_match('/^token-lint-ignore\s+([\w-]+)(?:\s+--\s*(.*))?$/', $text, $parts);
             $rule = $parts[1] ?? '';
+            $reason = trim($parts[2] ?? '');
 
-            $annotations[] = new self($rule, $text, $offset, self::targetOf($offset, $source), match (true) {
+            $annotations[] = new self($rule, $reason, $text, $offset, self::targetOf($offset, $source), match (true) {
                 ! $allowed => 'only the demos of a registry may ignore a rule',
                 ! in_array($rule, self::RULES, true) => 'it must name one of `'.implode('`, `', self::RULES).'`',
-                trim($parts[2] ?? '') === '' => 'it must give a reason after `--`',
+                $reason === '' => 'it must give a reason after `--`',
                 default => null,
             });
         }

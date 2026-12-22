@@ -7,6 +7,7 @@ namespace App\Studio;
 use App\Registry\Data\Registry;
 use App\Registry\JsonFile;
 use App\Registry\RegistryRepository;
+use App\Registry\Tokens\CssRules;
 use App\Studio\Exceptions\StudioException;
 use Carbon\CarbonImmutable;
 use Illuminate\Filesystem\Filesystem;
@@ -131,6 +132,7 @@ final readonly class DraftRepository
             prefix: $target->prefix,
             categories: $target->categories,
             dependencies: [],
+            css: new CssRules([]),
             items: $loaded->items,
             tokens: [],
             presets: [],

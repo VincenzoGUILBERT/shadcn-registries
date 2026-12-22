@@ -1,0 +1,9 @@
+{
+    "name": "glass",
+    "namespace": "@glass",
+    "title": "Glass",
+    "description": "Served by the end-to-end tests only, to install from two registries.",
+    "extends": ["base"],
+    "prefix": "glass-",
+    "categories": ["layout"]
+}

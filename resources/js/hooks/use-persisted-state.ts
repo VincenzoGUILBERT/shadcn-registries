@@ -1,10 +1,6 @@
 import { useState } from 'react';
 
 function read<T>(key: string, fallback: T): T {
-    if (typeof window === 'undefined') {
-        return fallback;
-    }
-
     try {
         const stored = localStorage.getItem(key);
 

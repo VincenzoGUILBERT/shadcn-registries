@@ -86,9 +86,14 @@ export function InstallPanel({
                     </ul>
                 </Block>
             </div>
-            <Block title="Namespace, once per project, in components.json">
+            <Block
+                title={`${registry.requires.length > 0 ? 'Namespaces' : 'Namespace'}, once per project, in components.json`}
+            >
                 <CodeView
-                    code={componentsJsonSnippet([registry])}
+                    code={componentsJsonSnippet([
+                        ...registry.requires,
+                        registry,
+                    ])}
                     language="json"
                 />
                 <a

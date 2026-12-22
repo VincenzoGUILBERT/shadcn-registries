@@ -7,8 +7,8 @@ namespace App\Registry\Lint;
 /**
  * @phpstan-import-type ViolationArray from LintViolation
  *
- * @phpstan-type LintSummary array{passed: bool, errorCount: int, warningCount: int}
- * @phpstan-type ReportArray array{passed: bool, errorCount: int, warningCount: int, violations: list<ViolationArray>}
+ * @phpstan-type LintSummary array{passed: bool, errorCount: int, warningCount: int, ignoredCount: int}
+ * @phpstan-type ReportArray array{passed: bool, errorCount: int, warningCount: int, ignoredCount: int, violations: list<ViolationArray>, ignored: list<ViolationArray>}
  */
 final readonly class LintReport
 {
@@ -52,6 +52,17 @@ final readonly class LintReport
     }
 
     /**
+     * @return list<ViolationArray> what `fromArray` takes, ignored violations included
+     */
+    public function all(): array
+    {
+        return array_map(
+            static fn (LintViolation $violation): array => $violation->toArray(),
+            [...$this->violations, ...$this->ignored],
+        );
+    }
+
+    /**
      * @return LintSummary
      */
     public function summary(): array
@@ -60,6 +71,7 @@ final readonly class LintReport
             'passed' => $this->passed(),
             'errorCount' => $this->errorCount,
             'warningCount' => $this->warningCount,
+            'ignoredCount' => count($this->ignored),
         ];
     }
 
@@ -71,6 +83,7 @@ final readonly class LintReport
         return [
             ...$this->summary(),
             'violations' => array_map(static fn (LintViolation $violation): array => $violation->toArray(), $this->violations),
+            'ignored' => array_map(static fn (LintViolation $violation): array => $violation->toArray(), $this->ignored),
         ];
     }
 }

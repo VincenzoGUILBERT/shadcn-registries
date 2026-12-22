@@ -9,7 +9,8 @@ use App\Registry\Data\Registry;
 use App\Registry\RegistryRepository;
 
 /**
- * Derives the files and dependencies of an item from its imports.
+ * Derives the files and dependencies of an item from its imports: what another item ships becomes a
+ * registry dependency, the other hooks and lib files are shipped along.
  */
 final readonly class DependencyResolver
 {
@@ -52,11 +53,13 @@ final readonly class DependencyResolver
                         continue;
                     }
 
-                    if ($match[2] === 'ui') {
-                        $imported = $target->itemOwning("ui/{$match[3]}.tsx")->name ?? $match[3];
-                        $registryDependencies[] = "{$target->namespace}/{$imported}";
+                    $module = $target->moduleFile("{$match[2]}/{$match[3]}");
+                    $imported = $target->itemOwning($module);
+
+                    if ($imported !== null || $match[2] === 'ui') {
+                        $registryDependencies[] = "{$target->namespace}/".($imported->name ?? $match[3]);
                     } else {
-                        $queue[] = [$target, self::locate($target, "{$match[2]}/{$match[3]}"), self::SHARED_TYPES[$match[2]]];
+                        $queue[] = [$target, $module, self::SHARED_TYPES[$match[2]]];
                     }
                 }
             }
@@ -89,18 +92,13 @@ final readonly class DependencyResolver
     /**
      * npm package of a bare specifier, null for aliases, relative paths and peers.
      */
-    private static function packageOf(string $import): ?string
+    public static function packageOf(string $import): ?string
     {
         if (preg_match('#^(@[\w.-]+/[\w.-]+|[a-zA-Z0-9][\w.-]*)(?:/|$)#', $import, $match) !== 1) {
             return null;
         }
 
         return in_array($match[1], self::PEER_PACKAGES, true) ? null : $match[1];
-    }
-
-    private static function locate(Registry $registry, string $module): string
-    {
-        return is_file("{$registry->path}/{$module}.tsx") ? "{$module}.tsx" : "{$module}.ts";
     }
 
     /**

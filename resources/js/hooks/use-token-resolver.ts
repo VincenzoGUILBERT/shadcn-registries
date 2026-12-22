@@ -1,5 +1,6 @@
 import { useStore } from '@/hooks/use-store';
 import { useTheme } from '@/hooks/use-theme';
+import { activePreset } from '@/lib/presets';
 import { tokenEditsStore } from '@/lib/token-edits';
 import { createTokenResolver } from '@/lib/tokens';
 import type { Preset, Token } from '@/types/registry';
@@ -8,7 +9,7 @@ import type { Preset, Token } from '@/types/registry';
 export function useTokenResolver(tokens: Token[], presets: Preset[]) {
     const { mode, preset: active } = useTheme();
     const edits = useStore(tokenEditsStore);
-    const preset = presets.find(({ name }) => name === active) ?? null;
+    const preset = activePreset(presets, active);
 
     return {
         resolver: createTokenResolver(tokens, edits, preset),

@@ -1,0 +1,7 @@
+{
+    "name": "highlighter",
+    "type": "registry:lib",
+    "title": "Highlighter",
+    "description": "Shiki, set up to load each language on demand and to colour code with the syntax tokens.",
+    "category": "utilities"
+}

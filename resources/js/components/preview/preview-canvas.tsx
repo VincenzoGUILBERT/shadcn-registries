@@ -6,18 +6,15 @@ import {
     TabletIcon,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { useState } from 'react';
 
 import { PanelTab, PanelTabsList } from '@/components/common/panel-tabs';
-import {
-    DemoBoundary,
-    DemoFrame,
-    ExampleView,
-} from '@/components/preview/demo-frame';
+import { PreviewDocument } from '@/components/preview/preview-document';
 import { usePersistedState } from '@/hooks/use-persisted-state';
 import { Tabs, TabsContent } from '@/registry/base/ui/tabs';
 import { Toggle } from '@/registry/base/ui/toggle';
 import { ToggleGroup, ToggleGroupItem } from '@/registry/base/ui/toggle-group';
-import type { DemoExample } from '@/types/registry';
+import type { PreviewState } from '@/lib/preview';
 
 type Viewport = 'mobile' | 'tablet' | 'full';
 
@@ -51,33 +48,17 @@ interface PreviewCanvasProps {
     registry: string;
     item: string;
     values: Record<string, unknown>;
+    /** Tokens missing from the app stylesheet: those of a draft. */
+    css?: string;
 }
 
-function ExampleGallery({ examples }: { examples: DemoExample[] }) {
-    return (
-        <div className="grid w-full gap-px self-start bg-border">
-            {examples.map(({ name, title, description, render }) => (
-                <section key={name} className="grid bg-background">
-                    <header className="flex items-baseline gap-2 px-3 pt-2 text-xs">
-                        <h3 className="font-medium">{title}</h3>
-                        {description && (
-                            <p className="text-muted-foreground">
-                                {description}
-                            </p>
-                        )}
-                    </header>
-                    <div className="flex min-h-24 min-w-0 flex-wrap items-center justify-center gap-3 overflow-x-auto p-6">
-                        <DemoBoundary>
-                            <ExampleView render={render} />
-                        </DemoBoundary>
-                    </div>
-                </section>
-            ))}
-        </div>
-    );
-}
-
-export function PreviewCanvas({ registry, item, values }: PreviewCanvasProps) {
+export function PreviewCanvas({
+    registry,
+    item,
+    values,
+    css = '',
+}: PreviewCanvasProps) {
+    const [tab, setTab] = useState<PreviewState['tab']>('playground');
     const [viewport, setViewport] = usePersistedState<Viewport>(
         'forge:viewport',
         'full',
@@ -86,7 +67,11 @@ export function PreviewCanvas({ registry, item, values }: PreviewCanvasProps) {
     const width = viewports.find((entry) => entry.value === viewport);
 
     return (
-        <Tabs defaultValue="playground" className="h-full gap-0">
+        <Tabs
+            value={tab}
+            onValueChange={(next) => setTab(next as PreviewState['tab'])}
+            className="h-full gap-0"
+        >
             <div className="flex h-9 shrink-0 items-center border-b border-border pr-2">
                 <PanelTabsList className="w-auto border-b-0">
                     <PanelTab value="playground">Playground</PanelTab>
@@ -129,42 +114,26 @@ export function PreviewCanvas({ registry, item, values }: PreviewCanvasProps) {
                     </ToggleGroup>
                 </div>
             </div>
-            {(['playground', 'examples'] as const).map((tab) => (
-                <TabsContent
-                    key={tab}
-                    value={tab}
+            {/* One panel for both tabs, so that the document is not reloaded. */}
+            <TabsContent
+                value={tab}
+                className="flex min-h-0 justify-center bg-muted-subtle"
+            >
+                <PreviewDocument
+                    registry={registry}
+                    item={item}
+                    values={values}
+                    css={css}
+                    tab={tab}
+                    dots={dots}
                     className={cn(
-                        'min-h-0 scrollbar-thin overflow-auto',
-                        dots && 'canvas-dots',
+                        'size-full',
+                        viewport !== 'full' &&
+                            'border-x border-dashed border-border',
+                        width?.className,
                     )}
-                >
-                    {/* `contain-layout` keeps `position: fixed` demos inside. */}
-                    <div
-                        className={cn(
-                            'mx-auto flex min-h-full items-center justify-center contain-layout',
-                            viewport !== 'full' &&
-                                'border-x border-dashed border-border bg-background',
-                            width?.className,
-                        )}
-                    >
-                        <DemoFrame registry={registry} item={item}>
-                            {({ default: Demo, examples = [] }) =>
-                                tab === 'playground' ? (
-                                    <div className="flex w-full min-w-0 items-center justify-center p-8">
-                                        <Demo {...values} />
-                                    </div>
-                                ) : examples.length > 0 ? (
-                                    <ExampleGallery examples={examples} />
-                                ) : (
-                                    <p className="text-xs text-muted-foreground">
-                                        This demo exports no example.
-                                    </p>
-                                )
-                            }
-                        </DemoFrame>
-                    </div>
-                </TabsContent>
-            ))}
+                />
+            </TabsContent>
         </Tabs>
     );
 }

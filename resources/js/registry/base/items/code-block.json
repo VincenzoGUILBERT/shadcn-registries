@@ -2,7 +2,7 @@
     "name": "code-block",
     "type": "registry:ui",
     "title": "Code Block",
-    "description": "Source code panel with a header, copy button, line numbers, highlighted lines and diff markers.",
+    "description": "Source code panel with a header, copy button, line numbers, highlighted lines and diff markers. Pair it with use-highlighted-code for syntax colours.",
     "category": "data-display",
     "tokens": {
         "code-block-radius": {

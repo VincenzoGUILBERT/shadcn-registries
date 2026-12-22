@@ -43,7 +43,7 @@ final readonly class ReferenceLibrary
     }
 
     /**
-     * One line per component: import path, exports and description.
+     * One line per component, hook or lib: import path, exports and description.
      */
     public function components(Registry $registry): string
     {
@@ -89,18 +89,21 @@ final readonly class ReferenceLibrary
 
     private function component(Registry $registry, Item $item): string
     {
-        $path = "{$registry->path}/ui/{$item->name}.tsx";
+        $file = $item->files[0]['path'] ?? '';
 
-        if (! is_file($path)) {
+        if (! is_file("{$registry->path}/{$file}")) {
             return '';
         }
 
-        preg_match_all('/^export\s*\{([^}]*)\}/m', $this->registries->source($path)->content, $lists);
-        preg_match_all('/^export\s+(?:const|function)\s+(\w+)/m', $this->registries->source($path)->content, $named);
+        $content = $this->registries->source("{$registry->path}/{$file}")->content;
+        preg_match_all('/^export\s*\{([^}]*)\}/m', $content, $lists);
+        preg_match_all('/^export\s+(?:const|(?:async\s+)?function)\s+(\w+)/m', $content, $named);
 
         $exports = array_filter(array_map(trim(...), [...explode(',', implode(',', $lists[1])), ...$named[1]]));
         $description = $item->description === '' ? '' : ": {$item->description}";
 
-        return "- `@/registry/{$registry->name}/ui/{$item->name}` { ".implode(', ', $exports)." }{$description}";
+        $module = preg_replace('/\.tsx?$/', '', $file);
+
+        return "- `@/registry/{$registry->name}/{$module}` { ".implode(', ', $exports)." }{$description}";
     }
 }

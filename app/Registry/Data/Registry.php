@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 namespace App\Registry\Data;
 
+use App\Registry\Tokens\CssRules;
+
 final readonly class Registry
 {
     /**
      * @param  string  $path  absolute directory
      * @param  list<string>  $extends
      * @param  list<string>  $categories
-     * @param  list<string>  $dependencies  npm packages the shared tokens rely on, such as fonts
+     * @param  list<string>  $dependencies  npm packages added to those the stylesheet rules load
+     * @param  CssRules  $css  stylesheet rules the components rely on
      * @param  array<string, Item>  $items  keyed and sorted by name
      * @param  list<Token>  $tokens  tier 1 and tier 2 tokens
      * @param  list<Preset>  $presets
@@ -25,6 +28,7 @@ final readonly class Registry
         public string $prefix,
         public array $categories,
         public array $dependencies,
+        public CssRules $css,
         public array $items,
         public array $tokens,
         public array $presets,
@@ -47,6 +51,19 @@ final readonly class Registry
             $this->items,
             static fn (Item $item): bool => in_array($file, array_column($item->files, 'path'), true),
         );
+    }
+
+    /**
+     * File of a module such as `hooks/use-mobile`, relative to the registry directory.
+     */
+    public function moduleFile(string $module): string
+    {
+        return self::moduleFileIn($this->path, $module);
+    }
+
+    public static function moduleFileIn(string $path, string $module): string
+    {
+        return is_file("{$path}/{$module}.ts") ? "{$module}.ts" : "{$module}.tsx";
     }
 
     /**

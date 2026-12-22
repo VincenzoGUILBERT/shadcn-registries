@@ -75,7 +75,7 @@ final readonly class ValidationReport
     public static function fromArray(array $data): self
     {
         return new self(
-            LintReport::fromArray($data['lint']['violations']),
+            LintReport::fromArray([...$data['lint']['violations'], ...$data['lint']['ignored']]),
             TypecheckResult::fromArray($data['typecheck']),
             $data['files'],
         );

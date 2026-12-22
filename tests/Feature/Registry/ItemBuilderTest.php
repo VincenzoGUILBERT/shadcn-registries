@@ -78,6 +78,37 @@ test('a preset is served as a theme', function () {
     ]);
 });
 
+test('hooks and lib files with an item of their own become dependencies', function () {
+    $path = writableRegistries().'/base';
+    File::put("{$path}/items/use-media.json", '{"type":"registry:hook"}');
+    File::put("{$path}/items/media.json", '{"type":"registry:lib"}');
+
+    expect(build('base', 'card'))
+        ->files->toHaveCount(1)
+        ->registryDependencies->toBe(['@base/tokens', '@base/button', '@base/use-media'])
+        ->and(build('base', 'use-media'))
+        ->type->toBe('registry:hook')
+        ->registryDependencies->toBe(['@base/tokens', '@base/media'])
+        ->files->toHaveCount(1)
+        ->files->{0}->toMatchArray(['path' => 'registry/base/hooks/use-media.ts', 'type' => 'registry:hook'])
+        ->and(build('base', 'media'))
+        ->dependencies->toBe(['es-toolkit'])
+        ->files->{0}->toMatchArray(['path' => 'registry/base/lib/media.ts', 'type' => 'registry:lib']);
+});
+
+test('stylesheet rules are shipped with the packages they load', function () {
+    $path = writableRegistries().'/base';
+    $rules = '"css":{"@import \\"tw-animate-css\\"":{},"@plugin \\"@tailwindcss/forms\\"":{},"@import url(\\"https://example.com/a.css\\")":{},"@layer base":{"body":{"@apply bg-background":{}}}}';
+    File::put("{$path}/manifest.json", "{{$rules}}");
+    File::put("{$path}/themes/ocean.json", '{"css":{"@import \\"@fontsource-variable/lora\\"":{}}}');
+    $tokens = build('base', 'tokens');
+
+    expect($tokens['dependencies'])->toBe(['tw-animate-css', '@tailwindcss/forms'])
+        ->and(json_encode($tokens['css'], JSON_UNESCAPED_SLASHES))->toBe(str($rules)->after(':')->toString())
+        ->and(build('base', 'theme-ocean')['dependencies'])->toBe(['@fontsource-variable/lora'])
+        ->and(app(RegistrySchemas::class)->validateItem($tokens))->toBe([]);
+});
+
 test('npm dependencies of the tokens and of the presets are shipped', function () {
     $path = writableRegistries().'/base';
 

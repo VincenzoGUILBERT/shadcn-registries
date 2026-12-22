@@ -11,12 +11,15 @@ return [
     | to pre-render each initial request made to your application's pages
     | so that server rendered HTML is delivered for the user's browser.
     |
+    | Off on purpose: panel sizes, open branches, mode and preset live in
+    | localStorage, so a server could only render a layout to throw away.
+    |
     | See: https://inertiajs.com/server-side-rendering
     |
     */
 
     'ssr' => [
-        'enabled' => true,
+        'enabled' => false,
         'url' => 'http://127.0.0.1:13714',
         // 'bundle' => base_path('bootstrap/ssr/ssr.mjs'),
 

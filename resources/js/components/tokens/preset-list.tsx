@@ -9,6 +9,7 @@ import { Button } from '@/registry/base/ui/button';
 import type { Preset } from '@/types/registry';
 
 interface PresetListProps {
+    /** Registry being browsed. */
     registry: string;
     presets: Preset[];
     active: string | null;
@@ -97,10 +98,18 @@ export function PresetList({
                 const overrides = Object.entries(preset.tokens);
 
                 return (
-                    <li key={preset.name} className="grid gap-2 p-3">
+                    <li
+                        key={`${preset.registry}/${preset.name}`}
+                        className="grid gap-2 p-3"
+                    >
                         <div className="flex items-center justify-between gap-2">
                             <h3 className="text-xs font-medium">
                                 {preset.title}
+                                {preset.registry !== registry && (
+                                    <span className="ml-1.5 font-mono font-normal text-muted-foreground">
+                                        @{preset.registry}
+                                    </span>
+                                )}
                             </h3>
                             <Button
                                 variant={isActive ? 'secondary' : 'outline'}
@@ -118,7 +127,7 @@ export function PresetList({
                                 {preset.description}
                             </p>
                         )}
-                        <PresetSpecimen registry={registry} preset={preset} />
+                        <PresetSpecimen preset={preset} />
                         <p className="text-xs text-muted-foreground">
                             Overrides {overrides.length} tokens
                         </p>

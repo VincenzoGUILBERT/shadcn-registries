@@ -3,7 +3,6 @@ import { wayfinder } from '@laravel/vite-plugin-wayfinder';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import laravel from 'laravel-vite-plugin';
-import { bunny } from 'laravel-vite-plugin/fonts';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 import { registryTokens } from './vite/registry-tokens';
 
@@ -11,15 +10,14 @@ export default defineConfig({
     plugins: lazyPlugins(() => [
         registryTokens(),
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.tsx'],
-            refresh: true,
-            fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
-                }),
+            input: [
+                'resources/css/app.css',
+                'resources/js/app.tsx',
+                'resources/js/preview.tsx',
             ],
+            refresh: true,
         }),
-        inertia(),
+        inertia({ ssr: false }),
         react({ compiler: true }),
         tailwindcss(),
         wayfinder({
@@ -42,7 +40,6 @@ export default defineConfig({
             'vendor/**',
             'node_modules/**',
             'public/**',
-            'bootstrap/ssr/**',
             'tailwind.config.js',
             'resources/js/actions/**',
             'resources/js/registry/*/ui/*',

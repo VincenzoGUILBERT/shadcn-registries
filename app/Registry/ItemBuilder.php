@@ -118,11 +118,12 @@ final readonly class ItemBuilder
             'type' => 'registry:theme',
             'title' => "{$registry->title} tokens",
             'description' => "Primitive and semantic design tokens shared by every {$registry->namespace} item.",
-            'dependencies' => $registry->dependencies,
+            'dependencies' => self::packages($registry),
             'registryDependencies' => array_values(array_diff(
                 $this->dependencies->tokenDependencies($registry),
                 ["{$registry->namespace}/".self::TOKENS],
             )),
+            'css' => $registry->css->toArray(),
         ]) + ['cssVars' => CssVariables::fromTokens($registry->tokens)->toArray() ?: new stdClass];
     }
 
@@ -136,9 +137,18 @@ final readonly class ItemBuilder
             'type' => 'registry:theme',
             'title' => $preset->title,
             'description' => $preset->description,
-            'dependencies' => $preset->dependencies,
+            'dependencies' => self::packages($preset),
             'registryDependencies' => $this->dependencies->tokenDependencies($registry),
+            'css' => $preset->css->toArray(),
         ]) + ['cssVars' => CssVariables::fromPreset($preset, $this->registries->visibleTokens($registry))->toArray() ?: new stdClass];
+    }
+
+    /**
+     * @return list<string>
+     */
+    private static function packages(Registry|Preset $source): array
+    {
+        return array_values(array_unique([...$source->css->packages(), ...$source->dependencies]));
     }
 
     /**

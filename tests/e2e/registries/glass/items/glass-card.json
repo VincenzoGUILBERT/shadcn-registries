@@ -1,0 +1,20 @@
+{
+    "name": "glass-card",
+    "type": "registry:ui",
+    "title": "Glass Card",
+    "description": "Card whose surface lets the background through.",
+    "category": "layout",
+    "tokens": {
+        "glass-card-background": {
+            "type": "color",
+            "value": "var(--glass)",
+            "description": "Surface of the card."
+        },
+        "glass-card-blur": {
+            "type": "blur",
+            "value": "var(--glass-blur)",
+            "description": "Blur of what is behind."
+        }
+    },
+    "controls": [{ "prop": "title", "type": "text", "default": "Frosted" }]
+}

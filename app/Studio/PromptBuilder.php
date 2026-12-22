@@ -12,11 +12,13 @@ use App\Studio\Validation\ValidationReport;
 use RuntimeException;
 
 /**
- * Assembles what Claude reads from the templates of resources/prompts/studio.
+ * Assembles what Claude reads from the templates of resources/prompts/studio, and from the
+ * conventions documented for human authors.
  */
 final readonly class PromptBuilder
 {
     /**
+     * @param  string  $conventions  docs/token-conventions.md
      * @param  string  $example  item shown as a finished component, as `registry/item`
      * @param  list<string>  $packages  npm packages a component may import
      */
@@ -24,6 +26,7 @@ final readonly class PromptBuilder
         private RegistryRepository $registries,
         private ReferenceLibrary $library,
         private string $path,
+        private string $conventions,
         private string $example,
         private array $packages,
     ) {}
@@ -34,6 +37,7 @@ final readonly class PromptBuilder
     public function system(Registry $registry): string
     {
         return $this->render('system', [
+            'conventions' => trim(self::read($this->conventions)),
             'packages' => implode(', ', array_map(static fn (string $package): string => "`{$package}`", $this->packages)),
             'types' => implode(', ', Token::TYPES),
             'tokens' => $this->library->tokens($registry, TokenTier::Semantic),
@@ -100,16 +104,15 @@ final readonly class PromptBuilder
      */
     private function render(string $template, array $values): string
     {
-        $content = file_get_contents("{$this->path}/{$template}.md");
-
-        if ($content === false) {
-            throw new RuntimeException("Missing prompt template {$template}.md.");
-        }
-
         // One pass, so that placeholders inside the values are left alone.
-        return trim(strtr($content, array_combine(
+        return trim(strtr(self::read("{$this->path}/{$template}.md"), array_combine(
             array_map(static fn (string $key): string => "{{ {$key} }}", array_keys($values)),
             $values,
         )));
+    }
+
+    private static function read(string $file): string
+    {
+        return is_file($file) ? (string) file_get_contents($file) : throw new RuntimeException("Missing prompt file {$file}.");
     }
 }

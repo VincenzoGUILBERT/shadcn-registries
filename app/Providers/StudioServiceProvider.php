@@ -37,6 +37,7 @@ final class StudioServiceProvider extends ServiceProvider
             ->give(static fn (): string => config()->string('registry.path').'/'.Draft::DIRECTORY);
 
         $this->app->when(PromptBuilder::class)->needs('$path')->giveConfig('studio.prompt_path');
+        $this->app->when(PromptBuilder::class)->needs('$conventions')->giveConfig('studio.conventions');
         $this->app->when(PromptBuilder::class)->needs('$example')->giveConfig('studio.example');
         $this->app->when(PromptBuilder::class)->needs('$packages')->giveConfig('studio.packages');
 

@@ -62,6 +62,8 @@ export interface TokenChange {
 
 export interface Preset {
     name: string;
+    /** Registry that ships it: the current one, or one it extends. */
+    registry: string;
     title: string;
     description: string | null;
     /** Overrides keyed by token name. */
@@ -70,10 +72,19 @@ export interface Preset {
 
 export type LintSeverity = 'error' | 'warning';
 
+export interface LintSummary {
+    /** True when there is no `error` severity violation. */
+    passed: boolean;
+    errorCount: number;
+    warningCount: number;
+    /** Violations waived by a `token-lint-ignore` annotation. */
+    ignoredCount: number;
+}
+
 export interface LintViolation {
     /** Stable rule id, e.g. `no-raw-color`, `no-arbitrary-literal`, `unknown-token`. */
     rule: string;
-    severity: LintSeverity;
+    severity: LintSeverity | 'ignored';
     /** Path relative to the repository root. */
     file: string;
     line: number;
@@ -82,14 +93,14 @@ export interface LintViolation {
     snippet: string;
     message: string;
     suggestion: string | null;
+    /** Given by the annotation, when `severity` is `ignored`. */
+    reason?: string;
 }
 
-export interface LintReport {
-    /** True when there is no `error` severity violation. */
-    passed: boolean;
-    errorCount: number;
-    warningCount: number;
+export interface LintReport extends LintSummary {
+    /** Errors and warnings. */
     violations: LintViolation[];
+    ignored: LintViolation[];
 }
 
 export interface RegistryLintReport extends LintReport {
@@ -98,10 +109,15 @@ export interface RegistryLintReport extends LintReport {
     items: Record<string, LintReport>;
 }
 
-export interface RegistrySummary {
-    name: string;
+export interface RegistryNamespace {
     /** e.g. `@base` */
     namespace: string;
+    /** URL template to paste in components.json, e.g. `https://host/r/base/{name}.json` */
+    urlTemplate: string;
+}
+
+export interface RegistrySummary extends RegistryNamespace {
+    name: string;
     title: string;
     description: string;
     extends: string[];
@@ -109,10 +125,11 @@ export interface RegistrySummary {
     categories: string[];
     itemCount: number;
     tokenCounts: Record<TokenTier, number>;
+    /** Inherited ones included. */
     presets: Preset[];
-    lint: { passed: boolean; errorCount: number; warningCount: number };
-    /** URL template to paste in components.json, e.g. `https://host/r/base/{name}.json` */
-    urlTemplate: string;
+    lint: LintSummary;
+    /** Registries it extends: a project needs their namespaces too. */
+    requires: RegistryNamespace[];
 }
 
 export type RegistryItemType =
@@ -131,7 +148,7 @@ export interface ItemSummary {
     category: string;
     tokenCount: number;
     hasDemo: boolean;
-    lint: { passed: boolean; errorCount: number; warningCount: number };
+    lint: LintSummary;
 }
 
 export interface ItemFile {

@@ -37,10 +37,14 @@ test('registry:lint reports what demos ignore', function () {
     foreach (['computed', 'cached'] as $_) {
         app()->forgetScopedInstances();
         Artisan::call('registry:lint base --json');
-        expect(json_decode(Artisan::output(), true)[0])->toMatchArray(['passed' => true, 'violations' => [], 'ignoredCount' => 1]);
+        expect(json_decode(Artisan::output(), true)[0])
+            ->toMatchArray(['passed' => true, 'violations' => [], 'ignoredCount' => 1])
+            ->ignored->{0}->toMatchArray(['rule' => 'no-raw-color', 'severity' => 'ignored', 'snippet' => '#ccc', 'reason' => 'Code sample.'])
+            ->items->button->ignoredCount->toBe(1)
+            ->items->card->ignoredCount->toBe(0);
     }
 
-    $this->artisan('registry:lint base')->assertSuccessful()->expectsOutputToContain('0 warnings, 1 ignored');
+    $this->artisan('registry:lint base')->assertSuccessful()->expectsOutputToContain('0 warnings, 1 ignored')->expectsOutputToContain('(Code sample.)');
 });
 
 test('registry:validate', function () {

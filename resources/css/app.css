@@ -1,30 +1,12 @@
-@import 'tailwindcss';
-@import 'tw-animate-css';
-@import 'shadcn/tailwind.css';
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/jetbrains-mono';
-@import '@fontsource-variable/nunito';
-@import '@fontsource-variable/source-serif-4';
-/* Tokens and presets, compiled from resources/js/registry by `php artisan registry:css`. */
+@import 'tailwindcss' source(none);
+/* Tokens, presets, fonts and shared rules, compiled from resources/js/registry by `php artisan registry:css`. */
 @import './registry.generated.css';
 @import './app-shell.css';
 
 @custom-variant dark (&:is(.dark *));
 
+/* Listed, so that class names quoted in the linter, the tests or the documentation are not compiled. */
 @source '../views';
-@source '../js/registry';
-/* Ignored by git, hence by the automatic detection. */
+@source '../js';
+/* Ignored by git. */
 @source '../js/registry/_drafts/*/{ui,demos}/*.tsx';
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-
-@layer base {
-    * {
-        @apply border-border outline-ring/50;
-    }
-    body {
-        @apply bg-background text-foreground;
-    }
-    html {
-        @apply font-sans;
-    }
-}

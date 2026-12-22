@@ -7,19 +7,19 @@ Author, browse and serve several shadcn registries from one repository.
 - Each registry is served as a shadcn namespace, so other projects install from it with `npx shadcn add @base/button`.
 - The interface shows every component live with its props, its source, its tokens and its install command.
 
-The repository ships one registry, `@base`: the 63 shadcn components (Base UI flavour) and the tokens that other registries extend.
+The repository ships one registry, `@base`: the 63 shadcn components (Base UI flavour), two hooks and a helper, and the tokens that other registries extend.
 
 Built with Laravel 13, Inertia 3, React 19 and Tailwind CSS 4.
 
 ## Requirements
 
-- PHP 8.4 with the SQLite extension, and Composer 2
+- PHP 8.4 and Composer 2
 - Node.js 22.18 or later, and npm
 
 ## Setup
 
 ```bash
-composer setup   # dependencies, .env, application key, SQLite database, first build
+composer setup   # dependencies, .env, application key, first build
 composer dev     # application, Vite, queue and logs in one terminal
 ```
 
@@ -31,19 +31,29 @@ Open <http://localhost:8000>.
 
 ```
 resources/js/registry/base/
-  manifest.json            name, namespace, registries it extends, prefix, categories
+  manifest.json            name, namespace, registries it extends, prefix, categories, stylesheet rules
   tokens/primitive.json    tier 1
   tokens/semantic.json     tier 2
   themes/ocean.json        a preset
   ui/button.tsx            component source
   items/button.json        title, category, tier 3 tokens, playground controls
   demos/button.tsx         playground and examples, never shipped
-  hooks/, lib/             files shared by the components
+  hooks/, lib/             hooks and helpers, items of their own when items/ describes them
 ```
 
-The JSON served to the shadcn CLI is derived from these files. npm packages, registry dependencies, hooks and lib files come from the imports of the component, so there is nothing to keep in sync. Import other registry files as `@/registry/<registry>/ui/<name>` (or `hooks`, `lib`): the CLI rewrites these paths to the aliases of the project it installs into.
+The JSON served to the shadcn CLI is derived from these files. npm packages, registry dependencies, hooks and lib files come from the imports of the component, so there is nothing to keep in sync. A hook or helper described in `items/`, with the type `registry:hook` or `registry:lib`, can be installed alone, and the components that import it depend on it. Import other registry files as `@/registry/<registry>/ui/<name>` (or `hooks`, `lib`): the CLI rewrites these paths to the aliases of the project it installs into.
 
-A registry that extends another one can use its tokens and components. Its own items carry a prefix (`glass-button`), so both can be installed side by side.
+A registry that extends another one can use its tokens and components. Its own items carry a prefix (`glass-button`, `use-glass-tilt` for a hook), so both can be installed side by side.
+
+The stylesheets and fonts a registry relies on are declared once, in the `css` key of its manifest. A preset that brings a font has the same key. These rules are compiled into the application and served with the tokens, and the packages they import become npm dependencies:
+
+```json
+"css": {
+    "@import \"tw-animate-css\"": {},
+    "@import \"@fontsource-variable/inter\"": {},
+    "@layer base": { "body": { "@apply bg-background text-foreground": {} } }
+}
+```
 
 ### Three token tiers
 
@@ -95,19 +105,21 @@ It also reports easing curves, literals in `style`, unknown tokens, imports that
 
 The Tailwind scale stays allowed: `p-4`, `text-sm`, `rounded-md`, `bg-primary/80`.
 
-A demo may display text that looks like a design value, a code sample for example. Say so on the line before it, with a reason:
+A demo may display text that looks like a design value, a code sample for example. Say so on the line before the string, with the rule and a reason:
 
 ```tsx
 // token-lint-ignore no-raw-color -- CSS shown to the reader
 ```
 
-Components cannot use this annotation.
+It works in demos only, never on class names. `/lint` and the command list what was ignored, with the reasons, and an annotation that no longer ignores anything is an error.
+
+[docs/token-conventions.md](docs/token-conventions.md) says which token to use for what, and [docs/authoring-components.md](docs/authoring-components.md) covers the rest of a component.
 
 ## Daily use
 
 ### Browse
 
-The sidebar lists every registry by category, and `Ctrl K` or `⌘K` jumps to any page. An item page has the live preview, controls for its props, its examples, source, tokens and install command. `/lint` shows the linter report.
+The sidebar lists every registry by category, and `Ctrl K` or `⌘K` jumps to any page. An item page has the live preview, controls for its props, its examples, source, tokens and install command. The preview is a document of its own, as wide as the canvas: breakpoints, dialogs and keyboard shortcuts behave as in a real page. `/lint` shows the linter report.
 
 ### Edit tokens
 
@@ -146,11 +158,11 @@ STUDIO_MODEL=claude-opus-5-6   # optional: claude-sonnet-5-6, claude-haiku-5-5
 4. Check the preview, and ask for changes in the chat.
 5. **Promote** checks the draft again and moves it into the registry. It is refused while errors remain, or if the name is taken.
 
-Requests are billed to your key. `config/studio.php` holds the limits per message.
+Claude reads the token conventions of `docs/`, the tokens and the components of the target registry as they are at that moment. Requests are billed to your key. `config/studio.php` holds the limits per message.
 
 ## Use a registry in another project
 
-The project needs Tailwind CSS 4 and shadcn. In a new one, run `npx shadcn@latest init --base base --preset vega` first: it adds the animation and variant stylesheets that the components rely on. Then declare the namespace in `components.json`:
+The project needs Tailwind CSS 4 and a `components.json`, which `npx shadcn@latest init --base base --preset vega` creates. Declare the namespace in it:
 
 ```json
 {
@@ -164,9 +176,9 @@ The project needs Tailwind CSS 4 and shadcn. In a new one, run `npx shadcn@lates
 npx shadcn@latest add @base/button @base/dialog
 ```
 
-This copies the components and the ones they need, installs their npm packages, and adds the tokens to the stylesheet of the project. Add `--yes` to skip the prompts. In development, use `http://localhost:8000/r/base/{name}.json`.
+This copies the components and the ones they need, installs their npm packages, and adds the tokens to the stylesheet of the project, along with the animation, variant and font stylesheets they need. Add `--yes` to skip the prompts. In development, use `http://localhost:8000/r/base/{name}.json`.
 
-A registry that extends `@base` needs both namespaces in `components.json`.
+A registry that extends `@base` needs both namespaces in `components.json`. The **Install** tab of each item shows them.
 
 **Existing theme.** The CLI does not replace variables that the stylesheet already declares, such as the `--primary` written by `init`. Components then follow the theme of the project. To take the values of the registry instead, install its tokens explicitly:
 
@@ -180,14 +192,7 @@ npx shadcn@latest add @base/tokens
 npx shadcn@latest add @base/theme-ocean
 ```
 
-**Fonts.** The font packages are installed, but importing them is up to the project. At the top of its stylesheet:
-
-```css
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/jetbrains-mono';
-```
-
-Some presets bring other fonts, listed under `dependencies` in their JSON.
+**Fonts and imports.** Font packages are installed and imported with the tokens, or with the preset that needs them. The CLI skips an `@import` that is already there only if it is written with double quotes, as `init` does. With single quotes the stylesheet is imported twice, which does no harm.
 
 ## Deploy
 
@@ -200,7 +205,7 @@ npm run build          # runs artisan, so PHP is required
 php artisan optimize
 ```
 
-Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY` and `APP_URL`, which appears in the install commands. Nothing needs a database: with `SESSION_DRIVER=cookie` and `CACHE_STORE=file`, you can do without one. Keep `resources/js/registry` on the server, it is read at runtime. Responses of `/r` are cached for `REGISTRY_MAX_AGE` seconds, 300 by default.
+Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY` and `APP_URL`, which appears in the install commands. There is no database: sessions and cache live in `storage`, which must be writable. Keep `resources/js/registry` on the server, it is read at runtime. Responses of `/r` are cached for `REGISTRY_MAX_AGE` seconds, 300 by default.
 
 To host only the registry, export it and upload `public/r` to any static host:
 
@@ -228,7 +233,7 @@ Delete `public/r` afterwards if the application serves the same directory: the e
 
 ## Tests
 
-`npm run test:e2e` opens the pages of the application in a browser. It then creates a blank project in a temporary directory, installs components from the running application with the real shadcn CLI, and checks the result: files, imports, dependencies, tokens, types, build, and rendering in light and dark mode. It takes about a minute and needs access to the npm registry. Install its browser once:
+`npm run test:e2e` opens the pages of the application in a browser. It then creates a blank project in a temporary directory, installs components of `@base` and of a small registry that extends it with the real shadcn CLI, and checks the result: files, imports, dependencies, tokens, types, build, and rendering in light and dark mode. It takes about a minute and needs access to the npm registry. Install its browser once:
 
 ```bash
 cd tests/e2e

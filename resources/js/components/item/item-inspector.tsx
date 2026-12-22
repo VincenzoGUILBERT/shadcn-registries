@@ -2,7 +2,10 @@ import { CircleCheckIcon } from 'lucide-react';
 
 import { EmptyState } from '@/components/common/empty-state';
 import { PanelTab, PanelTabsList } from '@/components/common/panel-tabs';
-import { ViolationList } from '@/components/common/violation-list';
+import {
+    IgnoredViolations,
+    ViolationList,
+} from '@/components/common/violation-list';
 import { ItemTokens } from '@/components/item/item-tokens';
 import { PropsPanel } from '@/components/item/props-panel';
 import type { ControlValues } from '@/components/item/props-panel';
@@ -22,7 +25,7 @@ export function ItemInspector({
     values,
     onValuesChange,
 }: ItemInspectorProps) {
-    const { violations } = item.lintReport;
+    const { violations, ignored } = item.lintReport;
 
     return (
         <Tabs
@@ -58,9 +61,10 @@ export function ItemInspector({
                     <EmptyState
                         icon={CircleCheckIcon}
                         title="Every value goes through a token"
-                        description="The linter found nothing hard-coded in this component or its demo."
+                        description="The linter found nothing hard-coded in this item or its demo."
                     />
                 )}
+                <IgnoredViolations violations={ignored} />
             </TabsContent>
         </Tabs>
     );

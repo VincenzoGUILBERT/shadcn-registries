@@ -33,7 +33,6 @@ final readonly class RegistryLintReport
         return [
             'registry' => $this->registry,
             ...$this->report->toArray(),
-            'ignoredCount' => count($this->report->ignored),
             'items' => (object) array_map(static fn (LintReport $report): array => $report->toArray(), $this->items),
         ];
     }
@@ -46,11 +45,8 @@ final readonly class RegistryLintReport
     public function toCache(): array
     {
         return [
-            'violations' => array_map(
-                static fn (LintViolation $violation): array => $violation->toArray(),
-                [...$this->report->violations, ...$this->report->ignored],
-            ),
-            'items' => array_map(static fn (LintReport $report): array => $report->toArray()['violations'], $this->items),
+            'violations' => $this->report->all(),
+            'items' => array_map(static fn (LintReport $report): array => $report->all(), $this->items),
         ];
     }
 

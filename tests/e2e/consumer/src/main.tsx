@@ -25,6 +25,7 @@ import {
     DialogTitle,
     DialogTrigger,
 } from '@/components/ui/dialog';
+import { GlassCard } from '@/components/ui/glass-card';
 import {
     Sidebar,
     SidebarContent,
@@ -37,8 +38,17 @@ import {
     SidebarProvider,
     SidebarTrigger,
 } from '@/components/ui/sidebar';
+import { useHighlightedCode } from '@/hooks/use-highlighted-code';
 
 import './index.css';
+
+const code = `const plan = "team"; // Three seats`;
+
+function HighlightedLines() {
+    return useHighlightedCode(code, 'ts').map((line, index) => (
+        <CodeBlockLine key={index}>{line}</CodeBlockLine>
+    ));
+}
 
 const visitors = [
     { month: 'Jan', visitors: 186 },
@@ -84,17 +94,16 @@ function App() {
                             </DialogContent>
                         </Dialog>
                     </div>
+                    <GlassCard>Extended card</GlassCard>
                     <CodeBlock>
                         <CodeBlockHeader>
-                            <CodeBlockTitle>install.sh</CodeBlockTitle>
+                            <CodeBlockTitle>plan.ts</CodeBlockTitle>
                             <CodeBlockActions>
-                                <CodeBlockCopyButton value="npx shadcn add @base/button" />
+                                <CodeBlockCopyButton value={code} />
                             </CodeBlockActions>
                         </CodeBlockHeader>
                         <CodeBlockContent>
-                            <CodeBlockLine>
-                                npx shadcn add @base/button
-                            </CodeBlockLine>
+                            <HighlightedLines />
                         </CodeBlockContent>
                     </CodeBlock>
                     <ChartContainer

@@ -3,10 +3,17 @@
     "namespace": "@base",
     "title": "Base",
     "description": "The 63 shadcn components, fully tokenised, and the shared token foundation every effect registry extends.",
-    "dependencies": [
-        "@fontsource-variable/inter",
-        "@fontsource-variable/jetbrains-mono"
-    ],
+    "css": {
+        "@import \"tw-animate-css\"": {},
+        "@import \"shadcn/tailwind.css\"": {},
+        "@import \"@fontsource-variable/inter\"": {},
+        "@import \"@fontsource-variable/jetbrains-mono\"": {},
+        "@layer base": {
+            "*": { "@apply border-border outline-ring/50": {} },
+            "body": { "@apply bg-background text-foreground": {} },
+            "html": { "@apply font-sans": {} }
+        }
+    },
     "extends": [],
     "prefix": "",
     "categories": [
@@ -17,6 +24,7 @@
         "layout",
         "data-display",
         "feedback",
-        "ai"
+        "ai",
+        "utilities"
     ]
 }

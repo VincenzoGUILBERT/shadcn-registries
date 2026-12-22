@@ -66,7 +66,7 @@ final readonly class SourceLinter
 
             $waivers = $this->waiversFor($literal, $source, $annotations);
             $broken = $violations->waive(
-                array_column($waivers, 'rule'),
+                array_column($waivers, 'reason', 'rule'),
                 fn () => $this->checkValues($literal, $scope, $source, $violations),
             );
 

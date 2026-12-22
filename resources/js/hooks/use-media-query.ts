@@ -9,6 +9,5 @@ export function useMediaQuery(query: string): boolean {
             return () => media.removeEventListener('change', listener);
         },
         () => window.matchMedia(query).matches,
-        () => true,
     );
 }

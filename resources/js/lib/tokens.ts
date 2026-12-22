@@ -46,11 +46,6 @@ export function referencesIn(css: string): string[] {
     return [...new Set([...css.matchAll(REFERENCE)].map((match) => match[1]))];
 }
 
-/** The referenced name when a value is exactly one `var(--x)`, else null. */
-export function soleReference(css: string): string | null {
-    return /^var\(\s*--([\w-]+)\s*\)$/.exec(css.trim())?.[1] ?? null;
-}
-
 const INNERMOST_VAR = /var\(\s*--([\w-]+)\s*(?:,([^()]*))?\)/g;
 const MAX_DEPTH = 12;
 

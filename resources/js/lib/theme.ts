@@ -11,32 +11,29 @@ export interface ThemeState {
     preset: string | null;
 }
 
-/** Keys are also read by the no-flash script in `app.blade.php`. */
+/** Keys are also read by the no-flash script in `partials/theme.blade.php`. */
 const MODE_KEY = 'forge:mode';
 const PRESET_KEY = 'forge:preset';
 
-const isBrowser = typeof window !== 'undefined';
-const systemDark = isBrowser
-    ? window.matchMedia('(prefers-color-scheme: dark)')
-    : null;
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
 function resolveMode(preference: ModePreference): ColorMode {
     if (preference !== 'system') {
         return preference;
     }
 
-    return systemDark?.matches ? 'dark' : 'light';
+    return systemDark.matches ? 'dark' : 'light';
 }
 
 function readState(): ThemeState {
-    const stored = isBrowser ? localStorage.getItem(MODE_KEY) : null;
+    const stored = localStorage.getItem(MODE_KEY);
     const preference: ModePreference =
         stored === 'light' || stored === 'dark' ? stored : 'system';
 
     return {
         preference,
         mode: resolveMode(preference),
-        preset: isBrowser ? localStorage.getItem(PRESET_KEY) : null,
+        preset: localStorage.getItem(PRESET_KEY),
     };
 }
 
@@ -64,7 +61,7 @@ function commit(next: ThemeState) {
     themeStore.set(next);
 }
 
-export function setModePreference(preference: ModePreference) {
+function setModePreference(preference: ModePreference) {
     commit({
         ...themeStore.get(),
         preference,
@@ -80,7 +77,7 @@ export function setPreset(preset: string | null) {
     commit({ ...themeStore.get(), preset });
 }
 
-systemDark?.addEventListener('change', () => {
+systemDark.addEventListener('change', () => {
     const state = themeStore.get();
 
     if (state.preference === 'system') {
