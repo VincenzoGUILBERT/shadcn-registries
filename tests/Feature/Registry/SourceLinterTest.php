@@ -175,6 +175,7 @@ test('a demo may display a raw value when it says why', function () {
 
     expect(lintDemo('const sample = "color: #ccc"'))->toBe([['no-raw-color'], 0])
         ->and(lintDemo("{$note}const sample = \"color: #ccc\""))->toBe([[], 1])
+        ->and(lintDemo("{$note}const sample =\n    \"color: #ccc\""))->toBe([[], 1])
         ->and(lintDemo("{$note}const sample = `a {\n  color: #ccc;\n}`"))->toBe([[], 1])
         ->and(lintDemo("<p>\n{/* token-lint-ignore no-raw-color -- Linter output. */}\n{'#ccc is a raw colour'}</p>"))->toBe([[], 1]);
 });
@@ -183,6 +184,7 @@ test('an annotation covers one rule and one line', function () {
     $note = "// token-lint-ignore no-raw-color -- Code sample.\n";
 
     expect(lintDemo("{$note}const a = \"#ccc\"\nconst b = \"#ddd\""))->toBe([['no-raw-color'], 1])
+        ->and(lintDemo("{$note}\n\nconst a = \"#ccc\""))->toBe([['invalid-ignore', 'no-raw-color'], 0])
         ->and(lintDemo("{$note}const a = \"#ccc p-[3px]\""))->toBe([['no-arbitrary-literal'], 1]);
 });
 

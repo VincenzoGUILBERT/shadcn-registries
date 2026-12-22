@@ -4,32 +4,20 @@
     "description": "Green actions on sage greys, serif headings and generous but quiet shadows.",
     "dependencies": ["@fontsource-variable/source-serif-4"],
     "tokens": {
-        "background": {
-            "light": "var(--sage-50)",
-            "dark": "var(--sage-950)"
-        },
-        "foreground": {
-            "light": "var(--sage-950)",
-            "dark": "var(--sage-50)"
-        },
-        "card": {
-            "light": "var(--white)",
-            "dark": "var(--sage-900)"
-        },
+        "background": { "light": "var(--sage-50)", "dark": "var(--sage-950)" },
+        "foreground": { "light": "var(--sage-950)", "dark": "var(--sage-50)" },
+        "card": { "light": "var(--white)", "dark": "var(--sage-900)" },
         "card-foreground": {
             "light": "var(--sage-950)",
             "dark": "var(--sage-50)"
         },
-        "popover": {
-            "light": "var(--white)",
-            "dark": "var(--sage-900)"
-        },
+        "popover": { "light": "var(--white)", "dark": "var(--sage-900)" },
         "popover-foreground": {
             "light": "var(--sage-950)",
             "dark": "var(--sage-50)"
         },
         "secondary": {
-            "light": "var(--sage-100)",
+            "light": "color-mix(in oklab, var(--sage-100), var(--sage-200) 50%)",
             "dark": "var(--sage-800)"
         },
         "secondary-foreground": {
@@ -37,21 +25,15 @@
             "dark": "var(--sage-50)"
         },
         "muted": {
-            "light": "var(--sage-100)",
+            "light": "color-mix(in oklab, var(--sage-100), var(--sage-200) 50%)",
             "dark": "var(--sage-800)"
         },
         "muted-foreground": {
             "light": "var(--sage-600)",
             "dark": "var(--sage-400)"
         },
-        "destructive": {
-            "light": "var(--red-700)",
-            "dark": "var(--red-400)"
-        },
-        "accent": {
-            "light": "var(--green-100)",
-            "dark": "var(--sage-800)"
-        },
+        "destructive": { "light": "var(--red-700)", "dark": "var(--red-400)" },
+        "accent": { "light": "var(--green-100)", "dark": "var(--sage-800)" },
         "accent-foreground": {
             "light": "var(--green-900)",
             "dark": "var(--green-200)"
@@ -64,10 +46,7 @@
             "light": "var(--sage-200)",
             "dark": "var(--white-alpha-15)"
         },
-        "sidebar": {
-            "light": "var(--sage-100)",
-            "dark": "var(--sage-900)"
-        },
+        "sidebar": { "light": "var(--sage-100)", "dark": "var(--sage-900)" },
         "sidebar-foreground": {
             "light": "var(--sage-950)",
             "dark": "var(--sage-50)"
@@ -92,10 +71,7 @@
             "light": "var(--white)",
             "dark": "var(--green-950)"
         },
-        "ring": {
-            "light": "var(--green-600)",
-            "dark": "var(--green-500)"
-        },
+        "ring": { "light": "var(--green-600)", "dark": "var(--green-500)" },
         "sidebar-primary": {
             "light": "var(--green-800)",
             "dark": "color-mix(in oklab, var(--green-400), var(--sage-400) 35%)"
@@ -108,46 +84,20 @@
             "light": "var(--green-600)",
             "dark": "var(--green-500)"
         },
-        "success": {
-            "light": "var(--teal-700)",
-            "dark": "var(--teal-400)"
-        },
+        "success": { "light": "var(--teal-700)", "dark": "var(--teal-400)" },
         "success-foreground": {
             "light": "var(--white)",
             "dark": "var(--teal-950)"
         },
-        "chart-1": {
-            "light": "var(--green-700)",
-            "dark": "var(--green-400)"
-        },
-        "chart-2": {
-            "light": "var(--teal-500)",
-            "dark": "var(--teal-400)"
-        },
-        "chart-3": {
-            "light": "var(--amber-500)",
-            "dark": "var(--amber-400)"
-        },
-        "chart-4": {
-            "light": "var(--sage-500)",
-            "dark": "var(--sage-400)"
-        },
-        "chart-5": {
-            "light": "var(--green-900)",
-            "dark": "var(--green-200)"
-        },
-        "radius": {
-            "value": "0.375rem"
-        },
-        "font-heading": {
-            "value": "var(--font-family-serif)"
-        },
-        "shadow-tint": {
-            "value": "var(--sage-900)"
-        },
-        "shadow-strength": {
-            "value": "1.2"
-        },
+        "chart-1": { "light": "var(--green-700)", "dark": "var(--green-400)" },
+        "chart-2": { "light": "var(--teal-500)", "dark": "var(--teal-400)" },
+        "chart-3": { "light": "var(--amber-500)", "dark": "var(--amber-400)" },
+        "chart-4": { "light": "var(--sage-500)", "dark": "var(--sage-400)" },
+        "chart-5": { "light": "var(--green-900)", "dark": "var(--green-200)" },
+        "radius": { "value": "0.375rem" },
+        "font-heading": { "value": "var(--font-family-serif)" },
+        "shadow-tint": { "value": "var(--sage-900)" },
+        "shadow-strength": { "value": "1.2" },
         "syntax-token-keyword": {
             "light": "var(--green-800)",
             "dark": "var(--green-300)"

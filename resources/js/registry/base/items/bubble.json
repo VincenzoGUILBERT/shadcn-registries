@@ -17,7 +17,7 @@
         },
         "bubble-default-background-hover": {
             "type": "color",
-            "value": "color-mix(in oklab, var(--primary) 80%, transparent)",
+            "value": "var(--primary-hover)",
             "description": "Fill of the default variant when it is a hovered button or link."
         },
         "bubble-default-foreground": {
@@ -79,7 +79,7 @@
         "bubble-ghost-background-hover": {
             "type": "color",
             "light": "var(--muted)",
-            "dark": "color-mix(in oklab, var(--muted) 50%, transparent)",
+            "dark": "var(--muted-subtle)",
             "description": "Fill of the ghost variant when it is a hovered button or link."
         },
         "bubble-destructive-background": {

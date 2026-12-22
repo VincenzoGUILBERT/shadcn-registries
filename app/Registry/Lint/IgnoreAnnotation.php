@@ -8,8 +8,8 @@ use App\Registry\Source\SourceFile;
 use App\Registry\Source\StringLiteral;
 
 /**
- * `// token-lint-ignore no-raw-color -- <reason>`: the strings starting on the next line hold text
- * shown to the user, such as a code sample, and no design value.
+ * `// token-lint-ignore no-raw-color -- <reason>`: the next string, and those starting on the same
+ * line, hold text shown to the user, such as a code sample, and no design value.
  *
  * Only demos may say so, since they are never shipped, and only about rules that read values.
  */
@@ -20,11 +20,15 @@ final readonly class IgnoreAnnotation
         'no-raw-color', 'no-arbitrary-literal', 'no-hardcoded-easing', 'no-hardcoded-duration', 'no-hardcoded-z-index',
     ];
 
+    /** The formatter may push a long string below the statement it belongs to. */
+    private const int REACH = 2;
+
     private function __construct(
         public string $rule,
         public string $text,
         public int $offset,
-        public int $line,
+        /** Line of the strings it covers. */
+        public ?int $target,
         /** Why the annotation is void. */
         public ?string $problem,
     ) {}
@@ -48,7 +52,7 @@ final readonly class IgnoreAnnotation
             preg_match('/^token-lint-ignore\s+([\w-]+)(?:\s+--\s*(.*))?$/', $text, $parts);
             $rule = $parts[1] ?? '';
 
-            $annotations[] = new self($rule, $text, $offset, $source->positionAt($offset)[0], match (true) {
+            $annotations[] = new self($rule, $text, $offset, self::targetOf($offset, $source), match (true) {
                 ! $allowed => 'only the demos of a registry may ignore a rule',
                 ! in_array($rule, self::RULES, true) => 'it must name one of `'.implode('`, `', self::RULES).'`',
                 trim($parts[2] ?? '') === '' => 'it must give a reason after `--`',
@@ -57,5 +61,18 @@ final readonly class IgnoreAnnotation
         }
 
         return $annotations;
+    }
+
+    private static function targetOf(int $offset, SourceFile $source): ?int
+    {
+        $next = array_find($source->literals(), static fn (StringLiteral $literal): bool => $literal->offset > $offset);
+
+        if ($next === null) {
+            return null;
+        }
+
+        $line = $source->positionAt($next->offset)[0];
+
+        return $line - $source->positionAt($offset)[0] <= self::REACH ? $line : null;
     }
 }

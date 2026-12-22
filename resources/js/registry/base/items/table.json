@@ -12,7 +12,7 @@
         },
         "table-footer-background": {
             "type": "color",
-            "value": "color-mix(in oklab, var(--muted) 50%, transparent)",
+            "value": "var(--muted-subtle)",
             "description": "Fill of the footer."
         }
     },

@@ -38,7 +38,7 @@
         },
         "code-block-line-removed-background": {
             "type": "color",
-            "value": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+            "value": "var(--destructive-subtle)",
             "description": "Band behind a removed line."
         }
     },

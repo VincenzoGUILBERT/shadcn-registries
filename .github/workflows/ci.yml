@@ -1,0 +1,90 @@
+name: CI
+
+on:
+    push:
+    pull_request:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    php:
+        name: PHP
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+            - uses: ./.github/actions/setup
+              with:
+                  node: 'false'
+            - name: Code style
+              run: vendor/bin/pint --test
+            - name: Static analysis
+              run: vendor/bin/phpstan analyse --no-progress
+            - name: Tests
+              run: php artisan test
+
+    frontend:
+        name: Frontend
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+            - uses: ./.github/actions/setup
+            - name: Format and lint
+              run: npm run check
+            - name: Types
+              run: npm run types:check
+            - name: Build
+              run: npm run build
+
+    registry:
+        name: Registry
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+            - uses: ./.github/actions/setup
+              with:
+                  node: 'false'
+            - name: Compile the tokens
+              run: php artisan registry:css
+            - name: Lint the tokens
+              run: php artisan registry:lint
+            - name: Validate against the shadcn schemas
+              run: php artisan registry:validate
+
+    e2e:
+        name: End to end
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+            - uses: ./.github/actions/setup
+            - name: Install the browser
+              working-directory: tests/e2e
+              run: |
+                  npm ci --no-audit --no-fund
+                  npx playwright install --with-deps chromium
+            - name: Install the registry in another project
+              run: npm run test:e2e
+            - name: Upload the screenshots
+              if: ${{ !cancelled() }}
+              uses: actions/upload-artifact@v7
+              with:
+                  name: screenshots
+                  path: tests/e2e/artifacts
+                  if-no-files-found: ignore
+                  retention-days: 7

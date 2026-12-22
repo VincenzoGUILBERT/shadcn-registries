@@ -65,6 +65,12 @@
             "light": "var(--neutral-50)",
             "dark": "var(--neutral-900)"
         },
+        "primary-hover": {
+            "type": "color",
+            "group": "action",
+            "value": "color-mix(in oklab, var(--primary) 80%, transparent)",
+            "description": "Hover state of a solid primary fill."
+        },
         "primary-subtle": {
             "type": "color",
             "group": "action",
@@ -110,6 +116,12 @@
             "light": "var(--neutral-500)",
             "dark": "var(--neutral-400)",
             "description": "Secondary text and icons."
+        },
+        "muted-subtle": {
+            "type": "color",
+            "group": "surface",
+            "value": "color-mix(in oklab, var(--muted) 50%, transparent)",
+            "description": "Fainter than muted: hovered cards and rows, footers."
         },
         "muted-hover": {
             "type": "color",
@@ -560,8 +572,8 @@
         "radius-indicator": {
             "type": "radius",
             "group": "radius",
-            "value": "calc(var(--radius) * 0.4)",
-            "description": "16px indicators: checkbox, choice box."
+            "value": "min(calc(var(--radius) * 0.4), var(--radius-cap-2xs))",
+            "description": "16px indicators: checkbox, choice box. Capped so that a box never reads as a radio button."
         },
         "font-sans": {
             "type": "font-family",

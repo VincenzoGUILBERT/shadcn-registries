@@ -1,0 +1,8 @@
+{
+    "private": true,
+    "description": "Browser used by the end-to-end tests, kept out of the application's dependencies.",
+    "type": "module",
+    "dependencies": {
+        "playwright": "1.63.0"
+    }
+}

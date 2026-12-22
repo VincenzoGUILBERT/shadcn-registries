@@ -1,0 +1,54 @@
+name: Set up the project
+description: Installs PHP, Node.js and the dependencies of the application. The Vite plugins call artisan, so whatever needs Node.js needs PHP too.
+
+inputs:
+    node:
+        description: Whether to install Node.js and the npm dependencies.
+        default: 'true'
+
+runs:
+    using: composite
+    steps:
+        - uses: shivammathur/setup-php@v2
+          with:
+              php-version: '8.4'
+              extensions: curl, dom, fileinfo, intl, mbstring, pdo_sqlite, sqlite3, xml, zip
+              ini-values: memory_limit=1G
+              coverage: none
+              tools: composer:v2
+
+        - id: composer
+          shell: bash
+          run: echo "directory=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+        - uses: actions/cache@v6
+          with:
+              path: ${{ steps.composer.outputs.directory }}
+              key: composer-${{ runner.os }}-${{ hashFiles('composer.lock') }}
+              restore-keys: composer-${{ runner.os }}-
+
+        - shell: bash
+          run: composer install --no-interaction --no-progress --prefer-dist
+
+        - shell: bash
+          run: |
+              cp .env.example .env
+              php artisan key:generate
+
+        - if: inputs.node == 'true'
+          uses: actions/setup-node@v7
+          with:
+              node-version: '22'
+              cache: npm
+              cache-dependency-path: '**/package-lock.json'
+
+        - if: inputs.node == 'true'
+          shell: bash
+          run: npm ci --no-audit --no-fund
+
+        # Git ignores these files, and the type checker and the formatter read them.
+        - if: inputs.node == 'true'
+          shell: bash
+          run: |
+              php artisan wayfinder:generate --with-form
+              php artisan registry:css

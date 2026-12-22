@@ -76,7 +76,7 @@ final readonly class SourceLinter
         }
 
         foreach ($annotations as $annotation) {
-            $problem = $annotation->problem ?? (($used[$annotation->offset] ?? false) ? null : 'no displayed text of the next line breaks this rule');
+            $problem = $annotation->problem ?? (($used[$annotation->offset] ?? false) ? null : 'the text that follows does not break this rule');
 
             if ($problem !== null) {
                 $violations->error('invalid-ignore', $annotation->offset, $annotation->text,
@@ -131,7 +131,7 @@ final readonly class SourceLinter
     }
 
     /**
-     * Annotations of the line before a string, unless that string is plainly a class or an attribute that paints.
+     * Annotations covering a string, unless that string is plainly a class or an attribute that paints.
      *
      * @param  list<IgnoreAnnotation>  $annotations
      * @return list<IgnoreAnnotation>
@@ -148,7 +148,7 @@ final readonly class SourceLinter
 
         return array_values(array_filter(
             $annotations,
-            static fn (IgnoreAnnotation $annotation): bool => $annotation->problem === null && $annotation->line === $line - 1,
+            static fn (IgnoreAnnotation $annotation): bool => $annotation->problem === null && $annotation->target === $line,
         ));
     }
 

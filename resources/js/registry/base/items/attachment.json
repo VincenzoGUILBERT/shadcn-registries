@@ -22,7 +22,7 @@
         },
         "attachment-background-hover": {
             "type": "color",
-            "value": "color-mix(in oklab, var(--muted) 50%, transparent)",
+            "value": "var(--muted-subtle)",
             "description": "Fill on hover when the chip opens something."
         },
         "attachment-foreground": {
@@ -57,7 +57,7 @@
         },
         "attachment-media-background-error": {
             "type": "color",
-            "value": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+            "value": "var(--destructive-subtle)",
             "description": "Fill behind the icon after a failed upload."
         }
     },

@@ -17,7 +17,7 @@
         },
         "badge-default-background-hover": {
             "type": "color",
-            "value": "color-mix(in oklab, var(--primary) 80%, transparent)",
+            "value": "var(--primary-hover)",
             "description": "Fill of the default variant when it is a hovered link."
         },
         "badge-default-foreground": {
@@ -47,7 +47,7 @@
         },
         "badge-destructive-background-hover": {
             "type": "color",
-            "value": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+            "value": "var(--destructive-subtle-hover)",
             "description": "Fill of the destructive variant when it is a hovered link."
         },
         "badge-destructive-foreground": {
@@ -63,7 +63,7 @@
         "badge-ghost-background-hover": {
             "type": "color",
             "light": "var(--muted)",
-            "dark": "color-mix(in oklab, var(--muted) 50%, transparent)",
+            "dark": "var(--muted-subtle)",
             "description": "Fill of the ghost variant on hover."
         }
     },
@@ -87,6 +87,10 @@
             "type": "text",
             "default": "In review"
         },
-        { "prop": "icon", "type": "boolean", "default": false }
+        {
+            "prop": "icon",
+            "type": "boolean",
+            "default": false
+        }
     ]
 }

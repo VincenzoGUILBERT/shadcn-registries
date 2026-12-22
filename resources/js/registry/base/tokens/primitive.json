@@ -826,6 +826,12 @@
             "value": "0.625rem",
             "description": "Default corner radius the whole radius scale derives from."
         },
+        "radius-cap-2xs": {
+            "type": "radius",
+            "group": "size",
+            "value": "5px",
+            "description": "Largest corner of a 16px indicator."
+        },
         "radius-cap-xs": {
             "type": "radius",
             "group": "size",

@@ -12,13 +12,12 @@
         },
         "questionnaire-choice-background": {
             "type": "color",
-            "light": "transparent",
-            "dark": "color-mix(in oklab, var(--input) 20%, transparent)",
+            "value": "var(--control)",
             "description": "Fill of a choice."
         },
         "questionnaire-choice-background-hover": {
             "type": "color",
-            "value": "color-mix(in oklab, var(--muted) 50%, transparent)",
+            "value": "var(--muted-subtle)",
             "description": "Fill of a choice on hover."
         },
         "questionnaire-choice-background-checked": {

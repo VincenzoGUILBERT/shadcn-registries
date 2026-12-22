@@ -190,12 +190,10 @@ export const examples: DemoExample[] = [
                         </MenubarContent>
                     </MenubarMenu>
                     <MenubarMenu disabled>
-                        <MenubarTrigger className="data-disabled:opacity-(--disabled-opacity)">
-                            Layout
-                        </MenubarTrigger>
+                        <MenubarTrigger>Layout</MenubarTrigger>
                     </MenubarMenu>
                 </Menubar>
-                <Menubar disabled className="opacity-(--disabled-opacity)">
+                <Menubar disabled>
                     <MenubarMenu>
                         <MenubarTrigger>Page</MenubarTrigger>
                     </MenubarMenu>

@@ -143,6 +143,10 @@ const diff = [
     { variant: 'default', text: '}' },
 ] as const;
 
+// token-lint-ignore no-raw-color -- Terminal output quoting a rejected value.
+const lintOutput = `ui/chart.tsx:42  no-raw-color
+  #ccc is a raw colour. Use a semantic colour utility, or declare a component token.`;
+
 export const examples: DemoExample[] = [
     {
         name: 'languages',
@@ -255,11 +259,7 @@ export const examples: DemoExample[] = [
                             php artisan registry:lint
                         </CodeBlockTitle>
                     </CodeBlockHeader>
-                    <CodeBlockContent>
-                        {
-                            'ui/chart.tsx:42  unknown-token\n  --chart-tooltip-bg is not declared. Did you mean --chart-tooltip-background?'
-                        }
-                    </CodeBlockContent>
+                    <CodeBlockContent>{lintOutput}</CodeBlockContent>
                     <CodeBlockFooter className="text-destructive">
                         1 error, 0 warnings
                     </CodeBlockFooter>
