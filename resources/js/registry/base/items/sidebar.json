@@ -25,6 +25,12 @@
             "value": "var(--duration-normal)",
             "description": "Expand and collapse animation."
         },
+        "sidebar-input-background": {
+            "type": "color",
+            "light": "var(--background)",
+            "dark": "var(--control)",
+            "description": "Fill of the search field."
+        },
         "sidebar-menu-button-radius": {
             "type": "radius",
             "value": "var(--radius-md)",

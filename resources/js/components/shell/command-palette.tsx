@@ -11,7 +11,6 @@ import {
 import { useEffect, useState } from 'react';
 
 import { TierMark } from '@/components/tokens/tier-mark';
-import { presetOptions } from '@/lib/presets';
 import { setPreset, toggleMode } from '@/lib/theme';
 import { loadTokenIndex } from '@/lib/token-index';
 import type { TokenIndexEntry } from '@/lib/token-index';
@@ -77,6 +76,12 @@ function PaletteContent({ onRun }: { onRun: (action: () => void) => void }) {
         };
     }, []);
 
+    const presets = nav.flatMap((registry) =>
+        registry.presets.map((preset) => ({
+            ...preset,
+            registry: registry.name,
+        })),
+    );
     const visit = (href: string) => onRun(() => router.visit(href));
     const needle = query.trim().toLowerCase().replace(/^--/, '');
     const tokenResults =
@@ -189,7 +194,7 @@ function PaletteContent({ onRun }: { onRun: (action: () => void) => void }) {
                         <PaletteIcon />
                         Use the default preset
                     </CommandItem>
-                    {presetOptions.map(({ registry, name, title }) => (
+                    {presets.map(({ registry, name, title }) => (
                         <CommandItem
                             key={`${registry}/${name}`}
                             value={`preset ${registry} ${title}`}

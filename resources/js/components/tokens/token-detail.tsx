@@ -1,5 +1,10 @@
 import { Link } from '@inertiajs/react';
-import { MousePointerClickIcon, Undo2Icon } from 'lucide-react';
+import {
+    MergeIcon,
+    MousePointerClickIcon,
+    SplitIcon,
+    Undo2Icon,
+} from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { CopyButton } from '@/components/common/copy-button';
@@ -10,7 +15,7 @@ import { TokenGlyph, TokenSpecimen } from '@/components/tokens/token-preview';
 import { ValueField } from '@/components/tokens/value-field';
 import type { ColorMode } from '@/lib/theme';
 import { revertTokenEdit, setTokenEdit } from '@/lib/token-edits';
-import { countLabel } from '@/lib/tokens';
+import { canDependOnMode, countLabel, valueFor } from '@/lib/tokens';
 import type { TokenResolver, TokenSlot, TokenValues } from '@/lib/tokens';
 import { urls } from '@/lib/urls';
 import { Button } from '@/registry/base/ui/button';
@@ -72,13 +77,24 @@ export function TokenDetail({
     }
 
     const values = resolver.editable(token);
-    const slots: TokenSlot[] =
-        values.value === null ? ['light', 'dark'] : ['value'];
+    const isSplit = values.value === null;
+    const slots: TokenSlot[] = isSplit ? ['light', 'dark'] : ['value'];
     const resolved = resolver.resolve(`var(--${token.name})`, mode);
     const isPresetValue = resolver.presetValues(token.name) !== null;
 
     const update = (patch: Partial<TokenValues>) =>
         setTokenEdit(token, { ...values, ...patch });
+
+    // Merging keeps the mode on screen, so the page does not change.
+    const toggleSplit = () => {
+        const css = valueFor(values, mode);
+
+        update(
+            isSplit
+                ? { value: css, light: null, dark: null }
+                : { value: null, light: css, dark: css },
+        );
+    };
 
     return (
         <div className="h-full scrollbar-thin overflow-y-auto">
@@ -119,16 +135,32 @@ export function TokenDetail({
             <Section
                 title="Value"
                 action={
-                    isEdited && (
-                        <Button
-                            variant="ghost"
-                            size="xs"
-                            onClick={() => revertTokenEdit(token.name)}
-                        >
-                            <Undo2Icon data-icon="inline-start" />
-                            Revert
-                        </Button>
-                    )
+                    <span className="flex items-center gap-1">
+                        {canDependOnMode(token) && (
+                            <Button
+                                variant="ghost"
+                                size="xs"
+                                onClick={toggleSplit}
+                            >
+                                {isSplit ? (
+                                    <MergeIcon data-icon="inline-start" />
+                                ) : (
+                                    <SplitIcon data-icon="inline-start" />
+                                )}
+                                {isSplit ? 'Merge modes' : 'Split by mode'}
+                            </Button>
+                        )}
+                        {isEdited && (
+                            <Button
+                                variant="ghost"
+                                size="xs"
+                                onClick={() => revertTokenEdit(token.name)}
+                            >
+                                <Undo2Icon data-icon="inline-start" />
+                                Revert
+                            </Button>
+                        )}
+                    </span>
                 }
             >
                 {slots.map((slot) => (

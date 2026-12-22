@@ -73,19 +73,7 @@ final readonly class Scaffolder
      */
     public function item(Registry $registry, string $name, ?string $category): array
     {
-        $this->assertName($name);
-
-        if (! str_starts_with($name, $registry->prefix)) {
-            $name = $registry->prefix.$name;
-        }
-
-        if ($name === 'registry' || $name === ItemBuilder::TOKENS || str_starts_with($name, ItemBuilder::THEME_PREFIX)) {
-            throw new ScaffoldingFailed("`{$name}` is reserved.");
-        }
-
-        if (isset($registry->items[$name])) {
-            throw new ScaffoldingFailed("Item `{$registry->namespace}/{$name}` already exists.");
-        }
+        $name = $this->newItemName($registry, $name);
 
         if ($category !== null && $registry->categories !== [] && ! in_array($category, $registry->categories, true)) {
             throw new ScaffoldingFailed("Unknown category `{$category}`. Use one of: ".implode(', ', $registry->categories).'.');
@@ -105,6 +93,30 @@ final readonly class Scaffolder
             $registry->itemFile($name) => $this->stub('item.json', $replacements),
             $registry->demoFile($name) => $this->stub('demo.tsx', $replacements),
         ]);
+    }
+
+    /**
+     * Name a new item gets in a registry, once checked that it is free.
+     *
+     * @param  string  $name  the manifest prefix is added when missing
+     */
+    public function newItemName(Registry $registry, string $name): string
+    {
+        $this->assertName($name);
+
+        if (! str_starts_with($name, $registry->prefix)) {
+            $name = $registry->prefix.$name;
+        }
+
+        if ($name === 'registry' || $name === ItemBuilder::TOKENS || str_starts_with($name, ItemBuilder::THEME_PREFIX)) {
+            throw new ScaffoldingFailed("`{$name}` is reserved.");
+        }
+
+        if (isset($registry->items[$name])) {
+            throw new ScaffoldingFailed("Item `{$registry->namespace}/{$name}` already exists.");
+        }
+
+        return $name;
     }
 
     private function assertName(string $name): void

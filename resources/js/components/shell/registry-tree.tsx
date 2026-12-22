@@ -9,6 +9,7 @@ import { LintDot } from '@/components/common/lint-status';
 import { useTree } from '@/components/shell/use-tree';
 import type { TreeNode } from '@/components/shell/use-tree';
 import { usePersistedState } from '@/hooks/use-persisted-state';
+import { groupByCategory } from '@/lib/categories';
 import { urls } from '@/lib/urls';
 import type { NavRegistry } from '@/types/registry';
 
@@ -71,42 +72,41 @@ function buildNodes(
             label: 'Tokens',
         };
 
-        const groups = Object.entries(
-            Object.groupBy(items, (item) => item.category),
-        ).sort(([a], [b]) => a.localeCompare(b));
+        const categories = groupByCategory(items, registry.categories).flatMap(
+            ([category, entries]) => {
+                const id = `${registryId}#${category}`;
+                const isActive = entries.some(
+                    (item) => urls.item(registry.name, item.name) === path,
+                );
+                const open = query !== '' || (expansion[id] ?? isActive);
+                const branch: NavNode = {
+                    id,
+                    kind: 'category',
+                    level: 2,
+                    parentId: registryId,
+                    href: null,
+                    expanded: open,
+                    label: category,
+                    count: entries.length,
+                };
 
-        const categories = groups.flatMap(([category, entries = []]) => {
-            const id = `${registryId}#${category}`;
-            const isActive = entries.some(
-                (item) => urls.item(registry.name, item.name) === path,
-            );
-            const open = query !== '' || (expansion[id] ?? isActive);
-            const branch: NavNode = {
-                id,
-                kind: 'category',
-                level: 2,
-                parentId: registryId,
-                href: null,
-                expanded: open,
-                label: category,
-                count: entries.length,
-            };
-
-            return open
-                ? [
-                      branch,
-                      ...entries.map((item): NavNode => ({
-                          id: urls.item(registry.name, item.name),
-                          kind: 'item',
-                          level: 3,
-                          parentId: id,
-                          href: urls.item(registry.name, item.name),
-                          expanded: null,
-                          label: item.name,
-                      })),
-                  ]
-                : [branch];
-        });
+                return open
+                    ? [
+                          branch,
+                          ...entries.map((item): NavNode => ({
+                              id: urls.item(registry.name, item.name),
+                              kind: 'item',
+                              level: 3,
+                              parentId: id,
+                              href: urls.item(registry.name, item.name),
+                              expanded: null,
+                              label: item.name,
+                              lintPassed: item.lintPassed,
+                          })),
+                      ]
+                    : [branch];
+            },
+        );
 
         return [root, ...(query ? [] : [tokens]), ...categories];
     });

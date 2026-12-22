@@ -35,6 +35,11 @@ export function valueFor(values: TokenValues, mode: ColorMode): string {
     return values.value ?? values[mode] ?? '';
 }
 
+/** Primitives and Tailwind theme variables hold one value for both modes. */
+export function canDependOnMode(token: Token): boolean {
+    return token.tier !== 'primitive' && token.theme !== `--${token.name}`;
+}
+
 const REFERENCE = /var\(\s*--([\w-]+)/g;
 
 export function referencesIn(css: string): string[] {

@@ -23,6 +23,33 @@ import { toast } from '@/registry/base/ui/toast';
 
 const modes = ['light', 'dark'] as const;
 
+/** Keeps the refused edit, so that changing the token clears its message. */
+type SaveErrors = Record<string, { edit: TokenEdit; message: string }>;
+
+function conversionNote({ token, next }: TokenEdit): string | null {
+    if (token.value !== null && next.value === null) {
+        return 'Split into light and dark';
+    }
+
+    return token.value === null && next.value !== null
+        ? 'Merged into one value'
+        : null;
+}
+
+/** `changes.<index>[.<field>]` errors of a save, matched to the edits sent. */
+function errorsByToken(
+    errors: Record<string, string>,
+    sent: TokenEdit[],
+): SaveErrors {
+    return Object.fromEntries(
+        Object.entries(errors).flatMap(([key, message]) => {
+            const edit = sent[Number(key.split('.')[1])];
+
+            return edit ? [[edit.token.name, { edit, message }]] : [];
+        }),
+    );
+}
+
 function DiffLines({
     edit,
     resolver,
@@ -88,6 +115,7 @@ export function PendingChanges({ resolver, onSelect }: PendingChangesProps) {
     const { app } = usePage().props;
     const edits = Object.values(useStore(tokenEditsStore));
     const [saving, setSaving] = useState(false);
+    const [errors, setErrors] = useState<SaveErrors>({});
 
     if (edits.length === 0) {
         return (
@@ -118,6 +146,7 @@ export function PendingChanges({ resolver, onSelect }: PendingChangesProps) {
                 onStart: () => setSaving(true),
                 onFinish: () => setSaving(false),
                 onSuccess: () => {
+                    setErrors({});
                     clearTokenEdits(registry);
                     toast.add({
                         title: `Saved ${entries.length} token${entries.length === 1 ? '' : 's'} to @${registry}`,
@@ -127,12 +156,20 @@ export function PendingChanges({ resolver, onSelect }: PendingChangesProps) {
                         type: 'success',
                     });
                 },
-                onError: (errors) =>
+                onError: (failures) => {
+                    const refused = errorsByToken(failures, entries);
+                    const [firstFailure] = Object.values(failures);
+
+                    setErrors(refused);
                     toast.add({
-                        title: 'The edits were not saved',
-                        description: Object.values(errors)[0],
+                        title: 'Nothing was saved',
+                        description:
+                            Object.keys(refused).length > 0
+                                ? 'Fix the edits marked in the list, then save again.'
+                                : firstFailure,
                         type: 'error',
-                    }),
+                    });
+                },
             },
         );
     };
@@ -161,7 +198,20 @@ export function PendingChanges({ resolver, onSelect }: PendingChangesProps) {
                                 <Undo2Icon />
                             </Button>
                         </div>
+                        {conversionNote(edit) && (
+                            <p className="text-xs text-muted-foreground">
+                                {conversionNote(edit)}
+                            </p>
+                        )}
                         <DiffLines edit={edit} resolver={resolver} />
+                        {errors[edit.token.name]?.edit === edit && (
+                            <p
+                                role="alert"
+                                className="text-xs text-destructive"
+                            >
+                                {errors[edit.token.name].message}
+                            </p>
+                        )}
                     </li>
                 ))}
             </ul>

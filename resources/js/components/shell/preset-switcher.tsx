@@ -1,7 +1,7 @@
+import { usePage } from '@inertiajs/react';
 import { PaletteIcon } from 'lucide-react';
 
 import { useTheme } from '@/hooks/use-theme';
-import { presetOptions } from '@/lib/presets';
 import { setPreset } from '@/lib/theme';
 import { Button } from '@/registry/base/ui/button';
 import {
@@ -17,11 +17,12 @@ import {
 const DEFAULT_PRESET = 'default';
 
 export function PresetSwitcher() {
+    const { nav } = usePage().props;
     const { preset } = useTheme();
-    const active = presetOptions.find((option) => option.name === preset);
-    const groups = Object.entries(
-        Object.groupBy(presetOptions, (option) => option.registry),
-    );
+    const active = nav
+        .flatMap((registry) => registry.presets)
+        .find(({ name }) => name === preset);
+    const registries = nav.filter((registry) => registry.presets.length > 0);
 
     return (
         <DropdownMenu>
@@ -50,22 +51,24 @@ export function PresetSwitcher() {
                     >
                         Default
                     </DropdownMenuRadioItem>
-                    {groups.map(([registry, options = []]) => (
-                        <DropdownMenuGroup key={registry}>
-                            <DropdownMenuLabel className="font-mono font-normal">
-                                @{registry}
-                            </DropdownMenuLabel>
-                            {options.map(({ name, title }) => (
-                                <DropdownMenuRadioItem
-                                    key={name}
-                                    value={name}
-                                    className="text-xs"
-                                >
-                                    {title}
-                                </DropdownMenuRadioItem>
-                            ))}
-                        </DropdownMenuGroup>
-                    ))}
+                    {registries.map(
+                        ({ name: registry, namespace, presets }) => (
+                            <DropdownMenuGroup key={registry}>
+                                <DropdownMenuLabel className="font-mono font-normal">
+                                    {namespace}
+                                </DropdownMenuLabel>
+                                {presets.map(({ name, title }) => (
+                                    <DropdownMenuRadioItem
+                                        key={name}
+                                        value={name}
+                                        className="text-xs"
+                                    >
+                                        {title}
+                                    </DropdownMenuRadioItem>
+                                ))}
+                            </DropdownMenuGroup>
+                        ),
+                    )}
                 </DropdownMenuRadioGroup>
             </DropdownMenuContent>
         </DropdownMenu>

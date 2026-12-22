@@ -210,7 +210,7 @@ final readonly class SourceLinter
             return;
         }
 
-        $isPortable = preg_match('#^@/registry/([\w-]+)/(?:ui|hooks|lib)/#', $literal->text, $match) === 1
+        $isPortable = preg_match('#^@/registry/((?:_drafts/)?[\w-]+)/(?:ui|hooks|lib)/#', $literal->text, $match) === 1
             && in_array($match[1], $scope->importableRegistries, true);
 
         if (! $isPortable && $literal->text !== '@/types/registry') {

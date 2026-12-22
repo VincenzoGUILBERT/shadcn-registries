@@ -1,5 +1,7 @@
 <?php
 
+use App\Registry\ItemBuilder;
+use App\Registry\Lint\TokenLinter;
 use App\Registry\Tokens\TokenCompiler;
 
 test('tokens are compiled to CSS', function () {
@@ -54,6 +56,22 @@ test('tokens are compiled to CSS', function () {
         }
 
         CSS);
+});
+
+test('a token mapped to the theme variable of the same name follows presets', function () {
+    $path = writableRegistries().'/base';
+    file_put_contents("{$path}/tokens/semantic.json", '{"tokens":{"radius-md":{"type":"radius","theme":"--radius-md","value":"8px"}}}');
+    file_put_contents("{$path}/themes/ocean.json", '{"tokens":{"radius-md":{"value":"2px"}}}');
+
+    expect(app(TokenCompiler::class)->compile())
+        ->toContain("@theme inline {\n  --radius-md: var(--radius-md);")
+        ->toContain('  --radius-md: 8px;')
+        ->toContain("[data-preset=\"ocean\"] {\n  --radius-md: 2px;\n}")
+        ->and(app(ItemBuilder::class)->build(registry('base'), 'tokens')['cssVars'])->toMatchArray([
+            'theme' => ['radius-md' => 'var(--radius-md)'],
+        ])
+        ->and(app(ItemBuilder::class)->build(registry('base'), 'theme-ocean')['cssVars'])->toBe(['light' => ['radius-md' => '2px']])
+        ->and(rules(app(TokenLinter::class)->lint(registry('base'))->report->violations))->not->toContain('invalid-token');
 });
 
 test('registries without tokens produce a valid file', function () {

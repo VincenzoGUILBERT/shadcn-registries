@@ -15,11 +15,13 @@ test('shared props', function () {
             'name' => 'base',
             'namespace' => '@base',
             'title' => 'Base',
+            'categories' => ['actions', 'layout'],
+            'presets' => [['name' => 'ocean', 'title' => 'Ocean']],
             'itemCount' => 2,
             'lintPassed' => true,
             'items' => [
-                ['name' => 'button', 'title' => 'Button', 'category' => 'actions'],
-                ['name' => 'card', 'title' => 'Card', 'category' => 'uncategorized'],
+                ['name' => 'button', 'title' => 'Button', 'category' => 'actions', 'lintPassed' => true],
+                ['name' => 'card', 'title' => 'Card', 'category' => 'uncategorized', 'lintPassed' => true],
             ],
         ]));
 });
@@ -80,7 +82,7 @@ test('item', function () {
             ->where('dependencies', ['@base-ui/react', 'class-variance-authority', 'cn', 'extra-package'])
             ->where('registryDependencies', ['@base/tokens'])
             ->where('tokens.0.name', 'button-radius')
-            ->where('usedTokens', fn ($tokens) => $tokens->pluck('name')->all() === ['primary', 'shade', 'radius-md', 'duration-fast'])
+            ->where('usedTokens', fn ($tokens) => $tokens->pluck('name')->all() === ['neutral-0', 'neutral-900', 'ms-150', 'primary', 'shade', 'radius', 'radius-md', 'duration-fast'])
             ->where('controls', [['prop' => 'children', 'type' => 'text', 'default' => 'Button']])
             ->where('lintReport', ['passed' => true, 'errorCount' => 0, 'warningCount' => 0, 'violations' => []])
             ->where('installCommand', 'npx shadcn@latest add @base/button')
@@ -95,7 +97,7 @@ test('an item without demo nor metadata', function () {
         ->where('item.demoSource', null)
         ->where('item.controls', [])
         ->where('item.next', null)
-        ->where('item.usedTokens', fn ($tokens) => $tokens->pluck('name')->all() === ['duration-slow', 'glass-tint']));
+        ->where('item.usedTokens', fn ($tokens) => $tokens->pluck('name')->all() === ['neutral-0', 'neutral-900', 'ms-300', 'background', 'duration-slow', 'glass-tint']));
 });
 
 test('tokens include those of the extended registries', function () {

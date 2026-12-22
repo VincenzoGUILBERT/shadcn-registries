@@ -51,7 +51,10 @@ export interface Token {
 
 export interface TokenChange {
     name: string;
-    /** Provide `value`, or `light` and `dark`. */
+    /**
+     * Provide `value`, or both `light` and `dark`. The shape may differ from the
+     * current one, which converts the token; primitives only accept `value`.
+     */
     value?: string;
     light?: string;
     dark?: string;
@@ -168,7 +171,7 @@ export interface ItemDetail extends ItemSummary {
     registryDependencies: string[];
     /** Tier 3 tokens owned by the item. */
     tokens: Token[];
-    /** Tier 1/2 tokens the item sources reference, directly or through its tier 3 tokens. */
+    /** Tier 1/2 tokens the item relies on, following references down to the primitives. */
     usedTokens: Token[];
     controls: Control[];
     lintReport: LintReport;
@@ -185,9 +188,17 @@ export interface NavRegistry {
     name: string;
     namespace: string;
     title: string;
+    /** In manifest order. */
+    categories: string[];
+    presets: { name: string; title: string }[];
     itemCount: number;
     lintPassed: boolean;
-    items: { name: string; title: string; category: string }[];
+    items: {
+        name: string;
+        title: string;
+        category: string;
+        lintPassed: boolean;
+    }[];
 }
 
 export interface AppShared {

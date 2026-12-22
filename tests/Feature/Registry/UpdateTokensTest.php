@@ -24,7 +24,7 @@ test('invalid changes are reported on their index', function (string $registry, 
 })->with([
     'no change' => ['base', [], 'changes'],
     'no name' => ['base', [['value' => 'a']], 'changes.0.name'],
-    'wrong shape' => ['base', [['name' => 'radius', 'value' => '1rem'], ['name' => 'background', 'value' => 'a']], 'changes.1'],
+    'wrong shape' => ['base', [['name' => 'radius', 'value' => '1rem'], ['name' => 'background', 'light' => 'a']], 'changes.1'],
     'inherited token' => ['glass', [['name' => 'radius', 'value' => '1rem']], 'changes.0'],
 ]);
 

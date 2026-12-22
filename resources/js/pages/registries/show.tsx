@@ -14,6 +14,7 @@ import { LintStatus } from '@/components/common/lint-status';
 import { DemoThumbnail } from '@/components/preview/demo-thumbnail';
 import { TierMark } from '@/components/tokens/tier-mark';
 import { usePersistedState } from '@/hooks/use-persisted-state';
+import { groupByCategory } from '@/lib/categories';
 import { urls } from '@/lib/urls';
 import { buttonVariants } from '@/registry/base/ui/button';
 import { ToggleGroup, ToggleGroupItem } from '@/registry/base/ui/toggle-group';
@@ -98,11 +99,7 @@ export default function RegistryShow({ registry, items }: RegistryPageProps) {
             field.toLowerCase().includes(query),
         ),
     );
-    const byCategory = Object.groupBy(matching, (item) => item.category);
-    // Manifest order first, then whatever categories it does not list.
-    const categories = [
-        ...new Set([...registry.categories, ...Object.keys(byCategory)]),
-    ].filter((category) => byCategory[category]?.length);
+    const categories = groupByCategory(matching, registry.categories);
 
     return (
         <>
@@ -187,9 +184,7 @@ export default function RegistryShow({ registry, items }: RegistryPageProps) {
                     />
                 ) : (
                     <div className="min-h-0 flex-1 scrollbar-thin overflow-y-auto">
-                        {categories.map((category) => {
-                            const entries = byCategory[category] ?? [];
-
+                        {categories.map(([category, entries]) => {
                             return (
                                 <section key={category}>
                                     <h2 className="sticky top-0 z-(--z-sticky) flex h-7 items-center gap-2 border-b border-border bg-muted px-3 text-xs">

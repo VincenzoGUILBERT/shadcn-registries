@@ -35,12 +35,18 @@ final readonly class RegistryPresenter
             'name' => $registry->name,
             'namespace' => $registry->namespace,
             'title' => $registry->title,
+            'categories' => $registry->categories,
+            'presets' => array_map(static fn (Preset $preset): array => [
+                'name' => $preset->name,
+                'title' => $preset->title,
+            ], $registry->presets),
             'itemCount' => count($registry->items),
             'lintPassed' => $this->reports->forRegistry($registry)->report->passed(),
-            'items' => array_map(static fn (Item $item): array => [
+            'items' => array_map(fn (Item $item): array => [
                 'name' => $item->name,
                 'title' => $item->title,
                 'category' => $item->category,
+                'lintPassed' => $this->reports->forRegistry($registry)->forItem($item->name)->passed(),
             ], array_values($registry->items)),
         ], array_values($this->registries->all()));
     }
@@ -157,9 +163,9 @@ final readonly class RegistryPresenter
     }
 
     /**
-     * @return array<string, mixed>
+     * @return array<string, mixed> `Token`
      */
-    private function token(Token $token): array
+    public function token(Token $token): array
     {
         return [
             'name' => $token->name,

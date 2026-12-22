@@ -74,7 +74,7 @@ final class TokenUsage
     }
 
     /**
-     * Primitive and semantic tokens an item relies on, directly or through its own tokens.
+     * Primitive and semantic tokens an item relies on, following references down to the primitives.
      *
      * @return list<Token>
      */
@@ -82,13 +82,22 @@ final class TokenUsage
     {
         $visible = $this->registries->visibleTokens($registry);
         $files = $this->dependencies->resolve($registry, $item)->files;
-        $names = array_fill_keys(array_merge(...array_map($this->references(...), $item->tokens)), true);
+        $queue = [...$item->tokens, ...array_values(array_filter(
+            $visible->all(),
+            static fn (Token $token): bool => array_any($files, static fn (ItemSource $file): bool => $file->source->uses($token)),
+        ))];
+        $used = [];
+
+        while (($token = array_pop($queue)) !== null) {
+            if (! isset($used[$token->name])) {
+                $used[$token->name] = true;
+                $queue = [...$queue, ...array_values(array_filter(array_map($visible->resolve(...), $token->references())))];
+            }
+        }
 
         return array_values(array_filter(
             $visible->all(),
-            static fn (Token $token): bool => $token->tier !== TokenTier::Component
-                && (isset($names[$token->name])
-                    || array_any($files, static fn (ItemSource $file): bool => $file->source->uses($token))),
+            static fn (Token $token): bool => $token->tier !== TokenTier::Component && isset($used[$token->name]),
         ));
     }
 

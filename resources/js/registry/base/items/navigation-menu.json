@@ -44,14 +44,17 @@
             "default": "start"
         },
         {
-            "prop": "orientation",
-            "type": "select",
-            "options": ["horizontal", "vertical"],
-            "default": "horizontal"
-        },
-        {
             "prop": "delay",
             "label": "Open delay",
+            "type": "number",
+            "default": 50,
+            "min": 0,
+            "max": 1000,
+            "step": 50
+        },
+        {
+            "prop": "closeDelay",
+            "label": "Close delay",
             "type": "number",
             "default": 50,
             "min": 0,

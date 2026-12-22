@@ -8,6 +8,7 @@ import { LintStatus } from '@/components/common/lint-status';
 import { PresetSpecimen } from '@/components/tokens/preset-specimen';
 import { TierMark } from '@/components/tokens/tier-mark';
 import { useTheme } from '@/hooks/use-theme';
+import { groupByCategory } from '@/lib/categories';
 import { setPreset } from '@/lib/theme';
 import { tiers } from '@/lib/tokens';
 import { componentsJsonSnippet, urls } from '@/lib/urls';
@@ -46,15 +47,12 @@ function PresetButton({
 
 /** Every component of a registry, one click away. */
 function ComponentIndex({ registry }: { registry: string }) {
-    const items =
-        usePage().props.nav.find(({ name }) => name === registry)?.items ?? [];
-    const categories = Object.entries(
-        Object.groupBy(items, (item) => item.category),
-    ).sort(([a], [b]) => a.localeCompare(b));
+    const { items = [], categories = [] } =
+        usePage().props.nav.find(({ name }) => name === registry) ?? {};
 
     return (
         <dl className="grid gap-y-2 text-xs">
-            {categories.map(([category, entries = []]) => (
+            {groupByCategory(items, categories).map(([category, entries]) => (
                 <div key={category} className="flex gap-3">
                     <dt className="w-28 shrink-0 text-muted-foreground first-letter:uppercase">
                         {category.replace('-', ' ')}

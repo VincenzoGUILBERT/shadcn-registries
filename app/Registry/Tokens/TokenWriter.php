@@ -6,6 +6,7 @@ namespace App\Registry\Tokens;
 
 use App\Registry\Data\Registry;
 use App\Registry\Data\Token;
+use App\Registry\Data\TokenTier;
 use App\Registry\Exceptions\InvalidTokenChange;
 use App\Registry\JsonEditor;
 use App\Registry\RegistryRepository;
@@ -37,9 +38,7 @@ final readonly class TokenWriter
             $file = $registry->tokenFile($token);
             $editors[$file] ??= JsonEditor::open($file);
 
-            foreach ($values as $mode => $value) {
-                $editors[$file]->replace(['tokens', $token->name, $mode], $value);
-            }
+            $this->write($editors[$file], $token, $values);
         }
 
         foreach ($editors as $editor) {
@@ -47,6 +46,24 @@ final readonly class TokenWriter
         }
 
         $this->registries->flush();
+    }
+
+    /**
+     * @param  array<string, string>  $values
+     */
+    private function write(JsonEditor $editor, Token $token, array $values): void
+    {
+        $current = array_keys($token->values());
+
+        if ($current !== [] && $current !== array_keys($values)) {
+            $editor->swap(['tokens', $token->name], $current, $values);
+
+            return;
+        }
+
+        foreach ($values as $mode => $value) {
+            $editor->replace(['tokens', $token->name, $mode], $value);
+        }
     }
 
     /**
@@ -60,10 +77,12 @@ final readonly class TokenWriter
             static fn (?string $value): bool => $value !== null,
         );
 
-        if (array_keys($values) !== array_keys($token->values())) {
-            throw new InvalidTokenChange($index, $token->value !== null
-                ? "Token --{$token->name} is mode independent: provide `value` only."
-                : "Token --{$token->name} depends on the mode: provide `light` and `dark`.");
+        if (! in_array(array_keys($values), [['value'], ['light', 'dark']], true)) {
+            throw new InvalidTokenChange($index, "Provide either `value`, or both `light` and `dark` for --{$token->name}.");
+        }
+
+        if (! isset($values['value']) && ($token->tier === TokenTier::Primitive || $token->isThemeVariable)) {
+            throw new InvalidTokenChange($index, "Token --{$token->name} cannot depend on the mode: provide `value` only.");
         }
 
         foreach ($values as $value) {
