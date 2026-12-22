@@ -32,10 +32,6 @@
             "dark": "var(--slate-400)"
         },
         "destructive": { "light": "var(--red-700)", "dark": "var(--red-400)" },
-        "destructive-subtle": {
-            "light": "color-mix(in oklab, var(--destructive) 10%, transparent)",
-            "dark": "color-mix(in oklab, var(--destructive) 15%, transparent)"
-        },
         "accent": { "light": "var(--blue-50)", "dark": "var(--slate-800)" },
         "accent-foreground": {
             "light": "var(--blue-900)",
