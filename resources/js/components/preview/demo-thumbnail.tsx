@@ -49,11 +49,14 @@ export function DemoThumbnail({
         <div
             ref={ref}
             inert
-            className="flex h-32 items-center justify-center overflow-hidden canvas-dots contain-strict"
+            className="flex h-36 items-center-safe justify-center overflow-hidden canvas-dots contain-strict"
         >
             {hasDemoModule(registry, item) ? (
                 isVisible && (
-                    <div className="flex w-full scale-75 items-center justify-center">
+                    <div
+                        style={{ zoom: 0.75 }}
+                        className="flex w-full items-center justify-center p-4"
+                    >
                         <DemoFrame registry={registry} item={item}>
                             {({ default: Demo }) => (
                                 <WithDefaults registry={registry} item={item}>

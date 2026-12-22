@@ -125,7 +125,12 @@ final readonly class TokenRules
         }
 
         $css = implode(' ', $token->values());
-        $colors = [...$this->literals->colors($css), ...$token->type === 'color' ? $this->literals->namedColors($css) : []];
+        // Deriving a shade from a token is what token files are for, unlike component classes.
+        $rawColors = array_filter(
+            $this->literals->colors($css),
+            static fn (array $color): bool => preg_match('/\(\s*from\s+var\(/', $color['text']) !== 1,
+        );
+        $colors = [...$rawColors, ...$token->type === 'color' ? $this->literals->namedColors($css) : []];
 
         if ($colors !== []) {
             $token->tier === TokenTier::Component

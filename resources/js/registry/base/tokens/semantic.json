@@ -376,54 +376,54 @@
             "group": "radius",
             "value": "calc(var(--radius) * 0.2)",
             "description": "Tiny marks: tooltip arrow, legend swatch.",
-            "theme": true
+            "theme": "--radius-xs"
         },
         "radius-sm": {
             "type": "radius",
             "group": "radius",
             "value": "calc(var(--radius) * 0.6)",
             "description": "Items nested in a popup.",
-            "theme": true
+            "theme": "--radius-sm"
         },
         "radius-md": {
             "type": "radius",
             "group": "radius",
             "value": "calc(var(--radius) * 0.8)",
             "description": "Controls: buttons, inputs.",
-            "theme": true
+            "theme": "--radius-md"
         },
         "radius-lg": {
             "type": "radius",
             "group": "radius",
             "value": "var(--radius)",
             "description": "Popups and wells.",
-            "theme": true
+            "theme": "--radius-lg"
         },
         "radius-xl": {
             "type": "radius",
             "group": "radius",
             "value": "calc(var(--radius) * 1.4)",
             "description": "Cards and dialogs.",
-            "theme": true
+            "theme": "--radius-xl"
         },
         "radius-2xl": {
             "type": "radius",
             "group": "radius",
             "value": "calc(var(--radius) * 1.8)",
-            "theme": true
+            "theme": "--radius-2xl"
         },
         "radius-3xl": {
             "type": "radius",
             "group": "radius",
             "value": "calc(var(--radius) * 2.2)",
-            "theme": true
+            "theme": "--radius-3xl"
         },
         "radius-4xl": {
             "type": "radius",
             "group": "radius",
             "value": "calc(var(--radius) * 2.6)",
             "description": "Pills such as badges.",
-            "theme": true
+            "theme": "--radius-4xl"
         },
         "radius-control-sm": {
             "type": "radius",

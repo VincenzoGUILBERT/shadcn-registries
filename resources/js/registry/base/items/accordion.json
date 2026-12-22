@@ -1,0 +1,27 @@
+{
+    "name": "accordion",
+    "type": "registry:ui",
+    "title": "Accordion",
+    "description": "Vertical stack of headings that each reveal a panel, one at a time or several together.",
+    "category": "layout",
+    "tokens": {
+        "accordion-trigger-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of the focus outline around a heading."
+        }
+    },
+    "controls": [
+        {
+            "prop": "multiple",
+            "label": "Allow several open",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "disabled",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

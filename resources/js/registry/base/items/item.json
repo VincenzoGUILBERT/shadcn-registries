@@ -1,0 +1,65 @@
+{
+    "name": "item",
+    "type": "registry:ui",
+    "title": "Item",
+    "description": "Row that pairs media, a title and a description with actions, alone or stacked in a list.",
+    "category": "data-display",
+    "tokens": {
+        "item-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of the row."
+        },
+        "item-outline-border": {
+            "type": "color",
+            "value": "var(--border)",
+            "description": "Border of the outline variant."
+        },
+        "item-muted-background": {
+            "type": "color",
+            "value": "color-mix(in oklab, var(--muted) 50%, transparent)",
+            "description": "Fill of the muted variant."
+        },
+        "item-media-radius": {
+            "type": "radius",
+            "value": "var(--radius-sm)",
+            "description": "Corners of image media."
+        }
+    },
+    "controls": [
+        {
+            "prop": "variant",
+            "type": "select",
+            "options": ["default", "outline", "muted"],
+            "default": "outline"
+        },
+        {
+            "prop": "size",
+            "type": "select",
+            "options": ["default", "sm", "xs"],
+            "default": "default"
+        },
+        {
+            "prop": "media",
+            "label": "Media variant",
+            "type": "select",
+            "options": ["icon", "image", "default"],
+            "default": "icon"
+        },
+        {
+            "prop": "title",
+            "type": "text",
+            "default": "Production database"
+        },
+        {
+            "prop": "description",
+            "type": "text",
+            "default": "Last backup 12 minutes ago."
+        },
+        {
+            "prop": "actions",
+            "type": "boolean",
+            "default": true
+        }
+    ]
+}

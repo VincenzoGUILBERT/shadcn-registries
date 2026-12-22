@@ -1,0 +1,67 @@
+{
+    "name": "tooltip",
+    "type": "registry:ui",
+    "title": "Tooltip",
+    "description": "Short label for a control, shown on hover and keyboard focus.",
+    "category": "overlays",
+    "tokens": {
+        "tooltip-background": {
+            "type": "color",
+            "value": "var(--foreground)",
+            "description": "Fill of the tooltip and its arrow."
+        },
+        "tooltip-foreground": {
+            "type": "color",
+            "value": "var(--background)",
+            "description": "Text of the tooltip."
+        },
+        "tooltip-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of the tooltip."
+        }
+    },
+    "controls": [
+        {
+            "prop": "side",
+            "type": "select",
+            "options": ["top", "right", "bottom", "left"],
+            "default": "top"
+        },
+        {
+            "prop": "align",
+            "type": "select",
+            "options": ["start", "center", "end"],
+            "default": "center"
+        },
+        {
+            "prop": "children",
+            "label": "Label",
+            "type": "text",
+            "default": "Add to library"
+        },
+        {
+            "prop": "sideOffset",
+            "label": "Side offset",
+            "type": "number",
+            "default": 4,
+            "min": 0,
+            "max": 24,
+            "step": 1
+        },
+        {
+            "prop": "delay",
+            "label": "Open delay",
+            "type": "number",
+            "default": 0,
+            "min": 0,
+            "max": 1000,
+            "step": 50
+        },
+        {
+            "prop": "shortcut",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

@@ -1,0 +1,43 @@
+{
+    "name": "resizable",
+    "type": "registry:ui",
+    "title": "Resizable",
+    "description": "Panels whose split can be dragged or moved with the arrow keys.",
+    "category": "layout",
+    "tokens": {
+        "resizable-handle-background": {
+            "type": "color",
+            "value": "var(--border)",
+            "description": "Line between two panels."
+        },
+        "resizable-grip-background": {
+            "type": "color",
+            "value": "var(--border)",
+            "description": "Grip shown in the middle of the line by withHandle."
+        },
+        "resizable-grip-radius": {
+            "type": "radius",
+            "value": "var(--radius-lg)",
+            "description": "Corners of the grip."
+        }
+    },
+    "controls": [
+        {
+            "prop": "orientation",
+            "type": "select",
+            "options": ["horizontal", "vertical"],
+            "default": "horizontal"
+        },
+        {
+            "prop": "withHandle",
+            "label": "Grip",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "disabled",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

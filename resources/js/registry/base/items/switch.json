@@ -1,0 +1,71 @@
+{
+    "name": "switch",
+    "type": "registry:ui",
+    "title": "Switch",
+    "description": "Turns a setting on or off with immediate effect.",
+    "category": "forms",
+    "tokens": {
+        "switch-track-background": {
+            "type": "color",
+            "light": "var(--input)",
+            "dark": "color-mix(in oklab, var(--input) 80%, transparent)",
+            "description": "Track when off."
+        },
+        "switch-track-background-checked": {
+            "type": "color",
+            "value": "var(--primary)",
+            "description": "Track when on."
+        },
+        "switch-thumb-background": {
+            "type": "color",
+            "light": "var(--background)",
+            "dark": "var(--foreground)",
+            "description": "Thumb when off."
+        },
+        "switch-thumb-background-checked": {
+            "type": "color",
+            "light": "var(--background)",
+            "dark": "var(--primary-foreground)",
+            "description": "Thumb when on."
+        },
+        "switch-radius": {
+            "type": "radius",
+            "value": "var(--radius-4xl)",
+            "description": "Corners of the track and the thumb."
+        },
+        "switch-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-xs)",
+            "description": "Elevation of the track."
+        }
+    },
+    "controls": [
+        {
+            "prop": "size",
+            "type": "select",
+            "options": ["sm", "default"],
+            "default": "default"
+        },
+        {
+            "prop": "label",
+            "type": "text",
+            "default": "Deploy previews"
+        },
+        {
+            "prop": "defaultChecked",
+            "label": "Checked",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "disabled",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "invalid",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

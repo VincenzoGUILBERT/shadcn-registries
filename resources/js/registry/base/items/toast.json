@@ -1,0 +1,88 @@
+{
+    "name": "toast",
+    "type": "registry:ui",
+    "title": "Toast",
+    "description": "Brief message about something that just happened, stacked in a corner and dismissed by itself.",
+    "category": "feedback",
+    "tokens": {
+        "toast-background": {
+            "type": "color",
+            "value": "var(--popover)",
+            "description": "Surface of a toast."
+        },
+        "toast-foreground": {
+            "type": "color",
+            "value": "var(--popover-foreground)",
+            "description": "Text of a toast."
+        },
+        "toast-border": {
+            "type": "color",
+            "value": "var(--border)",
+            "description": "Border of a toast."
+        },
+        "toast-radius": {
+            "type": "radius",
+            "value": "var(--radius-2xl)",
+            "description": "Corners of a toast."
+        },
+        "toast-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-lg)",
+            "description": "Elevation of a toast."
+        },
+        "toast-gap": {
+            "type": "dimension",
+            "value": "calc(var(--spacing) * 3)",
+            "description": "Space between toasts when the stack is expanded."
+        },
+        "toast-peek": {
+            "type": "dimension",
+            "value": "calc(var(--spacing) * 3)",
+            "description": "How far older toasts show behind the front one."
+        },
+        "toast-duration": {
+            "type": "duration",
+            "value": "var(--duration-slowest)",
+            "description": "Slide and restacking of the toasts."
+        }
+    },
+    "controls": [
+        {
+            "prop": "type",
+            "type": "select",
+            "options": [
+                "default",
+                "success",
+                "info",
+                "warning",
+                "error",
+                "loading"
+            ],
+            "default": "default"
+        },
+        {
+            "prop": "title",
+            "type": "text",
+            "default": "Changes published"
+        },
+        {
+            "prop": "description",
+            "type": "text",
+            "default": "Version 1.4.0 is now served to every project."
+        },
+        {
+            "prop": "timeout",
+            "label": "Timeout (ms)",
+            "type": "number",
+            "default": 5000,
+            "min": 0,
+            "max": 20000,
+            "step": 500
+        },
+        {
+            "prop": "action",
+            "type": "boolean",
+            "default": true
+        }
+    ]
+}

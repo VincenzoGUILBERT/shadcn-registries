@@ -1,0 +1,99 @@
+{
+    "name": "alert-dialog",
+    "type": "registry:ui",
+    "title": "Alert dialog",
+    "description": "Modal question that interrupts the user and stays open until one of its actions is chosen.",
+    "category": "overlays",
+    "tokens": {
+        "alert-dialog-overlay-background": {
+            "type": "color",
+            "value": "var(--overlay)",
+            "description": "Scrim behind the dialog."
+        },
+        "alert-dialog-overlay-blur": {
+            "type": "blur",
+            "value": "var(--overlay-blur)",
+            "description": "Backdrop blur of the scrim."
+        },
+        "alert-dialog-background": {
+            "type": "color",
+            "value": "var(--popover)",
+            "description": "Surface of the dialog."
+        },
+        "alert-dialog-foreground": {
+            "type": "color",
+            "value": "var(--popover-foreground)",
+            "description": "Text inside the dialog."
+        },
+        "alert-dialog-ring": {
+            "type": "color",
+            "value": "var(--surface-border)",
+            "description": "Hairline around the dialog."
+        },
+        "alert-dialog-radius": {
+            "type": "radius",
+            "value": "var(--radius-xl)",
+            "description": "Corners of the dialog."
+        },
+        "alert-dialog-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-none)",
+            "description": "Elevation; flat by default, the scrim does the separation."
+        },
+        "alert-dialog-padding": {
+            "type": "dimension",
+            "value": "calc(var(--spacing) * 6)",
+            "description": "Inner padding."
+        },
+        "alert-dialog-duration": {
+            "type": "duration",
+            "value": "var(--duration-fast)",
+            "description": "Enter and exit animation of the scrim and the dialog."
+        },
+        "alert-dialog-media-background": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Tile behind the icon in the media slot."
+        },
+        "alert-dialog-media-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of the media tile."
+        }
+    },
+    "controls": [
+        {
+            "prop": "size",
+            "type": "select",
+            "options": ["default", "sm"],
+            "default": "default"
+        },
+        {
+            "prop": "title",
+            "type": "text",
+            "default": "Delete this project?"
+        },
+        {
+            "prop": "description",
+            "type": "text",
+            "default": "Its registries, tokens and drafts will be removed for everyone in the workspace."
+        },
+        {
+            "prop": "action",
+            "label": "Action label",
+            "type": "text",
+            "default": "Delete project"
+        },
+        {
+            "prop": "media",
+            "label": "Icon",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "destructive",
+            "type": "boolean",
+            "default": true
+        }
+    ]
+}

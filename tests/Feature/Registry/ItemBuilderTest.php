@@ -2,6 +2,7 @@
 
 use App\Registry\ItemBuilder;
 use App\Registry\Schema\RegistrySchemas;
+use Illuminate\Support\Facades\File;
 
 function build(string $registry, string $item): ?array
 {
@@ -75,6 +76,18 @@ test('a preset is served as a theme', function () {
             'dark' => ['primary' => 'var(--neutral-0)', 'background' => 'var(--neutral-0)'],
         ],
     ]);
+});
+
+test('npm dependencies of the tokens and of the presets are shipped', function () {
+    $path = writableRegistries().'/base';
+
+    foreach (['manifest.json' => '@fontsource-variable/inter', 'themes/ocean.json' => '@fontsource-variable/lora'] as $file => $font) {
+        File::put("{$path}/{$file}", json_encode([...File::json("{$path}/{$file}"), 'dependencies' => [$font]]));
+    }
+
+    expect(build('base', 'tokens')['dependencies'])->toBe(['@fontsource-variable/inter'])
+        ->and(build('base', 'theme-ocean')['dependencies'])->toBe(['@fontsource-variable/lora'])
+        ->and(build('glass', 'tokens'))->not->toHaveKey('dependencies');
 });
 
 test('unknown items are null', function () {

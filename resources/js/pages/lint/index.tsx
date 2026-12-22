@@ -56,7 +56,7 @@ function FacetRow({
                 onClick={onClick}
                 className={cn(
                     'flex h-6 w-full items-center gap-2 px-3 text-xs outline-none hover:bg-muted/50 focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-inset',
-                    isActive && 'bg-accent text-accent-foreground',
+                    isActive && 'bg-muted hover:bg-muted',
                 )}
             >
                 <span className={cn('truncate', mono && 'font-mono')}>
@@ -109,7 +109,8 @@ function ReportView({
             ([, a], [, b]) =>
                 b.errorCount - a.errorCount || b.warningCount - a.warningCount,
         );
-    const cleanCount = Object.keys(report.items).length - items.length;
+    const itemCount = Object.keys(report.items).length;
+    const cleanCount = itemCount - items.length;
 
     if (report.violations.length === 0) {
         return (
@@ -117,7 +118,11 @@ function ReportView({
                 <EmptyState
                     icon={CircleCheckIcon}
                     title="Nothing hard-coded"
-                    description={`All ${Object.keys(report.items).length} components in ${report.registry} read their values from tokens.`}
+                    description={
+                        itemCount > 0
+                            ? `All ${itemCount} components in ${report.registry} read their values from tokens.`
+                            : 'Every value in this code reads from a token.'
+                    }
                 />
             </div>
         );

@@ -1,0 +1,139 @@
+{
+    "name": "bubble",
+    "type": "registry:ui",
+    "title": "Bubble",
+    "description": "Speech bubble for chat turns, in seven variants, with reactions and clickable content.",
+    "category": "ai",
+    "tokens": {
+        "bubble-radius": {
+            "type": "radius",
+            "value": "var(--radius-xl)",
+            "description": "Corners of the bubble."
+        },
+        "bubble-default-background": {
+            "type": "color",
+            "value": "var(--primary)",
+            "description": "Fill of the default variant."
+        },
+        "bubble-default-background-hover": {
+            "type": "color",
+            "value": "color-mix(in oklab, var(--primary) 80%, transparent)",
+            "description": "Fill of the default variant when it is a hovered button or link."
+        },
+        "bubble-default-foreground": {
+            "type": "color",
+            "value": "var(--primary-foreground)",
+            "description": "Text of the default variant."
+        },
+        "bubble-secondary-background": {
+            "type": "color",
+            "value": "var(--secondary)",
+            "description": "Fill of the secondary variant."
+        },
+        "bubble-secondary-background-hover": {
+            "type": "color",
+            "value": "var(--secondary-hover)",
+            "description": "Fill of the secondary variant when it is a hovered button or link."
+        },
+        "bubble-secondary-foreground": {
+            "type": "color",
+            "value": "var(--secondary-foreground)",
+            "description": "Text of the secondary variant."
+        },
+        "bubble-muted-background": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Fill of the muted variant."
+        },
+        "bubble-muted-background-hover": {
+            "type": "color",
+            "value": "var(--muted-hover)",
+            "description": "Fill of the muted variant when it is a hovered button or link."
+        },
+        "bubble-tinted-background": {
+            "type": "color",
+            "value": "var(--primary-subtle)",
+            "description": "Fill of the tinted variant."
+        },
+        "bubble-tinted-background-hover": {
+            "type": "color",
+            "value": "var(--primary-subtle-hover)",
+            "description": "Fill of the tinted variant when it is a hovered button or link."
+        },
+        "bubble-outline-background": {
+            "type": "color",
+            "value": "var(--background)",
+            "description": "Fill of the outline variant."
+        },
+        "bubble-outline-background-hover": {
+            "type": "color",
+            "light": "var(--muted)",
+            "dark": "var(--control)",
+            "description": "Fill of the outline variant when it is a hovered button or link."
+        },
+        "bubble-outline-border": {
+            "type": "color",
+            "value": "var(--border)",
+            "description": "Border of the outline variant."
+        },
+        "bubble-ghost-background-hover": {
+            "type": "color",
+            "light": "var(--muted)",
+            "dark": "color-mix(in oklab, var(--muted) 50%, transparent)",
+            "description": "Fill of the ghost variant when it is a hovered button or link."
+        },
+        "bubble-destructive-background": {
+            "type": "color",
+            "value": "var(--destructive-subtle)",
+            "description": "Fill of the destructive variant."
+        },
+        "bubble-destructive-background-hover": {
+            "type": "color",
+            "value": "var(--destructive-subtle-hover)",
+            "description": "Fill of the destructive variant when it is a hovered button or link."
+        },
+        "bubble-destructive-foreground": {
+            "type": "color",
+            "value": "var(--destructive)",
+            "description": "Text of the destructive variant."
+        }
+    },
+    "controls": [
+        {
+            "prop": "variant",
+            "type": "select",
+            "options": [
+                "default",
+                "secondary",
+                "muted",
+                "tinted",
+                "outline",
+                "ghost",
+                "destructive"
+            ],
+            "default": "default"
+        },
+        {
+            "prop": "align",
+            "type": "select",
+            "options": ["start", "end"],
+            "default": "start"
+        },
+        {
+            "prop": "children",
+            "label": "Text",
+            "type": "text",
+            "default": "Can you compare the two pricing pages and list what changed?"
+        },
+        {
+            "prop": "reactions",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "interactive",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

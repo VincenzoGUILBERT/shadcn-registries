@@ -1,0 +1,64 @@
+{
+    "name": "field",
+    "type": "registry:ui",
+    "title": "Field",
+    "description": "Lays out a control with its label, description and error, alone or in fieldsets and choice cards.",
+    "category": "forms",
+    "tokens": {
+        "field-card-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of a choice card, a label wrapping a whole field."
+        },
+        "field-card-background-hover": {
+            "type": "color",
+            "value": "color-mix(in oklab, var(--muted) 50%, transparent)",
+            "description": "Fill of a choice card on hover."
+        },
+        "field-card-background-checked": {
+            "type": "color",
+            "light": "color-mix(in oklab, var(--primary) 5%, transparent)",
+            "dark": "color-mix(in oklab, var(--primary) 10%, transparent)",
+            "description": "Fill of the selected choice card."
+        },
+        "field-card-border-checked": {
+            "type": "color",
+            "light": "color-mix(in oklab, var(--primary) 30%, transparent)",
+            "dark": "color-mix(in oklab, var(--primary) 20%, transparent)",
+            "description": "Border of the selected choice card."
+        },
+        "field-separator-background": {
+            "type": "color",
+            "value": "var(--background)",
+            "description": "Patch behind the separator text; match the surface the form sits on."
+        }
+    },
+    "controls": [
+        {
+            "prop": "orientation",
+            "type": "select",
+            "options": ["vertical", "horizontal", "responsive"],
+            "default": "vertical"
+        },
+        {
+            "prop": "label",
+            "type": "text",
+            "default": "Registry name"
+        },
+        {
+            "prop": "description",
+            "type": "text",
+            "default": "Lowercase letters, numbers and dashes."
+        },
+        {
+            "prop": "disabled",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "invalid",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

@@ -1,0 +1,56 @@
+{
+    "name": "hover-card",
+    "type": "registry:ui",
+    "title": "Hover card",
+    "description": "Preview shown when a link is hovered or focused, with nothing in it that cannot be reached another way.",
+    "category": "overlays",
+    "tokens": {
+        "hover-card-radius": {
+            "type": "radius",
+            "value": "var(--radius-lg)",
+            "description": "Corners of the card."
+        },
+        "hover-card-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-md)",
+            "description": "Elevation of the card."
+        },
+        "hover-card-ring": {
+            "type": "color",
+            "value": "var(--surface-border)",
+            "description": "Hairline around the card."
+        }
+    },
+    "controls": [
+        {
+            "prop": "side",
+            "type": "select",
+            "options": ["top", "right", "bottom", "left"],
+            "default": "bottom"
+        },
+        {
+            "prop": "align",
+            "type": "select",
+            "options": ["start", "center", "end"],
+            "default": "center"
+        },
+        {
+            "prop": "sideOffset",
+            "label": "Side offset",
+            "type": "number",
+            "default": 4,
+            "min": 0,
+            "max": 24,
+            "step": 1
+        },
+        {
+            "prop": "delay",
+            "label": "Open delay",
+            "type": "number",
+            "default": 300,
+            "min": 0,
+            "max": 1000,
+            "step": 50
+        }
+    ]
+}

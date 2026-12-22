@@ -58,7 +58,7 @@ final readonly class SourceLinter
                 continue;
             }
 
-            $this->checkColors($literal, $violations);
+            $this->checkFunctions($literal, $violations);
 
             if ($this->literals->isDimension($literal->text)) {
                 $violations->warning('no-inline-style-literal', $literal->offset, $literal->text,
@@ -74,7 +74,10 @@ final readonly class SourceLinter
         return $violations->all();
     }
 
-    private function checkColors(StringLiteral $literal, ViolationCollector $violations): void
+    /**
+     * Colours and easings, wherever they appear in a string.
+     */
+    private function checkFunctions(StringLiteral $literal, ViolationCollector $violations): void
     {
         // Colours in variants are selectors: `[&_line[stroke='#ccc']]:stroke-border`.
         $text = $literal->text;
@@ -94,11 +97,13 @@ final readonly class SourceLinter
         }
 
         foreach ($colors as $color) {
-            $before = (string) strrchr(' '.strtr(substr($literal->text, 0, $color['offset']), "\n\t", '  '), ' ');
-            $after = substr($literal->text, $color['offset'] + strlen($color['text']));
+            $this->reportColor($color['text'], $literal->offset + $color['offset'], $violations, self::wordAround($literal->text, $color));
+        }
 
-            $this->reportColor($color['text'], $literal->offset + $color['offset'], $violations,
-                $before.$color['text'].substr($after, 0, strcspn($after, " \n\t")));
+        foreach ($this->literals->easings($text) as $easing) {
+            $violations->error('no-hardcoded-easing', $literal->offset + $easing['offset'], self::wordAround($literal->text, $easing),
+                "`{$easing['text']}` hard-codes an easing curve.",
+                'Use `ease-standard`, or an easing token through `ease-(--…)`.');
         }
     }
 
@@ -217,7 +222,11 @@ final readonly class SourceLinter
 
     private function checkStyleString(StringLiteral $literal, ViolationCollector $violations): void
     {
-        $found = [...$this->literals->colors($literal->text), ...$this->literals->dimensions($literal->text)];
+        $found = [
+            ...$this->literals->colors($literal->text),
+            ...$this->literals->easings($literal->text),
+            ...$this->literals->dimensions($literal->text),
+        ];
 
         if (preg_match(self::COLOR_PROPERTY, $literal->context) === 1) {
             $found = [...$found, ...$this->literals->namedColors($literal->text)];
@@ -251,6 +260,20 @@ final readonly class SourceLinter
         $violations->error('no-raw-color', $offset, $snippet,
             "`{$color}` is a raw colour.",
             'Use a semantic colour utility, or declare a component token.');
+    }
+
+    /**
+     * The whitespace-delimited word containing a match, usually the whole class.
+     *
+     * @param  array{text: string, offset: int}  $match
+     */
+    private static function wordAround(string $text, array $match): string
+    {
+        $before = strrev(substr($text, 0, $match['offset']));
+        $start = $match['offset'] - strcspn($before, " \n\t");
+        $end = $match['offset'] + strlen($match['text']);
+
+        return substr($text, $start, $end - $start + strcspn($text, " \n\t", $end));
     }
 
     /**

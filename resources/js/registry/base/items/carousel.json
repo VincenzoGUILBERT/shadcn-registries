@@ -1,0 +1,41 @@
+{
+    "name": "carousel",
+    "type": "registry:ui",
+    "title": "Carousel",
+    "description": "Swipeable track of slides with keyboard and button navigation.",
+    "category": "data-display",
+    "tokens": {
+        "carousel-gap": {
+            "type": "dimension",
+            "value": "calc(var(--spacing) * 4)",
+            "description": "Space between two slides."
+        },
+        "carousel-control-radius": {
+            "type": "radius",
+            "value": "var(--radius-4xl)",
+            "description": "Corners of the previous and next buttons."
+        }
+    },
+    "controls": [
+        {
+            "prop": "orientation",
+            "type": "select",
+            "options": ["horizontal", "vertical"],
+            "default": "horizontal"
+        },
+        {
+            "prop": "perView",
+            "label": "Slides in view",
+            "type": "number",
+            "default": 1,
+            "min": 1,
+            "max": 3,
+            "step": 1
+        },
+        {
+            "prop": "loop",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

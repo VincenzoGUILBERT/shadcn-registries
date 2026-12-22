@@ -8,6 +8,7 @@ import { TokenNameList, UsedByList } from '@/components/tokens/token-detail';
 import { TokenGlyph } from '@/components/tokens/token-preview';
 import type { ColorMode } from '@/lib/theme';
 import type { TokenEdits } from '@/lib/token-edits';
+import { countLabel } from '@/lib/tokens';
 import type { TokenResolver } from '@/lib/tokens';
 import {
     Popover,
@@ -74,7 +75,7 @@ function UsageButton({
         <Popover>
             <PopoverTrigger
                 className="relative flex h-5 w-20 shrink-0 items-center justify-end gap-2 rounded-sm pr-1 text-muted-foreground tabular-nums outline-none hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
-                aria-label={`${token.name}: referenced by ${referencedBy.length} tokens, used by ${usedBy.length} components`}
+                aria-label={`${token.name}: ${countLabel('referenced by', referencedBy.length, 'token')}, ${countLabel('used by', usedBy.length, 'component')}`}
             >
                 <span className="w-7 text-right">{referencedBy.length}</span>
                 <span className="w-7 text-right">{usedBy.length}</span>
@@ -84,7 +85,7 @@ function UsageButton({
                 className="max-h-80 scrollbar-thin gap-2 overflow-y-auto p-3"
             >
                 <PopoverTitle className="text-xs">
-                    Referenced by {referencedBy.length} tokens
+                    {countLabel('Referenced by', referencedBy.length, 'token')}
                 </PopoverTitle>
                 <TokenNameList
                     names={referencedBy}
@@ -93,7 +94,7 @@ function UsageButton({
                     onSelect={onSelect}
                 />
                 <p className="text-xs font-medium">
-                    Used by {usedBy.length} components
+                    {countLabel('Used by', usedBy.length, 'component')}
                 </p>
                 <UsedByList items={usedBy} />
             </PopoverContent>
@@ -129,7 +130,7 @@ function TokenRow({
             className={cn(
                 'relative flex h-7 scroll-my-10 items-center gap-3 pr-2 pl-3 font-mono text-xs hover:bg-muted/50',
                 isSelected &&
-                    'bg-accent text-accent-foreground before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-primary hover:bg-accent',
+                    'bg-muted before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-primary hover:bg-muted',
             )}
         >
             <span className="flex w-2/5 min-w-0 items-center gap-1.5">
@@ -230,13 +231,10 @@ export function TokenTable({
     const groups = Object.entries(Object.groupBy(tokens, groupLabel));
 
     return (
-        <div
-            className="h-full scrollbar-thin overflow-y-auto"
-            onKeyDown={onListKeyDown}
-        >
+        <div className="flex h-full flex-col">
             <div
                 aria-hidden
-                className="flex h-6 items-center gap-3 pr-2 pl-3 text-xs text-muted-foreground"
+                className="flex h-7 shrink-0 items-center gap-3 pr-2 pl-3 text-xs text-muted-foreground"
             >
                 <span className="w-2/5">Name</span>
                 <span className="flex-1">Light</span>
@@ -256,27 +254,36 @@ export function TokenTable({
                     </span>
                 </span>
             </div>
-            {groups.map(([group, entries = []]) => (
-                <section key={group}>
-                    <h3 className="sticky top-0 z-(--z-sticky) flex h-6 items-center justify-between border-y border-border bg-muted px-3 text-xs text-muted-foreground">
-                        <span className="first-letter:uppercase">{group}</span>
-                        <span className="tabular-nums">{entries.length}</span>
-                    </h3>
-                    <ul>
-                        {entries.map((token) => (
-                            <TokenRow
-                                key={`${token.registry}/${token.name}`}
-                                token={token}
-                                resolver={resolver}
-                                mode={mode}
-                                isEdited={token.name in edits}
-                                isSelected={token.name === selected}
-                                onSelect={onSelect}
-                            />
-                        ))}
-                    </ul>
-                </section>
-            ))}
+            <div
+                className="min-h-0 flex-1 scrollbar-thin overflow-y-auto"
+                onKeyDown={onListKeyDown}
+            >
+                {groups.map(([group, entries = []]) => (
+                    <section key={group}>
+                        <h3 className="sticky top-0 z-(--z-sticky) flex h-6 items-center justify-between border-y border-border bg-muted px-3 text-xs text-muted-foreground">
+                            <span className="first-letter:uppercase">
+                                {group}
+                            </span>
+                            <span className="tabular-nums">
+                                {entries.length}
+                            </span>
+                        </h3>
+                        <ul>
+                            {entries.map((token) => (
+                                <TokenRow
+                                    key={`${token.registry}/${token.name}`}
+                                    token={token}
+                                    resolver={resolver}
+                                    mode={mode}
+                                    isEdited={token.name in edits}
+                                    isSelected={token.name === selected}
+                                    onSelect={onSelect}
+                                />
+                            ))}
+                        </ul>
+                    </section>
+                ))}
+            </div>
         </div>
     );
 }

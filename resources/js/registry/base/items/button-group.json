@@ -1,0 +1,57 @@
+{
+    "name": "button-group",
+    "type": "registry:ui",
+    "title": "Button Group",
+    "description": "Joins related buttons, inputs and selects into one control.",
+    "category": "actions",
+    "tokens": {
+        "button-group-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Outer corners of the group."
+        },
+        "button-group-text-background": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Fill of a text segment."
+        },
+        "button-group-text-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-xs)",
+            "description": "Elevation of a text segment."
+        }
+    },
+    "controls": [
+        {
+            "prop": "orientation",
+            "type": "select",
+            "options": ["horizontal", "vertical"],
+            "default": "horizontal"
+        },
+        {
+            "prop": "variant",
+            "label": "Button variant",
+            "type": "select",
+            "options": ["outline", "default", "secondary"],
+            "default": "outline"
+        },
+        {
+            "prop": "size",
+            "label": "Button size",
+            "type": "select",
+            "options": ["default", "sm", "lg"],
+            "default": "default"
+        },
+        {
+            "prop": "text",
+            "label": "Text segment",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "disabled",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

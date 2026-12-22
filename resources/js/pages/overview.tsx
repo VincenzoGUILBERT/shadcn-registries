@@ -15,9 +15,11 @@ import { buttonVariants } from '@/registry/base/ui/button';
 import type { Preset, RegistrySummary } from '@/types/registry';
 
 function PresetButton({
+    registry,
     preset,
     isActive,
 }: {
+    registry: string;
     /** Null stands for the registry's own tokens. */
     preset: Preset | null;
     isActive: boolean;
@@ -30,7 +32,7 @@ function PresetButton({
             onClick={() => setPreset(preset?.name ?? null)}
             className="group/preset grid w-36 gap-1.5 rounded-lg text-left text-xs outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-            <PresetSpecimen preset={preset} />
+            <PresetSpecimen registry={registry} preset={preset} />
             <span className="flex items-center gap-1.5 text-muted-foreground group-hover/preset:text-foreground group-aria-pressed/preset:text-foreground">
                 <span
                     aria-hidden
@@ -48,7 +50,7 @@ function ComponentIndex({ registry }: { registry: string }) {
         usePage().props.nav.find(({ name }) => name === registry)?.items ?? [];
     const categories = Object.entries(
         Object.groupBy(items, (item) => item.category),
-    );
+    ).sort(([a], [b]) => a.localeCompare(b));
 
     return (
         <dl className="grid gap-y-2 text-xs">
@@ -160,10 +162,15 @@ function RegistryEntry({ registry }: { registry: RegistrySummary }) {
                     aria-label="Theme presets"
                     className="flex flex-wrap gap-3"
                 >
-                    <PresetButton preset={null} isActive={!isKnown} />
+                    <PresetButton
+                        registry={registry.name}
+                        preset={null}
+                        isActive={!isKnown}
+                    />
                     {registry.presets.map((preset) => (
                         <PresetButton
                             key={preset.name}
+                            registry={registry.name}
                             preset={preset}
                             isActive={preset.name === active}
                         />

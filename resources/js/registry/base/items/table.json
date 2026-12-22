@@ -1,0 +1,37 @@
+{
+    "name": "table",
+    "type": "registry:ui",
+    "title": "Table",
+    "description": "Rows and columns of data with header, footer, caption and selected-row styles.",
+    "category": "data-display",
+    "tokens": {
+        "table-row-background-selected": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Fill of a selected row."
+        },
+        "table-footer-background": {
+            "type": "color",
+            "value": "color-mix(in oklab, var(--muted) 50%, transparent)",
+            "description": "Fill of the footer."
+        }
+    },
+    "controls": [
+        {
+            "prop": "caption",
+            "type": "text",
+            "default": "Invoices from the last quarter."
+        },
+        {
+            "prop": "footer",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "selected",
+            "label": "Select a row",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

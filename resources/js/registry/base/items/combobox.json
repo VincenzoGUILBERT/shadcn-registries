@@ -1,0 +1,94 @@
+{
+    "name": "combobox",
+    "type": "registry:ui",
+    "title": "Combobox",
+    "description": "Text field that filters a list of options, for one value or several shown as chips.",
+    "category": "forms",
+    "tokens": {
+        "combobox-chips-background": {
+            "type": "color",
+            "value": "var(--control)",
+            "description": "Fill of the chips field."
+        },
+        "combobox-chips-border": {
+            "type": "color",
+            "value": "var(--input)",
+            "description": "Border at rest."
+        },
+        "combobox-chips-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of the chips field."
+        },
+        "combobox-chips-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-xs)",
+            "description": "Elevation of the chips field."
+        },
+        "combobox-chip-background": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Fill of a chip."
+        },
+        "combobox-chip-radius": {
+            "type": "radius",
+            "value": "var(--radius-sm)",
+            "description": "Corners of a chip."
+        },
+        "combobox-popup-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of the list."
+        },
+        "combobox-popup-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-md)",
+            "description": "Elevation of the list."
+        },
+        "combobox-popup-ring": {
+            "type": "color",
+            "value": "var(--surface-border)",
+            "description": "Hairline around the list."
+        },
+        "combobox-item-radius": {
+            "type": "radius",
+            "value": "var(--radius-sm)",
+            "description": "Corners of a highlighted option."
+        }
+    },
+    "controls": [
+        {
+            "prop": "placeholder",
+            "type": "text",
+            "default": "Select a framework"
+        },
+        {
+            "prop": "showTrigger",
+            "label": "Trigger",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "showClear",
+            "label": "Clear button",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "autoHighlight",
+            "label": "Highlight first match",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "disabled",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "invalid",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

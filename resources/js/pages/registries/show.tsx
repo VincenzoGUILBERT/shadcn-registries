@@ -201,7 +201,7 @@ export default function RegistryShow({ registry, items }: RegistryPageProps) {
                                         </span>
                                     </h2>
                                     {view === 'grid' ? (
-                                        <ul className="grid grid-cols-2 gap-px border-b border-border lg:grid-cols-3 2xl:grid-cols-5">
+                                        <ul className="grid grid-cols-2 gap-px border-b border-border lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
                                             {entries.map((item) => (
                                                 <GridCell
                                                     key={item.name}

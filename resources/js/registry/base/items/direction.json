@@ -1,0 +1,16 @@
+{
+    "name": "direction",
+    "type": "registry:ui",
+    "title": "Direction",
+    "description": "Provider that tells components whether the interface reads left to right or right to left.",
+    "category": "layout",
+    "tokens": {},
+    "controls": [
+        {
+            "prop": "direction",
+            "type": "select",
+            "options": ["ltr", "rtl"],
+            "default": "ltr"
+        }
+    ]
+}

@@ -1,0 +1,68 @@
+{
+    "name": "avatar",
+    "type": "registry:ui",
+    "title": "Avatar",
+    "description": "Picture of a person or team with an initials fallback, a status badge and overlapping groups.",
+    "category": "data-display",
+    "tokens": {
+        "avatar-radius": {
+            "type": "radius",
+            "value": "calc(infinity * var(--spacing))",
+            "description": "Outline of the avatar, its image, its fallback and the group counter. Fully round by default."
+        },
+        "avatar-border": {
+            "type": "color",
+            "value": "var(--border)",
+            "description": "Hairline blended over the edge of the picture."
+        },
+        "avatar-fallback-background": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Fill behind the initials and the group counter."
+        },
+        "avatar-fallback-foreground": {
+            "type": "color",
+            "value": "var(--muted-foreground)",
+            "description": "Initials and group counter."
+        },
+        "avatar-badge-background": {
+            "type": "color",
+            "value": "var(--primary)",
+            "description": "Fill of the status badge."
+        },
+        "avatar-badge-foreground": {
+            "type": "color",
+            "value": "var(--primary-foreground)",
+            "description": "Icon inside the status badge."
+        },
+        "avatar-ring": {
+            "type": "color",
+            "value": "var(--background)",
+            "description": "Gap that separates grouped avatars and the badge; match it to the surface behind."
+        }
+    },
+    "controls": [
+        {
+            "prop": "size",
+            "type": "select",
+            "options": ["default", "sm", "lg"],
+            "default": "default"
+        },
+        {
+            "prop": "fallback",
+            "label": "Initials",
+            "type": "text",
+            "default": "AL"
+        },
+        {
+            "prop": "image",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "badge",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

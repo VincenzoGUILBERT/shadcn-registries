@@ -1,0 +1,79 @@
+{
+    "name": "slider",
+    "type": "registry:ui",
+    "title": "Slider",
+    "description": "Picks a number or a range by dragging one or more thumbs along a track.",
+    "category": "forms",
+    "tokens": {
+        "slider-track-background": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Unfilled part of the track."
+        },
+        "slider-track-radius": {
+            "type": "radius",
+            "value": "var(--radius-4xl)",
+            "description": "Corners of the track."
+        },
+        "slider-range-background": {
+            "type": "color",
+            "value": "var(--primary)",
+            "description": "Filled part of the track."
+        },
+        "slider-thumb-background": {
+            "type": "color",
+            "value": "var(--control-thumb)",
+            "description": "Fill of the thumb."
+        },
+        "slider-thumb-border": {
+            "type": "color",
+            "value": "var(--primary)",
+            "description": "Border of the thumb."
+        },
+        "slider-thumb-radius": {
+            "type": "radius",
+            "value": "var(--radius-4xl)",
+            "description": "Corners of the thumb."
+        },
+        "slider-thumb-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-sm)",
+            "description": "Elevation of the thumb."
+        }
+    },
+    "controls": [
+        {
+            "prop": "orientation",
+            "type": "select",
+            "options": ["horizontal", "vertical"],
+            "default": "horizontal"
+        },
+        {
+            "prop": "value",
+            "type": "number",
+            "default": 60,
+            "min": 0,
+            "max": 100,
+            "step": 1
+        },
+        {
+            "prop": "step",
+            "type": "number",
+            "default": 1,
+            "min": 1,
+            "max": 25,
+            "step": 1
+        },
+        {
+            "prop": "range",
+            "label": "Two thumbs",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "disabled",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

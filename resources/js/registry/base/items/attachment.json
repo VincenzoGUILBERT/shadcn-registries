@@ -1,0 +1,100 @@
+{
+    "name": "attachment",
+    "type": "registry:ui",
+    "title": "Attachment",
+    "description": "File or image chip for composers and messages, with upload states, metadata and actions.",
+    "category": "ai",
+    "tokens": {
+        "attachment-radius": {
+            "type": "radius",
+            "value": "var(--radius-xl)",
+            "description": "Corners of the default and sm sizes."
+        },
+        "attachment-radius-xs": {
+            "type": "radius",
+            "value": "var(--radius-lg)",
+            "description": "Corners of the xs size."
+        },
+        "attachment-background": {
+            "type": "color",
+            "value": "var(--card)",
+            "description": "Fill of the chip."
+        },
+        "attachment-background-hover": {
+            "type": "color",
+            "value": "color-mix(in oklab, var(--muted) 50%, transparent)",
+            "description": "Fill on hover when the chip opens something."
+        },
+        "attachment-foreground": {
+            "type": "color",
+            "value": "var(--card-foreground)",
+            "description": "File name."
+        },
+        "attachment-border": {
+            "type": "color",
+            "value": "var(--border)",
+            "description": "Border, dashed while idle."
+        },
+        "attachment-border-error": {
+            "type": "color",
+            "value": "color-mix(in oklab, var(--destructive) 30%, transparent)",
+            "description": "Border after a failed upload."
+        },
+        "attachment-media-radius": {
+            "type": "radius",
+            "value": "var(--radius-lg)",
+            "description": "Corners of the icon tile or thumbnail."
+        },
+        "attachment-media-radius-xs": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of the icon tile or thumbnail of the xs size."
+        },
+        "attachment-media-background": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Fill behind the file icon."
+        },
+        "attachment-media-background-error": {
+            "type": "color",
+            "value": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+            "description": "Fill behind the icon after a failed upload."
+        }
+    },
+    "controls": [
+        {
+            "prop": "state",
+            "type": "select",
+            "options": ["idle", "uploading", "processing", "error", "done"],
+            "default": "done"
+        },
+        {
+            "prop": "size",
+            "type": "select",
+            "options": ["default", "sm", "xs"],
+            "default": "default"
+        },
+        {
+            "prop": "orientation",
+            "type": "select",
+            "options": ["horizontal", "vertical"],
+            "default": "horizontal"
+        },
+        {
+            "prop": "title",
+            "label": "File name",
+            "type": "text",
+            "default": "brand-guidelines.pdf"
+        },
+        {
+            "prop": "description",
+            "type": "text",
+            "default": "PDF, 2.4 MB"
+        },
+        {
+            "prop": "image",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

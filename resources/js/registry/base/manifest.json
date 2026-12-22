@@ -3,6 +3,10 @@
     "namespace": "@base",
     "title": "Base",
     "description": "The 63 shadcn components, fully tokenised, and the shared token foundation every effect registry extends.",
+    "dependencies": [
+        "@fontsource-variable/inter",
+        "@fontsource-variable/jetbrains-mono"
+    ],
     "extends": [],
     "prefix": "",
     "categories": [

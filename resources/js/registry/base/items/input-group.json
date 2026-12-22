@@ -1,0 +1,64 @@
+{
+    "name": "input-group",
+    "type": "registry:ui",
+    "title": "Input Group",
+    "description": "Joins an input or textarea with icons, text, buttons and shortcuts in a single frame.",
+    "category": "forms",
+    "tokens": {
+        "input-group-background": {
+            "type": "color",
+            "value": "var(--control)",
+            "description": "Fill of the frame."
+        },
+        "input-group-border": {
+            "type": "color",
+            "value": "var(--input)",
+            "description": "Border at rest."
+        },
+        "input-group-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of the frame."
+        },
+        "input-group-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-xs)",
+            "description": "Elevation of the frame."
+        }
+    },
+    "controls": [
+        {
+            "prop": "align",
+            "label": "Addon position",
+            "type": "select",
+            "options": [
+                "inline-start",
+                "inline-end",
+                "block-start",
+                "block-end"
+            ],
+            "default": "inline-start"
+        },
+        {
+            "prop": "addon",
+            "type": "select",
+            "options": ["icon", "text", "button", "kbd"],
+            "default": "icon"
+        },
+        {
+            "prop": "placeholder",
+            "type": "text",
+            "default": "Search components"
+        },
+        {
+            "prop": "disabled",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "invalid",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

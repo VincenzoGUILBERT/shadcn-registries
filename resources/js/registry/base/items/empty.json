@@ -1,0 +1,58 @@
+{
+    "name": "empty",
+    "type": "registry:ui",
+    "title": "Empty",
+    "description": "Placeholder for a view without content, with a visual, an explanation and a way forward.",
+    "category": "feedback",
+    "tokens": {
+        "empty-radius": {
+            "type": "radius",
+            "value": "var(--radius-lg)",
+            "description": "Corners of the area, visible once it has a border or a fill."
+        },
+        "empty-media-radius": {
+            "type": "radius",
+            "value": "var(--radius-lg)",
+            "description": "Corners of the icon tile."
+        },
+        "empty-media-background": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Fill of the icon tile."
+        },
+        "empty-media-foreground": {
+            "type": "color",
+            "value": "var(--foreground)",
+            "description": "Icon inside the tile."
+        }
+    },
+    "controls": [
+        {
+            "prop": "media",
+            "label": "Media variant",
+            "type": "select",
+            "options": ["icon", "default"],
+            "default": "icon"
+        },
+        {
+            "prop": "title",
+            "type": "text",
+            "default": "No registries yet"
+        },
+        {
+            "prop": "description",
+            "type": "text",
+            "default": "Create a registry to share components between your projects."
+        },
+        {
+            "prop": "bordered",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "actions",
+            "type": "boolean",
+            "default": true
+        }
+    ]
+}

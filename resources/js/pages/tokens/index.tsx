@@ -213,6 +213,7 @@ export default function TokensIndex({
                             </TabsContent>
                             <TabsContent value="presets" className="min-h-0">
                                 <PresetList
+                                    registry={registry.name}
                                     presets={presets}
                                     active={preset?.name ?? null}
                                     resolver={resolver}

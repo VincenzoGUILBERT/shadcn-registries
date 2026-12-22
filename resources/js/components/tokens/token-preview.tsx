@@ -117,7 +117,7 @@ export function TokenSpecimen({ type, css }: PreviewProps) {
         case 'shadow':
             return (
                 <span
-                    className="mx-auto block h-14 w-32 rounded-md bg-card"
+                    className="mx-auto block h-14 w-32 rounded-md border border-border bg-card"
                     style={{ boxShadow: css }}
                 />
             );

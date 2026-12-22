@@ -1,0 +1,67 @@
+{
+    "name": "checkbox",
+    "type": "registry:ui",
+    "title": "Checkbox",
+    "description": "Turns a single option on or off, or picks several from a list.",
+    "category": "forms",
+    "tokens": {
+        "checkbox-background": {
+            "type": "color",
+            "value": "var(--control)",
+            "description": "Fill of the unchecked box."
+        },
+        "checkbox-background-checked": {
+            "type": "color",
+            "value": "var(--primary)",
+            "description": "Fill of the checked box."
+        },
+        "checkbox-border": {
+            "type": "color",
+            "value": "var(--input)",
+            "description": "Border of the unchecked box."
+        },
+        "checkbox-border-checked": {
+            "type": "color",
+            "value": "var(--primary)",
+            "description": "Border of the checked box."
+        },
+        "checkbox-foreground-checked": {
+            "type": "color",
+            "value": "var(--primary-foreground)",
+            "description": "Check mark."
+        },
+        "checkbox-radius": {
+            "type": "radius",
+            "value": "var(--radius-indicator)",
+            "description": "Corners of the box."
+        },
+        "checkbox-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-xs)",
+            "description": "Elevation of the box."
+        }
+    },
+    "controls": [
+        {
+            "prop": "label",
+            "type": "text",
+            "default": "Email me about new releases"
+        },
+        {
+            "prop": "defaultChecked",
+            "label": "Checked",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "disabled",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "invalid",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

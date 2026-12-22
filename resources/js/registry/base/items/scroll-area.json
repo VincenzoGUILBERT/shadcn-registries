@@ -1,0 +1,41 @@
+{
+    "name": "scroll-area",
+    "type": "registry:ui",
+    "title": "Scroll area",
+    "description": "Scrollable region with a thin overlay scrollbar that looks the same on every platform.",
+    "category": "layout",
+    "tokens": {
+        "scroll-area-scrollbar-size": {
+            "type": "dimension",
+            "value": "calc(var(--spacing) * 2.5)",
+            "description": "Thickness of the scrollbar track."
+        },
+        "scroll-area-thumb-background": {
+            "type": "color",
+            "value": "var(--border)",
+            "description": "Scrollbar thumb."
+        },
+        "scroll-area-thumb-radius": {
+            "type": "radius",
+            "value": "var(--radius-4xl)",
+            "description": "Corners of the thumb."
+        }
+    },
+    "controls": [
+        {
+            "prop": "orientation",
+            "type": "select",
+            "options": ["vertical", "horizontal"],
+            "default": "vertical"
+        },
+        {
+            "prop": "items",
+            "label": "Items",
+            "type": "number",
+            "default": 24,
+            "min": 4,
+            "max": 60,
+            "step": 1
+        }
+    ]
+}

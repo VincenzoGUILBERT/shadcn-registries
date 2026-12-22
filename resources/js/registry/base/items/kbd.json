@@ -1,0 +1,44 @@
+{
+    "name": "kbd",
+    "type": "registry:ui",
+    "title": "Kbd",
+    "description": "Shows a keyboard key or shortcut inline.",
+    "category": "data-display",
+    "tokens": {
+        "kbd-background": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Fill of the key."
+        },
+        "kbd-foreground": {
+            "type": "color",
+            "value": "var(--muted-foreground)",
+            "description": "Text of the key."
+        },
+        "kbd-radius": {
+            "type": "radius",
+            "value": "var(--radius-sm)",
+            "description": "Corners of the key."
+        },
+        "kbd-tooltip-background": {
+            "type": "color",
+            "light": "color-mix(in oklab, var(--background) 20%, transparent)",
+            "dark": "color-mix(in oklab, var(--background) 10%, transparent)",
+            "description": "Fill of the key inside a tooltip."
+        }
+    },
+    "controls": [
+        {
+            "prop": "children",
+            "label": "Key",
+            "type": "text",
+            "default": "Ctrl"
+        },
+        {
+            "prop": "second",
+            "label": "Second key",
+            "type": "text",
+            "default": "K"
+        }
+    ]
+}

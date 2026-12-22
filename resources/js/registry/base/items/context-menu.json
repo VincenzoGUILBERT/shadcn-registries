@@ -1,0 +1,51 @@
+{
+    "name": "context-menu",
+    "type": "registry:ui",
+    "title": "Context menu",
+    "description": "Menu of actions for the thing under the pointer, opened with a right click or a long press.",
+    "category": "overlays",
+    "tokens": {
+        "context-menu-popup-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of the menu."
+        },
+        "context-menu-popup-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-md)",
+            "description": "Elevation of the menu."
+        },
+        "context-menu-popup-ring": {
+            "type": "color",
+            "value": "var(--surface-border)",
+            "description": "Hairline around the menu."
+        },
+        "context-menu-sub-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-lg)",
+            "description": "Elevation of submenus."
+        },
+        "context-menu-item-radius": {
+            "type": "radius",
+            "value": "var(--radius-sm)",
+            "description": "Corners of a highlighted item."
+        }
+    },
+    "controls": [
+        {
+            "prop": "icons",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "shortcuts",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "disabled",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

@@ -100,6 +100,7 @@ final class RegistryRepository
             extends: array_values((array) ($manifest['extends'] ?? [])),
             prefix: (string) ($manifest['prefix'] ?? ''),
             categories: array_values((array) ($manifest['categories'] ?? [])),
+            dependencies: array_values((array) ($manifest['dependencies'] ?? [])),
             items: $this->loadItems($path, $name),
             tokens: [
                 ...$this->loadTokens("{$path}/tokens/primitive.json", $name, TokenTier::Primitive),
@@ -233,6 +234,7 @@ final class RegistryRepository
                 name: $name,
                 title: (string) ($data['title'] ?? Str::headline($name)),
                 description: isset($data['description']) ? (string) $data['description'] : null,
+                dependencies: array_values((array) ($data['dependencies'] ?? [])),
                 tokens: (array) ($data['tokens'] ?? []),
             );
         }, glob("{$path}/themes/*.json") ?: []);

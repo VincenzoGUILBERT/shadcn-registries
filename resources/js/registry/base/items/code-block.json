@@ -1,0 +1,81 @@
+{
+    "name": "code-block",
+    "type": "registry:ui",
+    "title": "Code Block",
+    "description": "Source code panel with a header, copy button, line numbers, highlighted lines and diff markers.",
+    "category": "data-display",
+    "tokens": {
+        "code-block-radius": {
+            "type": "radius",
+            "value": "var(--radius-lg)",
+            "description": "Corners of the panel."
+        },
+        "code-block-background": {
+            "type": "color",
+            "value": "var(--control)",
+            "description": "Fill of the default variant."
+        },
+        "code-block-border": {
+            "type": "color",
+            "value": "var(--input)",
+            "description": "Border of the default variant."
+        },
+        "code-block-destructive-border": {
+            "type": "color",
+            "light": "color-mix(in oklab, var(--destructive) 30%, transparent)",
+            "dark": "color-mix(in oklab, var(--destructive) 40%, transparent)",
+            "description": "Border of the destructive variant."
+        },
+        "code-block-line-highlighted-background": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Band behind a highlighted line."
+        },
+        "code-block-line-added-background": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Band behind an added line."
+        },
+        "code-block-line-removed-background": {
+            "type": "color",
+            "value": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+            "description": "Band behind a removed line."
+        }
+    },
+    "controls": [
+        {
+            "prop": "variant",
+            "type": "select",
+            "options": ["default", "destructive"],
+            "default": "default"
+        },
+        {
+            "prop": "size",
+            "type": "select",
+            "options": ["default", "sm"],
+            "default": "default"
+        },
+        {
+            "prop": "language",
+            "type": "select",
+            "options": ["tsx", "python", "bash", "json", "sql"],
+            "default": "tsx"
+        },
+        {
+            "prop": "lineNumbers",
+            "label": "Line numbers",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "wrap",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "header",
+            "type": "boolean",
+            "default": true
+        }
+    ]
+}

@@ -209,3 +209,6 @@ export function referenceableTiers(tier: TokenTier): TokenTier[] {
             return ['semantic', 'component'];
     }
 }
+
+export const countLabel = (prefix: string, count: number, noun: string) =>
+    `${prefix} ${count} ${noun}${count === 1 ? '' : 's'}`;

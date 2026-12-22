@@ -1,0 +1,42 @@
+{
+    "name": "trace",
+    "type": "registry:ui",
+    "title": "Trace",
+    "description": "Timeline of agent steps with running, failed and pending states and collapsible details.",
+    "category": "ai",
+    "tokens": {
+        "trace-content-border": {
+            "type": "color",
+            "value": "var(--border)",
+            "description": "Guide line along the details of an expanded step."
+        }
+    },
+    "controls": [
+        {
+            "prop": "status",
+            "type": "select",
+            "options": ["done", "running", "error", "pending"],
+            "default": "done"
+        },
+        {
+            "prop": "title",
+            "type": "text",
+            "default": "Read components.json"
+        },
+        {
+            "prop": "description",
+            "type": "text",
+            "default": "1.2s"
+        },
+        {
+            "prop": "icon",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "collapsible",
+            "type": "boolean",
+            "default": true
+        }
+    ]
+}

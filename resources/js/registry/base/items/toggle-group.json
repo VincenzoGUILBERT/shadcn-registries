@@ -1,0 +1,57 @@
+{
+    "name": "toggle-group",
+    "type": "registry:ui",
+    "title": "Toggle Group",
+    "description": "Set of toggles sharing a size and variant, for one choice or several.",
+    "category": "actions",
+    "tokens": {
+        "toggle-group-radius": {
+            "type": "radius",
+            "value": "var(--toggle-radius)",
+            "description": "Outer corners of the group when its items are joined."
+        },
+        "toggle-group-outline-shadow": {
+            "type": "shadow",
+            "value": "var(--toggle-outline-shadow)",
+            "description": "Elevation of a joined outline group."
+        }
+    },
+    "controls": [
+        {
+            "prop": "variant",
+            "type": "select",
+            "options": ["default", "outline"],
+            "default": "outline"
+        },
+        {
+            "prop": "size",
+            "type": "select",
+            "options": ["default", "sm", "lg"],
+            "default": "default"
+        },
+        {
+            "prop": "orientation",
+            "type": "select",
+            "options": ["horizontal", "vertical"],
+            "default": "horizontal"
+        },
+        {
+            "prop": "spacing",
+            "type": "number",
+            "default": 2,
+            "min": 0,
+            "max": 4,
+            "step": 1
+        },
+        {
+            "prop": "multiple",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "disabled",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

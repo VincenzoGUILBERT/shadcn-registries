@@ -1,0 +1,34 @@
+{
+    "name": "pagination",
+    "type": "registry:ui",
+    "title": "Pagination",
+    "description": "Links to the previous, next and numbered pages of a long list.",
+    "category": "navigation",
+    "tokens": {},
+    "controls": [
+        {
+            "prop": "page",
+            "label": "Current page",
+            "type": "number",
+            "default": 4,
+            "min": 1,
+            "max": 12,
+            "step": 1
+        },
+        {
+            "prop": "pages",
+            "label": "Page count",
+            "type": "number",
+            "default": 12,
+            "min": 3,
+            "max": 20,
+            "step": 1
+        },
+        {
+            "prop": "previousNext",
+            "label": "Previous and next",
+            "type": "boolean",
+            "default": true
+        }
+    ]
+}

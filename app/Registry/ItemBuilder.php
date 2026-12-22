@@ -118,6 +118,7 @@ final readonly class ItemBuilder
             'type' => 'registry:theme',
             'title' => "{$registry->title} tokens",
             'description' => "Primitive and semantic design tokens shared by every {$registry->namespace} item.",
+            'dependencies' => $registry->dependencies,
             'registryDependencies' => array_values(array_diff(
                 $this->dependencies->tokenDependencies($registry),
                 ["{$registry->namespace}/".self::TOKENS],
@@ -135,6 +136,7 @@ final readonly class ItemBuilder
             'type' => 'registry:theme',
             'title' => $preset->title,
             'description' => $preset->description,
+            'dependencies' => $preset->dependencies,
             'registryDependencies' => $this->dependencies->tokenDependencies($registry),
         ]) + ['cssVars' => CssVariables::fromPreset($preset, $this->registries->visibleTokens($registry))->toArray() ?: new stdClass];
     }

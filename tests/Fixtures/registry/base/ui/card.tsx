@@ -8,7 +8,7 @@ export function Card({ children }: { children: ReactNode }) {
     const isWide = useMedia();
 
     return (
-        <div className="rounded-md bg-background shadow-raised">
+        <div className="shadow-raised rounded-md bg-background">
             {children}
             {isWide && (
                 <Button>

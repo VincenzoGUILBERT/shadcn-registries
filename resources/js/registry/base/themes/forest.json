@@ -2,6 +2,7 @@
     "name": "forest",
     "title": "Forest",
     "description": "Green actions on sage greys, serif headings and generous but quiet shadows.",
+    "dependencies": ["@fontsource-variable/source-serif-4"],
     "tokens": {
         "background": { "light": "var(--sage-50)", "dark": "var(--sage-950)" },
         "foreground": { "light": "var(--sage-950)", "dark": "var(--sage-50)" },

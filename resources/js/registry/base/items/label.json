@@ -1,0 +1,27 @@
+{
+    "name": "label",
+    "type": "registry:ui",
+    "title": "Label",
+    "description": "Caption tied to a form control; dims along with a disabled one.",
+    "category": "forms",
+    "tokens": {},
+    "controls": [
+        {
+            "prop": "children",
+            "label": "Text",
+            "type": "text",
+            "default": "Workspace name"
+        },
+        {
+            "prop": "required",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "disabled",
+            "label": "Control disabled",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

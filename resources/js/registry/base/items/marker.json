@@ -1,0 +1,27 @@
+{
+    "name": "marker",
+    "type": "registry:ui",
+    "title": "Marker",
+    "description": "Muted line of context between chat turns: a date, an event or a status.",
+    "category": "ai",
+    "tokens": {},
+    "controls": [
+        {
+            "prop": "variant",
+            "type": "select",
+            "options": ["default", "separator", "border"],
+            "default": "default"
+        },
+        {
+            "prop": "children",
+            "label": "Text",
+            "type": "text",
+            "default": "Ada invited Grace to the thread"
+        },
+        {
+            "prop": "icon",
+            "type": "boolean",
+            "default": true
+        }
+    ]
+}

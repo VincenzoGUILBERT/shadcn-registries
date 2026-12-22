@@ -1,0 +1,48 @@
+{
+    "name": "message",
+    "type": "registry:ui",
+    "title": "Message",
+    "description": "Layout of a chat turn: avatar, author, content and metadata, aligned to either side.",
+    "category": "ai",
+    "tokens": {
+        "message-avatar-radius": {
+            "type": "radius",
+            "value": "calc(infinity * var(--spacing))",
+            "description": "Mask around the avatar. Fully round by default."
+        },
+        "message-avatar-background": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Fill behind the avatar while it loads."
+        }
+    },
+    "controls": [
+        {
+            "prop": "align",
+            "type": "select",
+            "options": ["start", "end"],
+            "default": "start"
+        },
+        {
+            "prop": "author",
+            "type": "text",
+            "default": "Ada Lovelace"
+        },
+        {
+            "prop": "children",
+            "label": "Text",
+            "type": "text",
+            "default": "The staging build is green. Shall I promote it to production?"
+        },
+        {
+            "prop": "avatar",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "footer",
+            "type": "boolean",
+            "default": true
+        }
+    ]
+}

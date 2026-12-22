@@ -1,0 +1,61 @@
+{
+    "name": "chart",
+    "type": "registry:ui",
+    "title": "Chart",
+    "description": "Theme-aware container, tooltip and legend for Recharts, coloured by a config object.",
+    "category": "data-display",
+    "tokens": {
+        "chart-tooltip-background": {
+            "type": "color",
+            "value": "var(--background)",
+            "description": "Fill of the tooltip."
+        },
+        "chart-tooltip-border": {
+            "type": "color",
+            "value": "color-mix(in oklab, var(--border) 50%, transparent)",
+            "description": "Border of the tooltip."
+        },
+        "chart-tooltip-radius": {
+            "type": "radius",
+            "value": "var(--radius-lg)",
+            "description": "Corners of the tooltip."
+        },
+        "chart-tooltip-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-xl)",
+            "description": "Elevation of the tooltip."
+        }
+    },
+    "controls": [
+        {
+            "prop": "type",
+            "label": "Chart type",
+            "type": "select",
+            "options": ["bar", "line", "area"],
+            "default": "bar"
+        },
+        {
+            "prop": "indicator",
+            "label": "Tooltip indicator",
+            "type": "select",
+            "options": ["dot", "line", "dashed"],
+            "default": "dot"
+        },
+        {
+            "prop": "legend",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "grid",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "hideLabel",
+            "label": "Hide tooltip label",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

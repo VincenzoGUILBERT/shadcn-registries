@@ -1,0 +1,62 @@
+{
+    "name": "navigation-menu",
+    "type": "registry:ui",
+    "title": "Navigation menu",
+    "description": "Site navigation whose entries open rich panels that morph from one to the next.",
+    "category": "navigation",
+    "tokens": {
+        "navigation-menu-trigger-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of top-level triggers and links."
+        },
+        "navigation-menu-link-radius": {
+            "type": "radius",
+            "value": "var(--radius-sm)",
+            "description": "Corners of links inside a panel."
+        },
+        "navigation-menu-popup-radius": {
+            "type": "radius",
+            "value": "var(--radius-lg)",
+            "description": "Corners of the panel."
+        },
+        "navigation-menu-popup-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-sm)",
+            "description": "Elevation of the panel."
+        },
+        "navigation-menu-popup-ring": {
+            "type": "color",
+            "value": "var(--surface-border)",
+            "description": "Hairline around the panel."
+        },
+        "navigation-menu-duration": {
+            "type": "duration",
+            "value": "var(--duration-slower)",
+            "description": "Resize, move and cross-fade of the panel."
+        }
+    },
+    "controls": [
+        {
+            "prop": "align",
+            "type": "select",
+            "options": ["start", "center", "end"],
+            "default": "start"
+        },
+        {
+            "prop": "orientation",
+            "type": "select",
+            "options": ["horizontal", "vertical"],
+            "default": "horizontal"
+        },
+        {
+            "prop": "delay",
+            "label": "Open delay",
+            "type": "number",
+            "default": 50,
+            "min": 0,
+            "max": 1000,
+            "step": 50
+        }
+    ]
+}

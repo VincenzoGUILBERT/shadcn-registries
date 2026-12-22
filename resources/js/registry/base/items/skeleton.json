@@ -1,0 +1,35 @@
+{
+    "name": "skeleton",
+    "type": "registry:ui",
+    "title": "Skeleton",
+    "description": "Pulsing placeholder that holds the shape of content while it loads.",
+    "category": "feedback",
+    "tokens": {
+        "skeleton-background": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Fill of the placeholder."
+        },
+        "skeleton-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of the placeholder."
+        }
+    },
+    "controls": [
+        {
+            "prop": "lines",
+            "label": "Text lines",
+            "type": "number",
+            "default": 3,
+            "min": 1,
+            "max": 6,
+            "step": 1
+        },
+        {
+            "prop": "avatar",
+            "type": "boolean",
+            "default": true
+        }
+    ]
+}

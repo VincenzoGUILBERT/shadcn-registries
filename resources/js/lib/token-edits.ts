@@ -1,6 +1,6 @@
 import { createStore } from '@/lib/store';
 import { themeStore } from '@/lib/theme';
-import { sameValues, tokenValues, valueFor } from '@/lib/tokens';
+import { isValidValue, sameValues, tokenValues, valueFor } from '@/lib/tokens';
 import type { TokenValues } from '@/lib/tokens';
 import type { Token, TokenChange } from '@/types/registry';
 
@@ -43,7 +43,8 @@ function applyEdits() {
         if (css === valueFor(tokenValues(token), mode)) {
             style.removeProperty(`--${name}`);
             applied.delete(name);
-        } else {
+        } else if (isValidValue(token.type, css)) {
+            // While a value is half typed, the last valid one stays on screen.
             style.setProperty(`--${name}`, css);
             applied.add(name);
         }

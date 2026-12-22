@@ -1,0 +1,116 @@
+{
+    "name": "questionnaire",
+    "type": "registry:ui",
+    "title": "Questionnaire",
+    "description": "Steps through questions one at a time, with single and multiple choice, free text, shortcuts and validation.",
+    "category": "ai",
+    "tokens": {
+        "questionnaire-choice-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of a choice."
+        },
+        "questionnaire-choice-background": {
+            "type": "color",
+            "light": "transparent",
+            "dark": "color-mix(in oklab, var(--input) 20%, transparent)",
+            "description": "Fill of a choice."
+        },
+        "questionnaire-choice-background-hover": {
+            "type": "color",
+            "value": "color-mix(in oklab, var(--muted) 50%, transparent)",
+            "description": "Fill of a choice on hover."
+        },
+        "questionnaire-choice-background-checked": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Fill of the selected choice."
+        },
+        "questionnaire-choice-border": {
+            "type": "color",
+            "value": "var(--input)",
+            "description": "Border of a choice and of its indicator."
+        },
+        "questionnaire-choice-border-checked": {
+            "type": "color",
+            "value": "color-mix(in oklab, var(--primary) 40%, transparent)",
+            "description": "Border of the selected choice."
+        },
+        "questionnaire-choice-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-xs)",
+            "description": "Elevation of a choice."
+        },
+        "questionnaire-indicator-radius": {
+            "type": "radius",
+            "value": "var(--radius-indicator)",
+            "description": "Corners of the check box; radio indicators stay round."
+        },
+        "questionnaire-indicator-background": {
+            "type": "color",
+            "value": "var(--control)",
+            "description": "Fill of an empty indicator."
+        },
+        "questionnaire-indicator-background-checked": {
+            "type": "color",
+            "value": "var(--primary)",
+            "description": "Fill and border of a checked indicator."
+        },
+        "questionnaire-indicator-foreground-checked": {
+            "type": "color",
+            "value": "var(--primary-foreground)",
+            "description": "Dot or check mark."
+        },
+        "questionnaire-input-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of the text field."
+        },
+        "questionnaire-input-background": {
+            "type": "color",
+            "value": "var(--control)",
+            "description": "Fill of the text field."
+        },
+        "questionnaire-input-border": {
+            "type": "color",
+            "value": "var(--input)",
+            "description": "Border of the text field."
+        },
+        "questionnaire-input-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-xs)",
+            "description": "Elevation of the text field."
+        }
+    },
+    "controls": [
+        {
+            "prop": "shortcuts",
+            "type": "select",
+            "options": ["none", "letters", "numbers"],
+            "default": "none"
+        },
+        {
+            "prop": "title",
+            "label": "Question",
+            "type": "text",
+            "default": "How will you use this registry?"
+        },
+        {
+            "prop": "multiple",
+            "label": "Multiple choice",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "descriptions",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "disabled",
+            "label": "Disable one choice",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

@@ -1,0 +1,77 @@
+{
+    "name": "menubar",
+    "type": "registry:ui",
+    "title": "Menubar",
+    "description": "Persistent row of menus, as in a desktop application.",
+    "category": "navigation",
+    "tokens": {
+        "menubar-background": {
+            "type": "color",
+            "value": "transparent",
+            "description": "Fill of the bar."
+        },
+        "menubar-border": {
+            "type": "color",
+            "value": "var(--border)",
+            "description": "Border of the bar."
+        },
+        "menubar-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of the bar."
+        },
+        "menubar-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-xs)",
+            "description": "Elevation of the bar."
+        },
+        "menubar-trigger-radius": {
+            "type": "radius",
+            "value": "var(--radius-sm)",
+            "description": "Corners of a hovered or open top-level entry."
+        },
+        "menubar-popup-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of the menu."
+        },
+        "menubar-popup-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-md)",
+            "description": "Elevation of the menu."
+        },
+        "menubar-popup-ring": {
+            "type": "color",
+            "value": "var(--surface-border)",
+            "description": "Hairline around the menu."
+        },
+        "menubar-sub-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-lg)",
+            "description": "Elevation of submenus."
+        },
+        "menubar-item-radius": {
+            "type": "radius",
+            "value": "var(--radius-sm)",
+            "description": "Corners of a highlighted item."
+        }
+    },
+    "controls": [
+        {
+            "prop": "shortcuts",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "disabled",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "loopFocus",
+            "label": "Loop focus",
+            "type": "boolean",
+            "default": true
+        }
+    ]
+}

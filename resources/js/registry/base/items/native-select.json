@@ -1,0 +1,53 @@
+{
+    "name": "native-select",
+    "type": "registry:ui",
+    "title": "Native select",
+    "description": "Browser select in the look of the other fields. Uses the platform picker on mobile.",
+    "category": "forms",
+    "tokens": {
+        "native-select-background": {
+            "type": "color",
+            "value": "var(--control)",
+            "description": "Fill of the field."
+        },
+        "native-select-background-hover": {
+            "type": "color",
+            "light": "var(--control)",
+            "dark": "var(--control-hover)",
+            "description": "Fill of the field on hover."
+        },
+        "native-select-border": {
+            "type": "color",
+            "value": "var(--input)",
+            "description": "Border at rest."
+        },
+        "native-select-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of the field."
+        },
+        "native-select-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-xs)",
+            "description": "Elevation of the field."
+        }
+    },
+    "controls": [
+        {
+            "prop": "size",
+            "type": "select",
+            "options": ["sm", "default"],
+            "default": "default"
+        },
+        {
+            "prop": "disabled",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "invalid",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

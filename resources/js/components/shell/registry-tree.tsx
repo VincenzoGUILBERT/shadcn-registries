@@ -73,7 +73,7 @@ function buildNodes(
 
         const groups = Object.entries(
             Object.groupBy(items, (item) => item.category),
-        );
+        ).sort(([a], [b]) => a.localeCompare(b));
 
         const categories = groups.flatMap(([category, entries = []]) => {
             const id = `${registryId}#${category}`;
@@ -155,7 +155,7 @@ function NodeContent({
             </span>
             <span className="ml-auto flex shrink-0 items-center gap-2 pr-2">
                 {node.count !== undefined && (
-                    <span className="text-muted-foreground/70 tabular-nums">
+                    <span className="tabular-nums opacity-60">
                         {node.count}
                     </span>
                 )}

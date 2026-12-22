@@ -10,6 +10,7 @@ final readonly class Registry
      * @param  string  $path  absolute directory
      * @param  list<string>  $extends
      * @param  list<string>  $categories
+     * @param  list<string>  $dependencies  npm packages the shared tokens rely on, such as fonts
      * @param  array<string, Item>  $items  keyed and sorted by name
      * @param  list<Token>  $tokens  tier 1 and tier 2 tokens
      * @param  list<Preset>  $presets
@@ -23,6 +24,7 @@ final readonly class Registry
         public array $extends,
         public string $prefix,
         public array $categories,
+        public array $dependencies,
         public array $items,
         public array $tokens,
         public array $presets,

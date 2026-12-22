@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { MousePointerClickIcon, SplitIcon, Undo2Icon } from 'lucide-react';
+import { MousePointerClickIcon, Undo2Icon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { CopyButton } from '@/components/common/copy-button';
@@ -10,7 +10,7 @@ import { TokenGlyph, TokenSpecimen } from '@/components/tokens/token-preview';
 import { ValueField } from '@/components/tokens/value-field';
 import type { ColorMode } from '@/lib/theme';
 import { revertTokenEdit, setTokenEdit } from '@/lib/token-edits';
-import { valueFor } from '@/lib/tokens';
+import { countLabel } from '@/lib/tokens';
 import type { TokenResolver, TokenSlot, TokenValues } from '@/lib/tokens';
 import { urls } from '@/lib/urls';
 import { Button } from '@/registry/base/ui/button';
@@ -80,13 +80,6 @@ export function TokenDetail({
     const update = (patch: Partial<TokenValues>) =>
         setTokenEdit(token, { ...values, ...patch });
 
-    const toggleSplit = () =>
-        update(
-            values.value === null
-                ? { value: valueFor(values, mode), light: null, dark: null }
-                : { value: null, light: values.value, dark: values.value },
-        );
-
     return (
         <div className="h-full scrollbar-thin overflow-y-auto">
             <header className="grid gap-1 px-3 py-3">
@@ -126,30 +119,16 @@ export function TokenDetail({
             <Section
                 title="Value"
                 action={
-                    <span className="flex items-center gap-1">
-                        {token.tier === 'semantic' && (
-                            <Button
-                                variant="ghost"
-                                size="xs"
-                                onClick={toggleSplit}
-                            >
-                                <SplitIcon data-icon="inline-start" />
-                                {values.value === null
-                                    ? 'Use one value'
-                                    : 'Split by mode'}
-                            </Button>
-                        )}
-                        {isEdited && (
-                            <Button
-                                variant="ghost"
-                                size="xs"
-                                onClick={() => revertTokenEdit(token.name)}
-                            >
-                                <Undo2Icon data-icon="inline-start" />
-                                Revert
-                            </Button>
-                        )}
-                    </span>
+                    isEdited && (
+                        <Button
+                            variant="ghost"
+                            size="xs"
+                            onClick={() => revertTokenEdit(token.name)}
+                        >
+                            <Undo2Icon data-icon="inline-start" />
+                            Revert
+                        </Button>
+                    )
                 }
             >
                 {slots.map((slot) => (
@@ -193,7 +172,11 @@ export function TokenDetail({
                 />
             </Section>
             <Section
-                title={`Referenced by ${token.referencedBy.length} tokens`}
+                title={countLabel(
+                    'Referenced by',
+                    token.referencedBy.length,
+                    'token',
+                )}
             >
                 <TokenNameList
                     names={token.referencedBy}
@@ -202,7 +185,9 @@ export function TokenDetail({
                     onSelect={onSelect}
                 />
             </Section>
-            <Section title={`Used by ${token.usedBy.length} components`}>
+            <Section
+                title={countLabel('Used by', token.usedBy.length, 'component')}
+            >
                 <UsedByList items={token.usedBy} />
             </Section>
         </div>

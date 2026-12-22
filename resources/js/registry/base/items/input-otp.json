@@ -1,0 +1,62 @@
+{
+    "name": "input-otp",
+    "type": "registry:ui",
+    "title": "Input OTP",
+    "description": "One-time code entry split into slots, with paste and autofill support.",
+    "category": "forms",
+    "tokens": {
+        "input-otp-background": {
+            "type": "color",
+            "value": "var(--control)",
+            "description": "Fill of a slot."
+        },
+        "input-otp-border": {
+            "type": "color",
+            "value": "var(--input)",
+            "description": "Border at rest."
+        },
+        "input-otp-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-xs)",
+            "description": "Elevation of a slot."
+        },
+        "input-otp-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Outer corners of a group of slots."
+        }
+    },
+    "controls": [
+        {
+            "prop": "pattern",
+            "label": "Allowed characters",
+            "type": "select",
+            "options": ["digits", "alphanumeric"],
+            "default": "digits"
+        },
+        {
+            "prop": "maxLength",
+            "label": "Length",
+            "type": "number",
+            "default": 6,
+            "min": 4,
+            "max": 8,
+            "step": 2
+        },
+        {
+            "prop": "separator",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "disabled",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "invalid",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

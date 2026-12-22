@@ -1,0 +1,68 @@
+{
+    "name": "command",
+    "type": "registry:ui",
+    "title": "Command",
+    "description": "Filterable list of commands driven from the keyboard, inline or as a command palette.",
+    "category": "navigation",
+    "tokens": {
+        "command-radius": {
+            "type": "radius",
+            "value": "var(--radius-xl)",
+            "description": "Corners of the palette."
+        },
+        "command-input-background": {
+            "type": "color",
+            "value": "color-mix(in oklab, var(--input) 30%, transparent)",
+            "description": "Fill of the search field."
+        },
+        "command-input-border": {
+            "type": "color",
+            "value": "color-mix(in oklab, var(--input) 30%, transparent)",
+            "description": "Border of the search field at rest."
+        },
+        "command-input-radius": {
+            "type": "radius",
+            "value": "var(--radius-lg)",
+            "description": "Corners of the search field."
+        },
+        "command-item-radius": {
+            "type": "radius",
+            "value": "var(--radius-sm)",
+            "description": "Corners of the selected item."
+        },
+        "command-dialog-item-radius": {
+            "type": "radius",
+            "value": "var(--radius-lg)",
+            "description": "Corners of the selected item inside a dialog."
+        }
+    },
+    "controls": [
+        {
+            "prop": "placeholder",
+            "type": "text",
+            "default": "Type a command or search"
+        },
+        {
+            "prop": "empty",
+            "label": "Empty message",
+            "type": "text",
+            "default": "No results found."
+        },
+        {
+            "prop": "icons",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "shortcuts",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "loop",
+            "label": "Loop selection",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

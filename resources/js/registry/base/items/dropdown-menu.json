@@ -1,0 +1,73 @@
+{
+    "name": "dropdown-menu",
+    "type": "registry:ui",
+    "title": "Dropdown menu",
+    "description": "List of actions or options opened from a button, with groups, submenus, checkboxes and radios.",
+    "category": "overlays",
+    "tokens": {
+        "dropdown-menu-popup-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of the menu."
+        },
+        "dropdown-menu-popup-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-md)",
+            "description": "Elevation of the menu."
+        },
+        "dropdown-menu-popup-ring": {
+            "type": "color",
+            "value": "var(--surface-border)",
+            "description": "Hairline around the menu."
+        },
+        "dropdown-menu-sub-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-lg)",
+            "description": "Elevation of submenus."
+        },
+        "dropdown-menu-item-radius": {
+            "type": "radius",
+            "value": "var(--radius-sm)",
+            "description": "Corners of a highlighted item."
+        }
+    },
+    "controls": [
+        {
+            "prop": "side",
+            "type": "select",
+            "options": ["top", "right", "bottom", "left"],
+            "default": "bottom"
+        },
+        {
+            "prop": "align",
+            "type": "select",
+            "options": ["start", "center", "end"],
+            "default": "start"
+        },
+        {
+            "prop": "sideOffset",
+            "label": "Side offset",
+            "type": "number",
+            "default": 4,
+            "min": 0,
+            "max": 24,
+            "step": 1
+        },
+        {
+            "prop": "icons",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "shortcuts",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "disabled",
+            "label": "Disable an item",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

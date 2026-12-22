@@ -1,0 +1,59 @@
+{
+    "name": "radio-group",
+    "type": "registry:ui",
+    "title": "Radio Group",
+    "description": "Picks exactly one option from a short, fully visible list.",
+    "category": "forms",
+    "tokens": {
+        "radio-group-item-background": {
+            "type": "color",
+            "value": "var(--control)",
+            "description": "Fill of an unselected radio."
+        },
+        "radio-group-item-background-checked": {
+            "type": "color",
+            "value": "var(--primary)",
+            "description": "Fill of the selected radio."
+        },
+        "radio-group-item-border": {
+            "type": "color",
+            "value": "var(--input)",
+            "description": "Border of an unselected radio."
+        },
+        "radio-group-item-border-checked": {
+            "type": "color",
+            "value": "var(--primary)",
+            "description": "Border of the selected radio."
+        },
+        "radio-group-indicator-background": {
+            "type": "color",
+            "value": "var(--primary-foreground)",
+            "description": "Dot inside the selected radio."
+        }
+    },
+    "controls": [
+        {
+            "prop": "defaultValue",
+            "label": "Selected",
+            "type": "select",
+            "options": ["comfortable", "default", "compact"],
+            "default": "default"
+        },
+        {
+            "prop": "orientation",
+            "type": "select",
+            "options": ["vertical", "horizontal"],
+            "default": "vertical"
+        },
+        {
+            "prop": "disabled",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "invalid",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

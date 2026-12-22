@@ -1,0 +1,27 @@
+{
+    "name": "collapsible",
+    "type": "registry:ui",
+    "title": "Collapsible",
+    "description": "Unstyled trigger and panel pair for showing or hiding one block of content.",
+    "category": "layout",
+    "tokens": {},
+    "controls": [
+        {
+            "prop": "title",
+            "label": "Title",
+            "type": "text",
+            "default": "3 files changed"
+        },
+        {
+            "prop": "defaultOpen",
+            "label": "Open initially",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "disabled",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

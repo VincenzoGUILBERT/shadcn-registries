@@ -1,0 +1,27 @@
+{
+    "name": "separator",
+    "type": "registry:ui",
+    "title": "Separator",
+    "description": "Thin rule between groups of content, horizontal or vertical.",
+    "category": "layout",
+    "tokens": {
+        "separator-background": {
+            "type": "color",
+            "value": "var(--border)",
+            "description": "Colour of the rule."
+        },
+        "separator-size": {
+            "type": "dimension",
+            "value": "var(--border-width)",
+            "description": "Thickness of the rule."
+        }
+    },
+    "controls": [
+        {
+            "prop": "orientation",
+            "type": "select",
+            "options": ["horizontal", "vertical"],
+            "default": "horizontal"
+        }
+    ]
+}

@@ -1,0 +1,82 @@
+{
+    "name": "tabs",
+    "type": "registry:ui",
+    "title": "Tabs",
+    "description": "Switches between panels that share the same place, with a segmented or an underlined list.",
+    "category": "navigation",
+    "tokens": {
+        "tabs-list-background": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Track behind the triggers of the default variant."
+        },
+        "tabs-list-radius": {
+            "type": "radius",
+            "value": "var(--radius-lg)",
+            "description": "Corners of the track."
+        },
+        "tabs-trigger-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of a trigger."
+        },
+        "tabs-trigger-foreground": {
+            "type": "color",
+            "light": "color-mix(in oklab, var(--foreground) 60%, transparent)",
+            "dark": "var(--muted-foreground)",
+            "description": "Label of an inactive trigger."
+        },
+        "tabs-trigger-foreground-active": {
+            "type": "color",
+            "value": "var(--foreground)",
+            "description": "Label of the active trigger."
+        },
+        "tabs-trigger-background-active": {
+            "type": "color",
+            "light": "var(--background)",
+            "dark": "var(--control)",
+            "description": "Fill of the active trigger in the default variant."
+        },
+        "tabs-trigger-border-active": {
+            "type": "color",
+            "light": "transparent",
+            "dark": "var(--input)",
+            "description": "Border of the active trigger in the default variant."
+        },
+        "tabs-trigger-shadow-active": {
+            "type": "shadow",
+            "value": "var(--shadow-sm)",
+            "description": "Elevation of the active trigger in the default variant."
+        },
+        "tabs-indicator-background": {
+            "type": "color",
+            "value": "var(--foreground)",
+            "description": "Line under, or beside, the active trigger of the line variant."
+        }
+    },
+    "controls": [
+        {
+            "prop": "variant",
+            "type": "select",
+            "options": ["default", "line"],
+            "default": "default"
+        },
+        {
+            "prop": "orientation",
+            "type": "select",
+            "options": ["horizontal", "vertical"],
+            "default": "horizontal"
+        },
+        {
+            "prop": "icons",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "disabled",
+            "label": "Disable last tab",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

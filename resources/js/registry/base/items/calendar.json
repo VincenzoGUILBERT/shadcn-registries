@@ -1,0 +1,90 @@
+{
+    "name": "calendar",
+    "type": "registry:ui",
+    "title": "Calendar",
+    "description": "Month grid for picking a day, several days or a date range.",
+    "category": "forms",
+    "tokens": {
+        "calendar-background": {
+            "type": "color",
+            "value": "var(--background)",
+            "description": "Surface; transparent inside cards and popovers."
+        },
+        "calendar-cell-size": {
+            "type": "dimension",
+            "value": "calc(var(--spacing) * 8)",
+            "description": "Side of a day cell and of the navigation buttons."
+        },
+        "calendar-cell-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of a day cell and of the ends of a range."
+        },
+        "calendar-day-background-selected": {
+            "type": "color",
+            "value": "var(--primary)",
+            "description": "Fill of the selected day and of both ends of a range."
+        },
+        "calendar-day-foreground-selected": {
+            "type": "color",
+            "value": "var(--primary-foreground)",
+            "description": "Number of the selected day and of both ends of a range."
+        },
+        "calendar-range-background": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Band between the ends of a range."
+        },
+        "calendar-today-background": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Fill of the current day."
+        }
+    },
+    "controls": [
+        {
+            "prop": "mode",
+            "type": "select",
+            "options": ["single", "multiple", "range"],
+            "default": "single"
+        },
+        {
+            "prop": "captionLayout",
+            "label": "Caption",
+            "type": "select",
+            "options": [
+                "label",
+                "dropdown",
+                "dropdown-months",
+                "dropdown-years"
+            ],
+            "default": "label"
+        },
+        {
+            "prop": "numberOfMonths",
+            "label": "Months",
+            "type": "number",
+            "default": 1,
+            "min": 1,
+            "max": 2,
+            "step": 1
+        },
+        {
+            "prop": "showOutsideDays",
+            "label": "Outside days",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "showWeekNumber",
+            "label": "Week numbers",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "disabled",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

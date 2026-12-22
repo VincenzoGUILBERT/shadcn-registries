@@ -1,0 +1,46 @@
+{
+    "name": "textarea",
+    "type": "registry:ui",
+    "title": "Textarea",
+    "description": "Multi-line text field that grows with its content.",
+    "category": "forms",
+    "tokens": {
+        "textarea-background": {
+            "type": "color",
+            "value": "var(--control)",
+            "description": "Fill of the field."
+        },
+        "textarea-border": {
+            "type": "color",
+            "value": "var(--input)",
+            "description": "Border at rest."
+        },
+        "textarea-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of the field."
+        },
+        "textarea-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-xs)",
+            "description": "Elevation of the field."
+        }
+    },
+    "controls": [
+        {
+            "prop": "placeholder",
+            "type": "text",
+            "default": "Describe what changed in this release"
+        },
+        {
+            "prop": "disabled",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "invalid",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

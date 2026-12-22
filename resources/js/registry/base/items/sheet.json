@@ -1,0 +1,73 @@
+{
+    "name": "sheet",
+    "type": "registry:ui",
+    "title": "Sheet",
+    "description": "Modal panel that slides in from an edge of the screen, for side tasks that keep the page in context.",
+    "category": "overlays",
+    "tokens": {
+        "sheet-overlay-background": {
+            "type": "color",
+            "value": "var(--overlay)",
+            "description": "Scrim behind the sheet."
+        },
+        "sheet-overlay-blur": {
+            "type": "blur",
+            "value": "var(--overlay-blur)",
+            "description": "Backdrop blur of the scrim."
+        },
+        "sheet-background": {
+            "type": "color",
+            "value": "var(--popover)",
+            "description": "Surface of the sheet."
+        },
+        "sheet-foreground": {
+            "type": "color",
+            "value": "var(--popover-foreground)",
+            "description": "Text inside the sheet."
+        },
+        "sheet-border": {
+            "type": "color",
+            "value": "var(--border)",
+            "description": "Edge between the sheet and the page."
+        },
+        "sheet-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-lg)",
+            "description": "Elevation of the sheet."
+        },
+        "sheet-duration": {
+            "type": "duration",
+            "value": "var(--duration-normal)",
+            "description": "Slide of the sheet when it opens and closes."
+        }
+    },
+    "controls": [
+        {
+            "prop": "side",
+            "type": "select",
+            "options": ["top", "right", "bottom", "left"],
+            "default": "right"
+        },
+        {
+            "prop": "title",
+            "type": "text",
+            "default": "Edit profile"
+        },
+        {
+            "prop": "description",
+            "type": "text",
+            "default": "Your name and handle are visible to everyone in the workspace."
+        },
+        {
+            "prop": "showCloseButton",
+            "label": "Close button",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "footer",
+            "type": "boolean",
+            "default": true
+        }
+    ]
+}

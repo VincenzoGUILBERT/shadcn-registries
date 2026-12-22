@@ -89,7 +89,11 @@ export function AppShell({ children }: { children: ReactNode }) {
                     open={sheetOpen && !isWide}
                     onOpenChange={(open) => setSheetOpen(open)}
                 >
-                    <SheetContent side="left" className="w-72 gap-0 p-0">
+                    <SheetContent
+                        side="left"
+                        className="gap-0 p-0 data-[side=left]:w-72"
+                        showCloseButton={false}
+                    >
                         <SheetHeader className="sr-only">
                             <SheetTitle>Navigation</SheetTitle>
                             <SheetDescription>

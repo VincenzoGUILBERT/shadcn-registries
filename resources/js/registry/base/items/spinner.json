@@ -1,0 +1,29 @@
+{
+    "name": "spinner",
+    "type": "registry:ui",
+    "title": "Spinner",
+    "description": "Rotating icon that announces work in progress of unknown length.",
+    "category": "feedback",
+    "tokens": {},
+    "controls": [
+        {
+            "prop": "size",
+            "type": "select",
+            "options": ["xs", "sm", "default", "lg"],
+            "default": "default"
+        },
+        {
+            "prop": "tone",
+            "label": "Colour",
+            "type": "select",
+            "options": ["current", "muted", "primary", "destructive"],
+            "default": "current"
+        },
+        {
+            "prop": "label",
+            "label": "Accessible label",
+            "type": "text",
+            "default": "Loading projects"
+        }
+    ]
+}

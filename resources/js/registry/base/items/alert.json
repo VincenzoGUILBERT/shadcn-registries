@@ -1,0 +1,72 @@
+{
+    "name": "alert",
+    "type": "registry:ui",
+    "title": "Alert",
+    "description": "Inline callout that surfaces a message next to the content it concerns, with an optional icon and action.",
+    "category": "feedback",
+    "tokens": {
+        "alert-radius": {
+            "type": "radius",
+            "value": "var(--radius-lg)",
+            "description": "Corners of the alert."
+        },
+        "alert-default-background": {
+            "type": "color",
+            "value": "var(--card)",
+            "description": "Fill of the default variant."
+        },
+        "alert-default-foreground": {
+            "type": "color",
+            "value": "var(--card-foreground)",
+            "description": "Icon and title of the default variant."
+        },
+        "alert-default-border": {
+            "type": "color",
+            "value": "var(--border)",
+            "description": "Border of the default variant."
+        },
+        "alert-destructive-background": {
+            "type": "color",
+            "value": "var(--card)",
+            "description": "Fill of the destructive variant."
+        },
+        "alert-destructive-foreground": {
+            "type": "color",
+            "value": "var(--destructive)",
+            "description": "Icon, title and description of the destructive variant."
+        },
+        "alert-destructive-border": {
+            "type": "color",
+            "value": "var(--border)",
+            "description": "Border of the destructive variant."
+        }
+    },
+    "controls": [
+        {
+            "prop": "variant",
+            "type": "select",
+            "options": ["default", "destructive"],
+            "default": "default"
+        },
+        {
+            "prop": "title",
+            "type": "text",
+            "default": "Preview deployment is ready"
+        },
+        {
+            "prop": "description",
+            "type": "text",
+            "default": "The build finished in 42 seconds and passed every check."
+        },
+        {
+            "prop": "icon",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "action",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

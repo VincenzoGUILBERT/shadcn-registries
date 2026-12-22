@@ -1,0 +1,45 @@
+{
+    "name": "progress",
+    "type": "registry:ui",
+    "title": "Progress",
+    "description": "Shows how far a task has advanced, or that it is still running.",
+    "category": "feedback",
+    "tokens": {
+        "progress-track-background": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Unfilled part of the bar."
+        },
+        "progress-indicator-background": {
+            "type": "color",
+            "value": "var(--primary)",
+            "description": "Filled part of the bar."
+        },
+        "progress-radius": {
+            "type": "radius",
+            "value": "var(--radius-4xl)",
+            "description": "Corners of the bar."
+        }
+    },
+    "controls": [
+        {
+            "prop": "label",
+            "type": "text",
+            "default": "Uploading assets"
+        },
+        {
+            "prop": "value",
+            "type": "number",
+            "default": 64,
+            "min": 0,
+            "max": 100,
+            "step": 1
+        },
+        {
+            "prop": "showValue",
+            "label": "Value",
+            "type": "boolean",
+            "default": true
+        }
+    ]
+}

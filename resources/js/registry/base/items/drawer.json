@@ -1,0 +1,114 @@
+{
+    "name": "drawer",
+    "type": "registry:ui",
+    "title": "Drawer",
+    "description": "Panel attached to a screen edge that can be dragged, snapped to heights, nested and swiped away.",
+    "category": "overlays",
+    "tokens": {
+        "drawer-overlay-background": {
+            "type": "color",
+            "value": "var(--overlay)",
+            "description": "Scrim behind the drawer."
+        },
+        "drawer-overlay-blur": {
+            "type": "blur",
+            "value": "var(--overlay-blur)",
+            "description": "Backdrop blur of the scrim."
+        },
+        "drawer-background": {
+            "type": "color",
+            "value": "var(--popover)",
+            "description": "Surface of the drawer."
+        },
+        "drawer-foreground": {
+            "type": "color",
+            "value": "var(--popover-foreground)",
+            "description": "Text inside the drawer."
+        },
+        "drawer-border": {
+            "type": "color",
+            "value": "var(--border)",
+            "description": "Edge between the drawer and the page."
+        },
+        "drawer-handle-background": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Swipe handle."
+        },
+        "drawer-radius": {
+            "type": "radius",
+            "value": "var(--radius-xl)",
+            "description": "Corners on the side facing the page."
+        },
+        "drawer-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-none)",
+            "description": "Elevation; flat by default, the scrim does the separation."
+        },
+        "drawer-duration": {
+            "type": "duration",
+            "value": "var(--duration-slowest)",
+            "description": "Slide of the drawer and fade of its scrim. A fast swipe shortens the exit."
+        },
+        "drawer-width": {
+            "type": "dimension",
+            "value": "calc(var(--spacing) * 96)",
+            "description": "Width of left and right drawers from the sm breakpoint up."
+        },
+        "drawer-viewport-gap": {
+            "type": "dimension",
+            "value": "calc(var(--spacing) * 24)",
+            "description": "Page left visible beyond a top or bottom drawer at its tallest."
+        },
+        "drawer-inset": {
+            "type": "dimension",
+            "value": "calc(var(--spacing) * 0)",
+            "description": "Margin between the drawer and the screen edges. Raise it for a floating drawer."
+        },
+        "drawer-peek": {
+            "type": "dimension",
+            "value": "calc(var(--spacing) * 4)",
+            "description": "How far a drawer shows behind the one nested on top of it."
+        },
+        "drawer-bleed": {
+            "type": "dimension",
+            "value": "calc(var(--spacing) * 12)",
+            "description": "Extra surface past the screen edge, revealed when the drawer is overdragged."
+        },
+        "drawer-bleed-background": {
+            "type": "color",
+            "value": "var(--drawer-background)",
+            "description": "Fill of the bleed area. Make it transparent for a floating drawer."
+        }
+    },
+    "controls": [
+        {
+            "prop": "swipeDirection",
+            "label": "Swipe direction",
+            "type": "select",
+            "options": ["down", "up", "left", "right"],
+            "default": "down"
+        },
+        {
+            "prop": "title",
+            "type": "text",
+            "default": "Move goal"
+        },
+        {
+            "prop": "description",
+            "type": "text",
+            "default": "Set your daily activity goal."
+        },
+        {
+            "prop": "showSwipeHandle",
+            "label": "Swipe handle",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "modal",
+            "type": "boolean",
+            "default": true
+        }
+    ]
+}

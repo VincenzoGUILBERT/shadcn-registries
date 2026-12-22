@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Registry\Lint;
 
+use App\Registry\Source\StringLiteral;
+
 /**
  * Finds hard-coded design values in CSS text.
  *
@@ -50,19 +52,32 @@ final readonly class LiteralDetector
     }
 
     /**
-     * Hexadecimal and functional colours. Functions built on a token (`rgb(from var(--x) …)`) are fine.
+     * Hexadecimal and functional colours. Functions are fine as long as every channel comes from
+     * a token: `rgb(from var(--x) r g b / 50%)` is, `oklch(from var(--x) 0.9 c h)` is not.
      *
      * @return list<Literal>
      */
     public function colors(string $css): array
     {
         $hex = '(?<![a-z0-9&\/#\x01-])#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})(?![a-z0-9\x01-])';
-        $function = '(?<![a-z0-9-])(?:rgba?|hsla?|hwb|oklch|oklab|lch|lab|color)\((?!\s*(?:from[\s_]|var\(|--|\x01))[^()]*(?:\([^()]*\)[^()]*)*\)?';
 
-        return array_values(array_filter(
-            $this->match("/{$hex}|{$function}/i", $css),
-            fn (array $literal): bool => ! $this->isFragment($css, $literal),
-        ));
+        return [
+            ...array_values(array_filter(
+                $this->match("/{$hex}/i", $css),
+                fn (array $literal): bool => ! $this->isFragment($css, $literal),
+            )),
+            ...$this->literalFunctions('rgba?|hsla?|hwb|oklch|oklab|lch|lab|color', $css),
+        ];
+    }
+
+    /**
+     * Easing functions with literal parameters.
+     *
+     * @return list<Literal>
+     */
+    public function easings(string $css): array
+    {
+        return $this->literalFunctions('cubic-bezier|steps|linear', $css);
     }
 
     /**
@@ -98,6 +113,24 @@ final readonly class LiteralDetector
         return preg_match('/url\([\'"]?$/', $before) === 1
             || (preg_match('/(?:^|[\s(])([A-Za-z]{2,})\.?\s+$/', $before, $word) === 1
                 && preg_match('/^(?:solid|dashed|dotted|double|groove|ridge|inset|outset|in|to|at|important)$/i', $word[1]) !== 1);
+    }
+
+    /**
+     * Calls whose arguments, alpha aside, contain a number. Interpolated arguments are runtime values.
+     *
+     * @param  string  $names  regular expression alternation
+     * @return list<Literal>
+     */
+    private function literalFunctions(string $names, string $css): array
+    {
+        $calls = $this->match("/(?<![a-z0-9-])(?:{$names})(?<arguments>\\((?:[^()]++|(?&arguments))*+\\))/i", $css);
+
+        return array_values(array_filter($calls, static function (array $call): bool {
+            $arguments = self::withoutIdentifiers((string) strstr($call['text'], '('));
+            $channels = (string) preg_replace('/[\s_]*\/[^\/()]*(?:\([^()]*\))?[^\/()]*\)$/', ')', $arguments);
+
+            return preg_match('/\d/', $channels) === 1 && ! str_contains($channels, StringLiteral::PLACEHOLDER);
+        }));
     }
 
     private static function withoutIdentifiers(string $css): string

@@ -1,0 +1,75 @@
+{
+    "name": "toggle",
+    "type": "registry:ui",
+    "title": "Toggle",
+    "description": "Two-state button that stays pressed while its option is on.",
+    "category": "actions",
+    "tokens": {
+        "toggle-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of the toggle."
+        },
+        "toggle-background-hover": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Fill on hover, for both variants."
+        },
+        "toggle-background-selected": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Fill while pressed."
+        },
+        "toggle-outline-background": {
+            "type": "color",
+            "value": "transparent",
+            "description": "Fill of the outline variant at rest."
+        },
+        "toggle-outline-border": {
+            "type": "color",
+            "value": "var(--input)",
+            "description": "Border of the outline variant."
+        },
+        "toggle-outline-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-xs)",
+            "description": "Elevation of the outline variant."
+        }
+    },
+    "controls": [
+        {
+            "prop": "variant",
+            "type": "select",
+            "options": ["default", "outline"],
+            "default": "default"
+        },
+        {
+            "prop": "size",
+            "type": "select",
+            "options": ["default", "sm", "lg"],
+            "default": "default"
+        },
+        {
+            "prop": "children",
+            "label": "Label",
+            "type": "text",
+            "default": "Bookmark"
+        },
+        {
+            "prop": "icon",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "defaultPressed",
+            "label": "Pressed",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "disabled",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}

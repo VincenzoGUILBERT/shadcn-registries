@@ -1,0 +1,59 @@
+{
+    "name": "message-scroller",
+    "type": "registry:ui",
+    "title": "Message Scroller",
+    "description": "Chat viewport that follows new messages, keeps its place when older ones load and offers a jump button.",
+    "category": "ai",
+    "tokens": {
+        "message-scroller-button-background": {
+            "type": "color",
+            "value": "var(--background)",
+            "description": "Fill of the jump button."
+        },
+        "message-scroller-button-background-hover": {
+            "type": "color",
+            "value": "var(--muted)",
+            "description": "Fill of the jump button on hover."
+        },
+        "message-scroller-button-border": {
+            "type": "color",
+            "value": "var(--border)",
+            "description": "Border of the jump button."
+        },
+        "message-scroller-button-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-none)",
+            "description": "Elevation of the jump button above the messages."
+        }
+    },
+    "controls": [
+        {
+            "prop": "defaultScrollPosition",
+            "label": "Initial position",
+            "type": "select",
+            "options": ["start", "end", "last-anchor"],
+            "default": "end"
+        },
+        {
+            "prop": "direction",
+            "label": "Button direction",
+            "type": "select",
+            "options": ["end", "start"],
+            "default": "end"
+        },
+        {
+            "prop": "messages",
+            "type": "number",
+            "default": 12,
+            "min": 2,
+            "max": 40,
+            "step": 1
+        },
+        {
+            "prop": "autoScroll",
+            "label": "Follow new messages",
+            "type": "boolean",
+            "default": true
+        }
+    ]
+}

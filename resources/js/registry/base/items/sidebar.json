@@ -1,0 +1,95 @@
+{
+    "name": "sidebar",
+    "type": "registry:ui",
+    "title": "Sidebar",
+    "description": "Application navigation rail that collapses to icons or slides away, and becomes a sheet on small screens.",
+    "category": "navigation",
+    "tokens": {
+        "sidebar-panel-width": {
+            "type": "dimension",
+            "value": "calc(var(--spacing) * 64)",
+            "description": "Width when expanded."
+        },
+        "sidebar-panel-width-mobile": {
+            "type": "dimension",
+            "value": "calc(var(--spacing) * 72)",
+            "description": "Width of the sheet shown on small screens."
+        },
+        "sidebar-panel-width-icon": {
+            "type": "dimension",
+            "value": "calc(var(--spacing) * 12)",
+            "description": "Width when collapsed to icons."
+        },
+        "sidebar-duration": {
+            "type": "duration",
+            "value": "var(--duration-normal)",
+            "description": "Expand and collapse animation."
+        },
+        "sidebar-menu-button-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of menu buttons, and of the labels, actions and badges aligned with them."
+        },
+        "sidebar-menu-button-outline-background": {
+            "type": "color",
+            "value": "var(--background)",
+            "description": "Fill of the outline menu button."
+        },
+        "sidebar-menu-button-outline-shadow": {
+            "type": "shadow",
+            "value": "0 0 0 var(--border-width) var(--sidebar-border)",
+            "description": "Hairline around the outline menu button."
+        },
+        "sidebar-menu-button-outline-shadow-hover": {
+            "type": "shadow",
+            "value": "0 0 0 var(--border-width) var(--sidebar-accent)",
+            "description": "Hairline around the outline menu button on hover."
+        },
+        "sidebar-floating-radius": {
+            "type": "radius",
+            "value": "var(--radius-lg)",
+            "description": "Corners of the floating variant."
+        },
+        "sidebar-floating-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-sm)",
+            "description": "Elevation of the floating variant."
+        },
+        "sidebar-inset-radius": {
+            "type": "radius",
+            "value": "var(--radius-xl)",
+            "description": "Corners of the page next to an inset sidebar."
+        },
+        "sidebar-inset-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-sm)",
+            "description": "Elevation of the page next to an inset sidebar."
+        }
+    },
+    "controls": [
+        {
+            "prop": "side",
+            "type": "select",
+            "options": ["left", "right"],
+            "default": "left"
+        },
+        {
+            "prop": "variant",
+            "type": "select",
+            "options": ["sidebar", "floating", "inset"],
+            "default": "sidebar"
+        },
+        {
+            "prop": "collapsible",
+            "type": "select",
+            "options": ["offcanvas", "icon", "none"],
+            "default": "icon"
+        },
+        {
+            "prop": "defaultOpen",
+            "label": "Open initially",
+            "type": "boolean",
+            "default": true
+        }
+    ]
+}

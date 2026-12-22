@@ -9,6 +9,7 @@ import { Button } from '@/registry/base/ui/button';
 import type { Preset } from '@/types/registry';
 
 interface PresetListProps {
+    registry: string;
     presets: Preset[];
     active: string | null;
     resolver: TokenResolver;
@@ -73,6 +74,7 @@ function OverrideRow({
 }
 
 export function PresetList({
+    registry,
     presets,
     active,
     resolver,
@@ -116,7 +118,7 @@ export function PresetList({
                                 {preset.description}
                             </p>
                         )}
-                        <PresetSpecimen preset={preset} />
+                        <PresetSpecimen registry={registry} preset={preset} />
                         <p className="text-xs text-muted-foreground">
                             Overrides {overrides.length} tokens
                         </p>

@@ -1,0 +1,57 @@
+{
+    "name": "popover",
+    "type": "registry:ui",
+    "title": "Popover",
+    "description": "Floating panel anchored to its trigger, for small forms and details that do not deserve a dialog.",
+    "category": "overlays",
+    "tokens": {
+        "popover-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of the popover."
+        },
+        "popover-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-md)",
+            "description": "Elevation of the popover."
+        },
+        "popover-ring": {
+            "type": "color",
+            "value": "var(--surface-border)",
+            "description": "Hairline around the popover."
+        }
+    },
+    "controls": [
+        {
+            "prop": "side",
+            "type": "select",
+            "options": ["top", "right", "bottom", "left"],
+            "default": "bottom"
+        },
+        {
+            "prop": "align",
+            "type": "select",
+            "options": ["start", "center", "end"],
+            "default": "center"
+        },
+        {
+            "prop": "sideOffset",
+            "label": "Side offset",
+            "type": "number",
+            "default": 4,
+            "min": 0,
+            "max": 24,
+            "step": 1
+        },
+        {
+            "prop": "title",
+            "type": "text",
+            "default": "Dimensions"
+        },
+        {
+            "prop": "description",
+            "type": "text",
+            "default": "Set the size of the selected layer."
+        }
+    ]
+}

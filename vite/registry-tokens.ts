@@ -14,7 +14,8 @@ export function registryTokens(): Plugin {
     let root = process.cwd();
     let isServing = false;
 
-    const compile = () => run('php', ['artisan', 'registry:css'], { cwd: root });
+    const compile = () =>
+        run('php', ['artisan', 'registry:css'], { cwd: root });
 
     return {
         name: 'registry-tokens',

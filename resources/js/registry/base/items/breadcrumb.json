@@ -1,0 +1,28 @@
+{
+    "name": "breadcrumb",
+    "type": "registry:ui",
+    "title": "Breadcrumb",
+    "description": "Trail of links from the root to the current page.",
+    "category": "navigation",
+    "tokens": {},
+    "controls": [
+        {
+            "prop": "separator",
+            "type": "select",
+            "options": ["chevron", "slash", "dot"],
+            "default": "chevron"
+        },
+        {
+            "prop": "page",
+            "label": "Current page",
+            "type": "text",
+            "default": "Button"
+        },
+        {
+            "prop": "collapsed",
+            "label": "Collapse middle levels",
+            "type": "boolean",
+            "default": true
+        }
+    ]
+}

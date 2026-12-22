@@ -1,0 +1,84 @@
+{
+    "name": "select",
+    "type": "registry:ui",
+    "title": "Select",
+    "description": "Button that opens a styled list to choose one or several values from.",
+    "category": "forms",
+    "tokens": {
+        "select-background": {
+            "type": "color",
+            "value": "var(--control)",
+            "description": "Fill of the trigger."
+        },
+        "select-background-hover": {
+            "type": "color",
+            "light": "var(--control)",
+            "dark": "var(--control-hover)",
+            "description": "Fill of the trigger on hover."
+        },
+        "select-border": {
+            "type": "color",
+            "value": "var(--input)",
+            "description": "Border at rest."
+        },
+        "select-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of the trigger."
+        },
+        "select-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-xs)",
+            "description": "Elevation of the trigger."
+        },
+        "select-popup-radius": {
+            "type": "radius",
+            "value": "var(--radius-md)",
+            "description": "Corners of the list."
+        },
+        "select-popup-shadow": {
+            "type": "shadow",
+            "value": "var(--shadow-md)",
+            "description": "Elevation of the list."
+        },
+        "select-popup-ring": {
+            "type": "color",
+            "value": "var(--surface-border)",
+            "description": "Hairline around the list."
+        },
+        "select-item-radius": {
+            "type": "radius",
+            "value": "var(--radius-sm)",
+            "description": "Corners of a highlighted option."
+        }
+    },
+    "controls": [
+        {
+            "prop": "size",
+            "type": "select",
+            "options": ["sm", "default"],
+            "default": "default"
+        },
+        {
+            "prop": "placeholder",
+            "type": "text",
+            "default": "Select a region"
+        },
+        {
+            "prop": "alignItemWithTrigger",
+            "label": "Align with trigger",
+            "type": "boolean",
+            "default": true
+        },
+        {
+            "prop": "disabled",
+            "type": "boolean",
+            "default": false
+        },
+        {
+            "prop": "invalid",
+            "type": "boolean",
+            "default": false
+        }
+    ]
+}
