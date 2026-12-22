@@ -75,7 +75,10 @@ final readonly class TypeChecker
 
         $this->files->put("{$directory}/tsconfig.json", json_encode([
             'extends' => base_path('tsconfig.json'),
+            'compilerOptions' => ['typeRoots' => [base_path('node_modules/@types')]],
             'include' => $include,
+            // The root configuration leaves drafts out.
+            'exclude' => [],
         ], JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
     }
 

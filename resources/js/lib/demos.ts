@@ -16,6 +16,15 @@ const sources: DemoSource[] = [
         ),
         pattern: /\/registry\/([^/]+)\/demos\/([^/]+)\.tsx$/,
     },
+    {
+        // Drafts change all the time: they are left out of production builds.
+        modules: import.meta.env.DEV
+            ? import.meta.glob<DemoModule>(
+                  '/resources/js/registry/_drafts/*/demos/*.tsx',
+              )
+            : {},
+        pattern: /\/registry\/(_drafts\/[^/]+)\/demos\/([^/]+)\.tsx$/,
+    },
 ];
 
 const loaders = new Map<string, Loader>();

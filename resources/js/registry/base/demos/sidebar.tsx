@@ -17,6 +17,7 @@ import {
     SparklesIcon,
     UserIcon,
 } from 'lucide-react';
+import { cn } from 'cn';
 import type { ComponentProps, ReactNode } from 'react';
 import { useState } from 'react';
 
@@ -88,15 +89,17 @@ function Page({
     title,
     side = 'left',
     trigger = true,
+    className,
     children,
 }: {
     title: string;
     side?: SidebarProps['side'];
     trigger?: boolean;
+    className?: string;
     children?: ReactNode;
 }) {
     return (
-        <SidebarInset className="min-w-0 overflow-hidden">
+        <SidebarInset className={cn('min-w-0 overflow-hidden', className)}>
             <header
                 data-side={side}
                 className="flex h-12 shrink-0 items-center gap-2 border-b px-3 data-[side=right]:flex-row-reverse"
@@ -268,7 +271,16 @@ export default function Demo(props: Record<string, unknown>) {
         <AppSidebar side={side} variant={variant} collapsible={collapsible} />
     );
     const page = (
-        <Page title="Overview" side={side} trigger={collapsible !== 'none'} />
+        <Page
+            title="Overview"
+            side={side}
+            trigger={collapsible !== 'none'}
+            className={
+                side === 'right' && variant === 'inset'
+                    ? 'md:mr-0! md:ml-2!'
+                    : undefined
+            }
+        />
     );
 
     // `inset` styles the page through a peer selector: the sidebar comes first.

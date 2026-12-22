@@ -65,6 +65,7 @@ export default defineConfig({
             '.github/**',
             'composer.json',
             'resources/js/registry/*/ui/*',
+            'resources/prompts/**',
             'resources/views/mail/*',
         ],
         sortTailwindcss: {

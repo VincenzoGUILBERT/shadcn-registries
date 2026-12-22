@@ -308,7 +308,7 @@ export const examples: DemoExample[] = [
                         type="category"
                         tickLine={false}
                         axisLine={false}
-                        width={100}
+                        width={116}
                     />
                     <XAxis dataKey="visits" type="number" hide />
                     <ChartTooltip
@@ -363,7 +363,7 @@ export const examples: DemoExample[] = [
                     <YAxis
                         tickLine={false}
                         axisLine={false}
-                        width={56}
+                        width={64}
                         tickCount={4}
                         tickFormatter={(value) => `${value} ms`}
                     />

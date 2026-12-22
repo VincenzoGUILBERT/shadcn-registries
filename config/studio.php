@@ -92,7 +92,8 @@ return [
     ],
 
     'typecheck' => [
-        'path' => storage_path('framework/studio'),
+        // Outside the project: Vite reloads the page when a tsconfig.json changes in it.
+        'path' => sys_get_temp_dir().'/registry-forge-studio',
         'timeout' => 120,
     ],
 

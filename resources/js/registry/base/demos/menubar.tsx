@@ -85,7 +85,7 @@ function EditorMenubar() {
             <Menubar>
                 <MenubarMenu>
                     <MenubarTrigger>File</MenubarTrigger>
-                    <MenubarContent>
+                    <MenubarContent className="w-52">
                         <MenubarItem>
                             New component…
                             <MenubarShortcut>⌘N</MenubarShortcut>

@@ -70,10 +70,10 @@ const statuses = [
 ].map(({ icon: Icon, label, ...status }) => ({
     ...status,
     label: (
-        <>
+        <span className="flex items-center gap-2">
             <Icon className="text-muted-foreground" />
             {label}
-        </>
+        </span>
     ),
 }));
 

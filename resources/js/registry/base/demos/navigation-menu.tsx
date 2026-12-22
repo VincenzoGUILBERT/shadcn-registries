@@ -216,7 +216,10 @@ export const examples: DemoExample[] = [
                         </NavigationMenuContent>
                     </NavigationMenuItem>
                     <NavigationMenuItem>
-                        <NavigationMenuTrigger disabled>
+                        <NavigationMenuTrigger
+                            disabled
+                            className="aria-disabled:opacity-(--disabled-opacity)"
+                        >
                             Audit log
                         </NavigationMenuTrigger>
                     </NavigationMenuItem>

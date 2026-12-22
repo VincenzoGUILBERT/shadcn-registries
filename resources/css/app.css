@@ -13,6 +13,8 @@
 
 @source '../views';
 @source '../js/registry';
+/* Ignored by git, hence by the automatic detection. */
+@source '../js/registry/_drafts/*/{ui,demos}/*.tsx';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 @layer base {

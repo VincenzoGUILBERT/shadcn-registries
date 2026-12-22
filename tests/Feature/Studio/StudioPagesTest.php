@@ -144,14 +144,14 @@ test('a compiler that cannot run is reported without failing the draft', functio
 test('errors of the files a draft imports are left out', function () {
     writeComponent($draft = createDraft());
     Process::fake(['*' => Process::result(
-        "resources/js/registry/base/ui/button.tsx(1,1): error TS1: Elsewhere.\n".storage_path("framework/studio/{$draft->id}/contract.ts")."(4,14): error TS2741: Property 'default' is missing.\n",
+        "resources/js/registry/base/ui/button.tsx(1,1): error TS1: Elsewhere.\n".config('studio.typecheck.path')."/{$draft->id}/contract.ts"."(4,14): error TS2741: Property 'default' is missing.\n",
         exitCode: 2,
     )]);
     $diagnostics = app(DraftValidator::class)->validate($draft)->typecheck->diagnostics;
 
     expect($diagnostics)->toHaveCount(1)
         ->and($diagnostics[0]->file)->toBe('demos/glass-stat.tsx')
-        ->and(is_dir(storage_path("framework/studio/{$draft->id}")))->toBeFalse();
+        ->and(is_dir(config('studio.typecheck.path')."/{$draft->id}"))->toBeFalse();
 });
 
 test('promoting', function () {
