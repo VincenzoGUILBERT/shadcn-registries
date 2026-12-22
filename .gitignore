@@ -42,3 +42,5 @@ yarn-error.log
 /boost.json
 /opencode.json
 /opencode.jsonc
+/resources/css/registry.generated.css
+/public/r

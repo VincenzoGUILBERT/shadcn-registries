@@ -15,9 +15,9 @@
   "aliases": {
     "components": "@/components",
     "utils": "@/lib/utils",
-    "ui": "@/components/ui",
+    "ui": "@/registry/base/ui",
     "lib": "@/lib",
-    "hooks": "@/hooks"
+    "hooks": "@/registry/base/hooks"
   },
   "menuColor": "default",
   "menuAccent": "subtle",
